@@ -9,7 +9,7 @@ const WOOL = ['#e23a46', '#ff8826', '#ffcb34', '#34ac54', '#26becd', '#3062de', 
 const P = window.PORTAL, {query, box, own, touch} = P, {apple, installed: standalone} = own ? A2HS : {apple: false, installed: true}, android = own && /Android/i.test(navigator.userAgent), page = document.documentElement;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
 const today = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); };
-let words = {}, lang = 'en', h = null, S = null, screen = '', sheet = '', mode = 'picture', levels = 'picture', intro = null, party = 0, day = null, offered = false, install = null, last = '', saved = 0, busy = false; page.classList.toggle('touch', touch);
+let words = {}, lang = 'en', h = null, S = null, screen = '', sheet = '', mode = 'picture', levels = 'picture', intro = null, party = 0, day = null, offered = false, install = null, last = '', busy = false; page.classList.toggle('touch', touch);
 
 // ---- words ----------------------------------------------------------------------------------------------------------------
 const T = (k, ...a) => (words[k] ?? k).replace(/%(\d)\$[sd]/g, (_, i) => a[i - 1] ?? '');
@@ -49,9 +49,12 @@ const flag = (k, d) => bdj.flag(k, d);
 const NAMES = 'tap send pull done twist park drop basket land peg refuse covered ice thaw reveal hook shuffle unlock coin star win stuck needles'.split(' '), SCALE = [0, 2, 4, 7, 9, 12], buffers = {};
 /** The finished scarf has the screen for itself before the card comes. */
 const PARTY = 1300;
-let ctx = null, tune = null, wanted = 0, tuned = -1, run = 0, pulled = 0; const heard = {};
+let ctx = null, tune = null, wanted = 0, tuned = -1, lost = 0, run = 0, pulled = 0; const heard = {};
+/** A file that did not arrive is asked for again after these waits: on a weak network the whole visit would otherwise go without that sound. */
+const LATER = [1000, 4000, 15000];
+const fetched = (n, i = 0) => fetch(`snd/${n}.mp3`).then(r => { if (!r.ok) throw new Error(n); return r.arrayBuffer(); }).then(b => ctx.decodeAudioData(b)).then(b => { buffers[n] = b; }).catch(() => { if (i < LATER.length) setTimeout(fetched, LATER[i], n, i + 1); });
 function wake() {
-  if (!ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return; ctx = new C(); for (const n of NAMES) fetch(`snd/${n}.mp3`).then(r => r.arrayBuffer()).then(b => ctx.decodeAudioData(b)).then(b => buffers[n] = b).catch(() => {}); }
+  if (!ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return; ctx = new C(); for (const n of NAMES) fetched(n); }
   if (ctx.state !== 'running' && !still()) ctx.resume(); music(); }
 /** Every reason to be silent but the player's own switches: page hidden, an ad on the screen, stopped or muted by the portal. */
 const still = () => document.hidden || P.held || !P.sound;
@@ -61,7 +64,10 @@ P.change = () => { hush(); window.bdj?.videos(P.videos); };
 P.restored = () => { if (!window.bdj || !S) return; load(); bdj.dress(S.scenery); bdj.coins(0); hush(); speak(box.get('lang')).then(() => { if (screen === 'home' && !sheet) { mode = S.last; home(); } else paint(); }); };
 function music() {
   if (!ctx || !window.bdj) return; if (!flag('music', true) || still()) { tune?.pause(); return; }
-  if (tuned !== wanted) { tune?.pause(); tune = new Audio(`snd/music${wanted}.mp3`); tune.loop = true; tune.volume = .32; tuned = wanted; } tune.play().catch(() => {}); }
+  if (tuned !== wanted) { tune?.pause(); const e = tune = new Audio(`snd/music${wanted}.mp3`); e.loop = true; e.volume = .32; tuned = wanted; e.onplaying = () => { lost = 0; };
+    // A player that failed stays silent for good, so the next call makes a new one.
+    e.onerror = () => { if (e !== tune) return; tuned = -1; if (lost < LATER.length) setTimeout(music, LATER[lost++]); }; }
+  tune.play().catch(() => {}); }
 function play(n, volume = 1, rate = 1) { if (!ctx || !buffers[n] || still() || !flag('sound', true)) return; const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buffers[n]; s.playbackRate.value = Math.min(2, Math.max(.5, rate)); g.gain.value = volume; s.connect(g).connect(ctx.destination); s.start(); }
 const feel = ms => { if (touch && navigator.vibrate && flag('shake', true)) navigator.vibrate(ms); }, up = n => 2 ** (n / 12), starAt = s => 520 + s * 260;
 function cue(k, value) {
@@ -76,17 +82,21 @@ function cue(k, value) {
 
 // ---- videos for help --------------------------------------------------------------------------------------------------------
 // Only what the player asks for: one tap, one video, one prize. Where they come from is up to the portal.
-let film = null, wish = null, dry = 0; const videos = () => P.canVideo() && Date.now() > dry;
+let film = null, wish = null, dry = 0, watched = false; const videos = () => P.canVideo() && Date.now() > dry;
 /** The prize comes only after the whole video. Nothing to show, a blocked script or a closed video: the game goes on as before. */
 function watch(name, prize) {
   if (film) return; if (P.consent?.needed()) { wish = [name, prize, sheet]; show('ads'); return; }
-  let seen = false; const me = film = {}, end = won => { if (film !== me) return; film = null; clearTimeout(late); el('film').hidden = true; hush(); if (won) prize(); else if (!seen) { dry = Date.now() + 60000; say('no_video'); if (screen === 'play' || sheet) cards(true); } };
-  $('#film p').textContent = T('loading'); el('film').hidden = false; const late = setTimeout(() => { if (!seen) end(false); }, 9000);
-  P.video(name, {sound: flag('sound', true), live: () => film === me, open: () => { seen = true; clearTimeout(late); }, end}); }
+  let seen = false, late = 0; const me = film = {}, at = last, wait = ms => { clearTimeout(late); if (film === me) late = setTimeout(() => { if (!seen) end(false); }, ms); };
+  const pay = () => { watched = name === 'double'; prize(); P.flush(); }, end = won => {
+    // Given up on it, and it came after all and was watched to the end: the promise is kept, or paid in coins when its card is gone.
+    if (film !== me) { if (won) { dry = 0; if (last === at) pay(); else { bdj.coins(150); P.flush(); play('coin'); } } return; }
+    film = null; clearTimeout(late); el('film').hidden = true; hush(); if (won) pay(); else if (!seen) { dry = Date.now() + 60000; say('no_video'); if (screen === 'play' || sheet) cards(true); } };
+  $('#film p').textContent = T('loading'); el('film').hidden = false; wait(9000);
+  P.video(name, {sound: flag('sound', true), live: () => film === me, wait: () => wait(30000), open: () => { seen = true; clearTimeout(late); }, end}); }
 /** On the portals the button says in words that a video comes; on our site the picture does. */
 const free = (act, text, c = '', o = {}) => !videos() ? '' : own ? wide(act, text, c, {i: 'VIDEO', ...o}) : wide(act, text, c + ' ad', {i: 'VIDEO', ...o}).replace(/(<span class="t " data-fit>.*?<\/span>)/, `<span class="two">$1<small>${esc(T('ad_watch'))}</small></span>`);
-/** Between two rounds the portal may show an ad. The first wins stay without, and our own site never has one. */
-async function rest(name, go) { if (!P.breaks || S.wins < 3) return go(); if (busy) return; busy = true; const slow = setTimeout(() => { $('#film p').textContent = ''; el('film').hidden = false; }, 500); await P.rest(name); clearTimeout(slow); el('film').hidden = true; busy = false; go(); }
+/** Between two rounds the portal may show an ad. The first wins stay without, so does the pause right after a video for double coins, and our own site never has one. */
+async function rest(name, go) { if (!P.breaks || S.wins < 3) return go(); if (busy) return; if (watched) { watched = false; return go(); } busy = true; const slow = setTimeout(() => { $('#film p').textContent = ''; el('film').hidden = false; }, 500); try { await P.rest(name); } catch { /* No ad, then. */ } clearTimeout(slow); el('film').hidden = true; busy = false; go(); }
 /** News for the portal and for our own numbers: where players stop. */
 const tell = (what, x) => { P.say('level_' + what, {world: x.mode, level: String(x.number)}); const n = {started: 'progression_started', completed: 'progression_completed', failed: 'progression_failed'}[what]; if (n) P.note(n, {level_id: x.mode + '_' + x.number, step_index: x.number, mode: x.mode, stars: what === 'completed' ? x.stars : undefined}); };
 
@@ -138,7 +148,7 @@ const CARDS = {
   win() { const a = h.stars; return card(T(['', 'win_ok', 'win_good', 'win_title'][a]), `<div class="stars">${[0, 1, 2].map(i => `<span>${art('art_star_off', 'off')}${i < a ? art('art_star', 'got').replace('<img', `<img style="animation-delay:${starAt(i) - 170}ms"`) : ''}</span>`).join('')}</div><div class="sum">${art('art_coin')}<span class="t">+${h.reward * (h.doubled ? 2 : 1)}</span></div>${day ? `<button class="lit${day.prize ? ' big' : ''}" data-a="sheet" data-v="streak">${art('art_flame', 'fire')}<div>${esc(T('streak'))}${day.prize ? prize(day.prize) : dots(day.days)}</div><span class="t">${day.days}</span></button>` : ''}${h.doubled ? '' : free('double', T('win_double'), 'gold', {tail: '×2'})}${wide('next', T('next'), 'big main', {i: 'PLAY'})}<div class="row">${sign('home', 'HOME', T('home'))}${sign('retry', 'RETRY', T('restart'))}${dare('low ')}</div>`, {c: 'green', close: '', k: 'win duo'}).replace('<div>', '<div>' + (S.rows.length ? knit(S.rows[S.rows.length - 1]) : '')); },
   /** One more place comes first, as long as there is one; after that the helper that gets things going. When nothing can help any more the card says so by offering only a new start. */
   stuck() {
-    const tool = h.canSpot ? '' : h.rescue || '', over = !h.canSpot && !tool, t = tool && h.tools.find(x => x.id === tool), price = t ? t.price : h.spotPrice, film_ = videos() && saved < P.revives;
+    const tool = h.canSpot ? '' : h.rescue || '', over = !h.canSpot && !tool, t = tool && h.tools.find(x => x.id === tool), price = t ? t.price : h.spotPrice, film_ = videos() && h.rescued < P.revives;
     if (over) return card(T('stuck_title'), `<div class="disc low">${art('art_undo')}</div>${wide('retry', T('restart'), 'big main', {i: 'RETRY'})}<div class="row">${sign('home', 'HOME', T('home'))}</div>`, {c: 'red', close: '', k: 'duo'});
     return card(T('stuck_title'), `<div class="disc low">${art(tool ? 'art_' + ART[tool] : 'art_spot')}</div><p>${esc(T(tool ? 'about_' + tool.toLowerCase() : h.mode === 'sort' ? 'stuck_sort' : h.mode === 'tangle' ? 'stuck_tangle' : 'stuck_spool'))}</p>${t && t.n ? wide('use', T('use'), 'main', {tail: t.n, v: tool}) : (film_ ? free('freeon', T('go_on'), 'main', {v: tool}) : '') + wide('goon', T('go_on'), 'gold' + (film_ ? '' : ' main'), {a: 'art_coin', tail: price, v: tool})}<div class="row">${wide('retry', T('restart'), 'low blue', {i: 'RETRY'})}${sign('home', 'HOME', T('home'))}</div>`, {c: 'red', close: '', k: 'duo'}); },
   offer: () => shop(T('tool_' + h.offer.toLowerCase()), 'art_' + ART[h.offer], T('about_' + h.offer.toLowerCase()), h.offerPrice, 'buy'), spot: () => shop(T('spot_title'), 'art_spot', T('spot_text'), h.spotPrice, 'spot'),
@@ -164,24 +174,24 @@ function show(k) { const was = sheet; sheet = k; if (screen === 'play' && h?.pha
 // ---- what the player does ---------------------------------------------------------------------------------------------------
 const challenge = () => [T('share_try', h.number, T('app_name')), `${location.origin}${location.pathname}?m=${h.mode}&l=${h.number}`];
 const send = (text, url) => navigator.share ? navigator.share({text, url}).catch(() => {}) : navigator.clipboard?.writeText(text + '\n' + url).then(() => say('share_link'), () => {});
-const start = (m, n) => { screen = 'play'; sheet = ''; saved = 0; intro = null; mode = m; day = null; wanted = m === 'picture' || m === 'sort' ? 0 : 1; music(); bdj.play(m, n); };
+const start = (m, n) => { screen = 'play'; sheet = ''; watched = false; intro = null; mode = m; day = null; wanted = m === 'picture' || m === 'sort' ? 0 : 1; music(); bdj.play(m, n); };
 /** After a level that a friend sent the player goes back to the own row. */
 const next = () => { load(); rest('next', () => start(h.mode, Math.min(h.number + 1, S.open[MODES.indexOf(h.mode)]))); };
 /** Leaving or repeating a level that is over is a pause; in the middle of a level it is not. */
 // No ad after a card that has just offered a video and was turned down: CrazyGames forbids both in one place.
 const over = (name, go) => { load(); h && (h.phase === 'WON' || h.phase === 'STUCK' && !h.canSpot && !h.rescue) && screen === 'play' ? rest(name, go) : go(); };
-function home() { screen = 'home'; sheet = ''; intro = null; bdj.home(mode); paint(); cards(true); if (!offered && S.giftReady && S.wins > 0) { offered = true; setTimeout(() => { if (screen === 'home' && !sheet) show('gift'); }, 700); } }
+function home() { screen = 'home'; sheet = ''; intro = null; bdj.home(mode); P.flush(); paint(); cards(true); if (!offered && S.giftReady && S.wins > 0) { offered = true; setTimeout(() => { if (screen === 'home' && !sheet) show('gift'); }, 700); } }
 function back() {
   if (film || busy) return true; if (sheet === 'ads') ACTS.refuse(); else if (sheet === 'language') show('settings'); else if ((sheet === 'settings' || sheet === 'share') && screen === 'play' && h.phase === 'PLAY') { show('pause'); } else if (sheet) show(''); else if (intro) { intro = null; cards(); } else if (screen === 'levels') { screen = 'home'; if (mode !== levels) { mode = levels; bdj.home(mode); } paint(); }
   else if (screen === 'play' && (h.offer || h.offerSpot)) bdj.dismiss(); else if (screen === 'play' && h.choosing) bdj.tool('HOOK'); else if (screen === 'play' && h.phase === 'PLAY') show('pause'); else if (screen === 'play') home(); else return false; return true; }
 const ACTS = {
-  back, close: () => { if (intro) { intro = null; cards(); } else back0(); }, dismiss: () => bdj.dismiss(), sheet: show, home, retry: () => over('retry', () => { sheet = ''; day = null; saved = 0; bdj.retry(); }), next, dare: () => P.share('challenge'),
+  back, close: () => { if (intro) { intro = null; cards(); } else back0(); }, dismiss: () => bdj.dismiss(), sheet: show, home, retry: () => over('retry', () => { sheet = ''; day = null; bdj.retry(); }), next, dare: () => P.share('challenge'),
   mode: x => { if (x === mode) ACTS.map(); else { mode = x; bdj.home(x); paint(); } }, map: () => { levels = mode; screen = 'levels'; paint(); }, tab: x => { levels = x; paint(); }, play: () => start(mode, S.run && S.run.mode === mode ? S.run.number : S.open[MODES.indexOf(mode)]), level: n => start(levels, +n),
   tool: t => { const n = h.tools.find(x => x.id === t).n; if (n > 0 && !flag('seen_' + t, false)) { intro = t; cards(); } else bdj.tool(t); }, first: () => { const t = intro; bdj.setFlag('seen_' + t, true); intro = null; cards(); bdj.tool(t); }, use: t => bdj.tool(t),
   buy: () => { const t = h.offer; bdj.setFlag('seen_' + t, true); if (!bdj.buy(t)) say('need_coins'); }, spot: () => { if (!bdj.buySpot()) say('need_coins'); }, goon: t => { if (!(t ? bdj.buy(t) : bdj.buySpot())) say('need_coins'); },
-  free: b => watch('help', () => b === 'spot' ? bdj.spot() : (bdj.setFlag('seen_' + h.offer, true), bdj.give(h.offer))), freeon: t => watch('go_on', () => { saved++; t ? bdj.give(t) : bdj.spot(); }), double: () => watch('double', () => { bdj.double(); cards(true); play('coin', 1, 1.1); fly($('.sum', veil), $('.purse', ui)); }),
+  free: b => watch('help', () => b === 'spot' ? bdj.spot() : (bdj.setFlag('seen_' + h.offer, true), bdj.give(h.offer))), freeon: t => watch('go_on', () => { bdj.rescued(); t ? bdj.give(t) : bdj.spot(); }), double: () => watch('double', () => { bdj.double(); cards(true); play('coin', 1, 1.1); fly($('.sum', veil), $('.purse', ui)); }),
   mend: () => watch('streak', () => { bdj.mend(today()); play('unlock'); load(); cards(true); }), agree: () => { P.consent.yes(); const [n, p, s] = wish; wish = null; sheet = s; cards(true); watch(n, p); }, refuse: () => { const s = wish?.[2] || ''; wish = null; show(s); }, choices: () => P.consent.change(),
-  take: n => { if (+n === 2) return watch('gift', () => ACTS.took(2)); ACTS.took(1); }, took: n => { load(); if (!S.giftReady) return; bdj.takeGift(today(), n); play('coin'); fly($('.now', veil), $('.purse', ui)); say('gift_done'); load(); const p = $('.purse', ui); if (p) p.lastChild.textContent = S.coins.toLocaleString('en-US'); paint(); cards(true); },
+  take: n => { if (+n === 2) return watch('gift', () => ACTS.took(2)); ACTS.took(1); }, took: n => { load(); if (!S.giftReady) return; bdj.takeGift(today(), n); P.flush(); play('coin'); fly($('.now', veil), $('.purse', ui)); say('gift_done'); load(); const p = $('.purse', ui); if (p) p.lastChild.textContent = S.coins.toLocaleString('en-US'); paint(); cards(true); },
   flip: k => { const v = !flag(k, k !== 'shapes'); bdj.setFlag(k, v); music(); if (sheet === 'settings') { const e = $(`[data-v=${k}]`, ui); e.setAttribute('aria-checked', v); } else cards(true); },
   dress: v => { const [k, n] = v.split(':'); S[k] = +n; bdj.dress(S.scenery); for (const e of ui.querySelectorAll(`[data-v^="${k}:"]`)) { const on = e.dataset.v === v; e.classList.toggle('on', on); e.setAttribute('aria-checked', on); } },
   lang: async t => { box.set('lang', t || null); await speak(t); paint(); cards(true); }, invite: () => P.sharing === 'portal' ? P.share('invite') : send(T('share_game', T('app_name')), new URL('..', location.href.split('?')[0]).href), send: () => send(...challenge()), open: u => window.open(u, /^mailto/.test(u) ? '_self' : '_blank', 'noopener'), install: async () => { if (!install) return; install.prompt(); await install.userChoice; install = null; show(''); },
@@ -209,17 +219,17 @@ let noted = 0, shown = '', counting = false;
 const keep = () => { if (own && !/firefox/i.test(navigator.userAgent)) navigator.storage?.persist?.().catch(() => {}); };
 window.ui = {
   hud(x) {
-    const was = h; h = x; if (screen !== 'play' || counting) return; if (x.phase === 'WON' && was?.phase !== 'WON') { counting = true; day = bdj.played(today()); counting = false; party = performance.now() + PARTY; throwPaper(x.stars); setTimeout(() => cards(), PARTY + 20); x = h; load(); keep(); tell('completed', x); } else if (x.phase === 'STUCK' && was?.phase !== 'STUCK') tell('failed', x);
+    const was = h; h = x; if (screen !== 'play' || counting) return; if (x.phase === 'WON' && was?.phase !== 'WON') { counting = true; day = bdj.played(today()); counting = false; party = performance.now() + PARTY; throwPaper(x.stars); setTimeout(() => cards(), PARTY + 20); x = h; load(); keep(); /* Kept at once: who leaves right after winning must not lose the level. */ P.flush(); tell('completed', x); } else if (x.phase === 'STUCK' && was?.phase !== 'STUCK') tell('failed', x);
     const k = `${x.mode}:${x.number}:${x.phase === 'HOME'}`; if (k !== shown || x.done < (was?.done ?? 0) && !x.done) { shown = k; if (x.phase !== 'HOME') { paint(); if (x.phase === 'PLAY') tell('started', x); } } else status();
     if (x.noteId !== noted) { noted = x.noteId; const n = {FULL: 'note_full', FROZEN: 'note_frozen', TIED: 'note_tied', COVERED: 'note_covered', WAIT: 'note_wait'}[x.note]; if (n) say(n, x.noteValue); } cards(); },
   cue, wake, place,
   progress(k) { $('#load i').style.width = 6 + 94 * k + '%'; P.progress(k); },
   async start() {
     await speaking; coin.decode?.().catch(() => {}); bdj.videos(P.videos); P.warm(flag('sound', true)); S = bdj.read(today()); mode = S.last; const m = query.get('m'), n = parseInt(query.get('l')); if (MODES.includes(m) && n > 0 && n <= bdj.total(m)) { history.replaceState(null, '', location.pathname); start(m, n); } else if (P.straight && !S.wins && S.open.every(n => n === 1)) start(mode, 1); else home();
-    if (query.get('sheet')) { show(query.get('sheet')); history.replaceState(null, '', location.pathname); } if (query.get('levels')) { ACTS.map(); } try { sessionStorage.removeItem('again'); } catch { /* Not kept, so nothing to forget. */ } el('load').classList.add('off'); setTimeout(() => { el('load').hidden = true; P.say('game_ready'); }, own ? 500 : 60);
+    if (query.get('sheet')) { show(query.get('sheet')); history.replaceState(null, '', location.pathname); } if (query.get('levels')) { ACTS.map(); } if (query.has('again')) history.replaceState(null, '', location.pathname); el('load').classList.add('off'); setTimeout(() => { el('load').hidden = true; P.say('game_ready'); }, own ? 500 : 60);
     if (own && 'serviceWorker' in navigator && (location.protocol === 'https:' || query.has('sw'))) { const sw = navigator.serviceWorker, old = sw.controller;
       // A newer version has arrived: open it at once on the home screen, otherwise the next visit has it. A level is never interrupted.
       sw.addEventListener('controllerchange', () => { if (old && screen === 'home' && !sheet) location.reload(); }); sw.register('sw.js').catch(() => {}); } },
 };
-const speaking = P.ready.then(() => { page.classList.remove('wait'); return speak(query.get('lang') || box.get('lang')); }); if (!document.createElement('canvas').getContext('webgl2')) speaking.then(() => { $('#load p').textContent = T('web_old'); $('#load div').hidden = true; });
+const speaking = P.ready.then(() => { page.classList.remove('wait'); return speak(query.get('lang') || box.get('lang')); }); if (!document.createElement('canvas').getContext('webgl2')) speaking.then(() => { $('#load p').textContent = T('web_old'); $('#load div').hidden = true; P.progress(1); });
 })();

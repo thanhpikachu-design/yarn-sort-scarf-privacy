@@ -20,7 +20,7 @@
 <div id="ui"></div><div id="veil"></div><canvas id="party" aria-hidden="true"></canvas><div id="toast" role="status"></div><div id="film" role="status" hidden><i></i><p></p></div>
 <div id="load"><img src="icon/192.png" width="132" height="132" alt=""><b>Yarn Sort Scarf</b><div><i></i></div><p></p></div>
 <script>// A script that did not arrive (weak network) would leave the player at the loading bar for ever: load the page again, three times at most.
-addEventListener('error', e => { if (e.target.tagName !== 'SCRIPT' || !e.target.src.startsWith(location.href.split(/[?#]/)[0].replace(/[^/]*$/, ''))) return; try { const n = +(sessionStorage.getItem('again') || 0); if (n < 3) { sessionStorage.setItem('again', n + 1); setTimeout(() => location.reload(), 1200 * (n + 1)); } } catch { /* Not allowed to count: do not try for ever. */ } }, true);</script>
+addEventListener('error', e => { if (e.target.tagName !== 'SCRIPT' || !e.target.src.startsWith(location.href.split(/[?#]/)[0].replace(/[^/]*$/, ''))) return; const u = new URL(location.href), n = +(u.searchParams.get('again') || 0); if (n < 3) { u.searchParams.set('again', n + 1); setTimeout(() => location.replace(u), 1200 * (n + 1)); } }, true);</script>
 <script src="data.js"></script><!--own--><script src="them-man-hinh.js"></script><!--/own--><script src="portal.js"></script><script src="ui.js"></script><script src="game.js" async></script>
 </body>
 </html>

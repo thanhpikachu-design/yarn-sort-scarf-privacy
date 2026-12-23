@@ -128,24 +128,24 @@ if (typeof Math.hypot === 'undefined') {
   initMetadataForInterface(Comparator, 'Comparator');
   initMetadataForObject(Unit, 'Unit');
   initMetadataForClass(AbstractCollection, 'AbstractCollection', VOID, VOID, [Collection]);
-  initMetadataForClass(AbstractMutableCollection, 'AbstractMutableCollection', VOID, AbstractCollection, [MutableIterable, Collection]);
+  initMetadataForClass(AbstractMutableCollection, 'AbstractMutableCollection', VOID, AbstractCollection, [Collection, MutableIterable]);
   initMetadataForClass(IteratorImpl, 'IteratorImpl');
   initMetadataForClass(ListIteratorImpl, 'ListIteratorImpl', VOID, IteratorImpl);
-  initMetadataForClass(AbstractMutableList, 'AbstractMutableList', VOID, AbstractMutableCollection, [KtList, MutableIterable, Collection]);
+  initMetadataForClass(AbstractMutableList, 'AbstractMutableList', VOID, AbstractMutableCollection, [Collection, MutableIterable, KtList]);
   initMetadataForInterface(RandomAccess, 'RandomAccess');
   initMetadataForClass(SubList, 'SubList', VOID, AbstractMutableList, [RandomAccess]);
   initMetadataForClass(AbstractMap, 'AbstractMap', VOID, VOID, [KtMap]);
   initMetadataForClass(AbstractMutableMap, 'AbstractMutableMap', VOID, AbstractMap, [KtMap]);
-  initMetadataForClass(AbstractMutableSet, 'AbstractMutableSet', VOID, AbstractMutableCollection, [MutableIterable, KtSet, Collection]);
+  initMetadataForClass(AbstractMutableSet, 'AbstractMutableSet', VOID, AbstractMutableCollection, [Collection, KtSet, MutableIterable]);
   initMetadataForCompanion(Companion_2);
-  initMetadataForClass(ArrayList, 'ArrayList', ArrayList_init_$Create$, AbstractMutableList, [KtList, MutableIterable, Collection, RandomAccess]);
+  initMetadataForClass(ArrayList, 'ArrayList', ArrayList_init_$Create$, AbstractMutableList, [Collection, MutableIterable, KtList, RandomAccess]);
   initMetadataForClass(HashMap, 'HashMap', HashMap_init_$Create$, AbstractMutableMap, [KtMap]);
-  initMetadataForClass(HashMapValues, 'HashMapValues', VOID, AbstractMutableCollection, [MutableIterable, Collection]);
-  initMetadataForClass(HashMapEntrySetBase, 'HashMapEntrySetBase', VOID, AbstractMutableSet, [MutableIterable, KtSet, Collection]);
+  initMetadataForClass(HashMapValues, 'HashMapValues', VOID, AbstractMutableCollection, [Collection, MutableIterable]);
+  initMetadataForClass(HashMapEntrySetBase, 'HashMapEntrySetBase', VOID, AbstractMutableSet, [Collection, KtSet, MutableIterable]);
   initMetadataForClass(HashMapEntrySet, 'HashMapEntrySet', VOID, HashMapEntrySetBase);
   initMetadataForClass(HashMapValuesDefault$iterator$1);
   initMetadataForClass(HashMapValuesDefault, 'HashMapValuesDefault', VOID, AbstractMutableCollection);
-  initMetadataForClass(HashSet, 'HashSet', HashSet_init_$Create$, AbstractMutableSet, [MutableIterable, KtSet, Collection]);
+  initMetadataForClass(HashSet, 'HashSet', HashSet_init_$Create$, AbstractMutableSet, [Collection, KtSet, MutableIterable]);
   initMetadataForCompanion(Companion_3);
   initMetadataForClass(Itr, 'Itr');
   initMetadataForClass(KeysItr, 'KeysItr', VOID, Itr);
@@ -190,7 +190,7 @@ if (typeof Math.hypot === 'undefined') {
   initMetadataForInterface(InternalMap, 'InternalMap');
   initMetadataForClass(InternalHashMap, 'InternalHashMap', InternalHashMap_init_$Create$, VOID, [InternalMap]);
   initMetadataForClass(LinkedHashMap, 'LinkedHashMap', LinkedHashMap_init_$Create$, HashMap, [KtMap]);
-  initMetadataForClass(LinkedHashSet, 'LinkedHashSet', LinkedHashSet_init_$Create$, HashSet, [MutableIterable, KtSet, Collection]);
+  initMetadataForClass(LinkedHashSet, 'LinkedHashSet', LinkedHashSet_init_$Create$, HashSet, [Collection, KtSet, MutableIterable]);
   initMetadataForClass(Exception, 'Exception', Exception_init_$Create$, Error);
   initMetadataForClass(RuntimeException, 'RuntimeException', RuntimeException_init_$Create$, Exception);
   initMetadataForClass(UnsupportedOperationException, 'UnsupportedOperationException', UnsupportedOperationException_init_$Create$, RuntimeException);
@@ -4153,6 +4153,9 @@ if (typeof Math.hypot === 'undefined') {
   function lazy(initializer) {
     return new UnsafeLazyImpl(initializer);
   }
+  function abs_0(n) {
+    return n < 0 ? -n | 0 : n;
+  }
   function roundToInt(_this__u8e3s4) {
     var tmp;
     if (isNaN_0(_this__u8e3s4)) {
@@ -7119,7 +7122,7 @@ if (typeof Math.hypot === 'undefined') {
     var value = this_0.r1(m);
     var tmp;
     if (value == null) {
-      var answer = new Book($this.rd_1(m.ye_1 + '.bin'));
+      var answer = new Book($this.rd_1(m.af_1 + '.bin'));
       this_0.n3(m, answer);
       tmp = answer;
     } else {
@@ -7128,7 +7131,7 @@ if (typeof Math.hypot === 'undefined') {
     return tmp;
   }
   function index($this, m, n) {
-    var t = $this.ze(m);
+    var t = $this.bf(m);
     var tmp;
     if (n <= t) {
       tmp = n - 1 | 0;
@@ -7139,38 +7142,38 @@ if (typeof Math.hypot === 'undefined') {
     return tmp;
   }
   function _get_puzzle__y9y3d9($this) {
-    var tmp0_safe_receiver = $this.ue_1;
-    return tmp0_safe_receiver == null ? null : tmp0_safe_receiver.af_1;
+    var tmp0_safe_receiver = $this.we_1;
+    return tmp0_safe_receiver == null ? null : tmp0_safe_receiver.cf_1;
   }
   function clear($this) {
     choosing($this, false);
-    $this.ce_1 = null;
-    $this.de_1 = false;
-    $this.he_1 = Note_NONE_getInstance();
-    $this.ke_1 = false;
-    $this.qe_1 = null;
-    $this.ne_1 = 0.0;
-    $this.ud_1.xf_1 = -1;
-    $this.ee_1 = 0;
-    $this.fe_1 = 0;
-    $this.ge_1 = false;
+    $this.ee_1 = null;
+    $this.fe_1 = false;
+    $this.je_1 = Note_NONE_getInstance();
+    $this.me_1 = false;
+    $this.se_1 = null;
+    $this.pe_1 = 0.0;
+    $this.ud_1.zf_1 = -1;
+    $this.ge_1 = 0;
+    $this.he_1 = 0;
+    $this.ie_1 = false;
   }
   function build($this, past, cut) {
     cut = cut === VOID ? true : cut;
-    var r = book($this, $this.xd_1).xg(index($this, $this.xd_1, $this.yd_1));
+    var r = book($this, $this.xd_1).zg(index($this, $this.xd_1, $this.yd_1));
     var tmp;
     switch ($this.xd_1.v1_1) {
       case 0:
-        tmp = new Unravel(Pack_instance.zg($this.yd_1, r));
+        tmp = new Unravel(Pack_instance.bh($this.yd_1, r));
         break;
       case 1:
-        tmp = new Belt(Pack_instance.zg($this.yd_1, r));
+        tmp = new Belt(Pack_instance.bh($this.yd_1, r));
         break;
       case 2:
-        tmp = new Knots(Pack_instance.ah($this.yd_1, r));
+        tmp = new Knots(Pack_instance.ch($this.yd_1, r));
         break;
       case 3:
-        tmp = new Pegs(Pack_instance.bh($this.yd_1, r));
+        tmp = new Pegs(Pack_instance.dh($this.yd_1, r));
         break;
       default:
         noWhenBranchMatchedException();
@@ -7182,7 +7185,7 @@ if (typeof Math.hypot === 'undefined') {
     var tape = new Tape();
     var stripes = ArrayList_init_$Create$();
     var tmp1_safe_receiver = p instanceof Pegs ? p : null;
-    var tmp2_safe_receiver = tmp1_safe_receiver == null ? null : tmp1_safe_receiver.fh_1;
+    var tmp2_safe_receiver = tmp1_safe_receiver == null ? null : tmp1_safe_receiver.hh_1;
     var tmp_0;
     if (tmp2_safe_receiver == null) {
       tmp_0 = null;
@@ -7259,7 +7262,7 @@ if (typeof Math.hypot === 'undefined') {
             inductionVariable = inductionVariable + 1 | 0;
             var tmp0 = low[i];
             // Inline function 'kotlin.comparisons.minOf' call
-            var b = p.fh_1.j(i).length;
+            var b = p.hh_1.j(i).length;
             low[i] = Math.min(tmp0, b);
           }
            while (inductionVariable <= last);
@@ -7276,8 +7279,8 @@ if (typeof Math.hypot === 'undefined') {
       }
     }
     var s = tmp_5;
-    $this.ue_1 = s;
-    $this.ud_1.kh(s, $this.td_1.jh($this.xd_1, $this.yd_1), cut);
+    $this.we_1 = s;
+    $this.ud_1.mh(s, $this.td_1.lh($this.xd_1, $this.yd_1), cut);
   }
   function colors($this, p, tape, out) {
     var progression = step(until(0, tape.pb_1), 4);
@@ -7292,7 +7295,7 @@ if (typeof Math.hypot === 'undefined') {
           case 2:
             // Inline function 'kotlin.collections.plusAssign' call
 
-            var element = (p instanceof Spools ? p : THROW_CCE()).ab_1.lh(tape.ob_1[i + 1 | 0]).uc_1;
+            var element = (p instanceof Spools ? p : THROW_CCE()).ab_1.nh(tape.ob_1[i + 1 | 0]).uc_1;
             out.f(element);
             break;
           case 3:
@@ -7308,7 +7311,7 @@ if (typeof Math.hypot === 'undefined') {
        while (!(i === last));
   }
   function act($this, i) {
-    var tmp0_elvis_lhs = $this.ue_1;
+    var tmp0_elvis_lhs = $this.we_1;
     var tmp;
     if (tmp0_elvis_lhs == null) {
       return false;
@@ -7316,37 +7319,37 @@ if (typeof Math.hypot === 'undefined') {
       tmp = tmp0_elvis_lhs;
     }
     var s = tmp;
-    $this.ve_1.v3();
-    if (!s.af_1.lc(i, $this.ve_1)) {
-      var n = s.mh(i);
-      $this.sd_1.nh(n.equals(Note_COVERED_getInstance()) ? Cue_COVERED_getInstance() : Cue_REFUSE_getInstance(), 0, 0.0);
+    $this.xe_1.v3();
+    if (!s.cf_1.lc(i, $this.xe_1)) {
+      var n = s.oh(i);
+      $this.sd_1.ph(n.equals(Note_COVERED_getInstance()) ? Cue_COVERED_getInstance() : Cue_REFUSE_getInstance(), 0, 0.0);
       var tmp1_safe_receiver = s instanceof Loom ? s : null;
       var tmp2_elvis_lhs = tmp1_safe_receiver == null ? null : tmp1_safe_receiver.dd(i);
       say($this, n, tmp2_elvis_lhs == null ? 0 : tmp2_elvis_lhs);
       return false;
     }
-    s.ij($this.ve_1);
+    s.pj($this.xe_1);
     var tmp0 = $this.zd_1;
     // Inline function 'kotlin.collections.plusAssign' call
     var element = 'a' + i;
     tmp0.f(element);
-    var tmp3_safe_receiver = $this.qe_1;
-    if ((tmp3_safe_receiver == null ? null : getOrNull(tmp3_safe_receiver, $this.re_1)) === i) {
-      $this.re_1 = $this.re_1 + 1 | 0;
+    var tmp3_safe_receiver = $this.se_1;
+    if ((tmp3_safe_receiver == null ? null : getOrNull(tmp3_safe_receiver, $this.te_1)) === i) {
+      $this.te_1 = $this.te_1 + 1 | 0;
     } else {
-      $this.qe_1 = null;
+      $this.se_1 = null;
     }
-    $this.ud_1.xf_1 = -1;
+    $this.ud_1.zf_1 = -1;
     var tmp_0 = $this;
     // Inline function 'kotlin.comparisons.maxOf' call
-    var a = $this.me_1;
-    tmp_0.me_1 = Math.max(a, 0.5);
-    $this.jj();
-    $this.kj();
+    var a = $this.oe_1;
+    tmp_0.oe_1 = Math.max(a, 0.5);
+    $this.qj();
+    $this.rj();
     return true;
   }
   function hooked($this, i) {
-    var tmp0_elvis_lhs = $this.ue_1;
+    var tmp0_elvis_lhs = $this.we_1;
     var tmp;
     if (tmp0_elvis_lhs == null) {
       return Unit_instance;
@@ -7354,35 +7357,35 @@ if (typeof Math.hypot === 'undefined') {
       tmp = tmp0_elvis_lhs;
     }
     var s = tmp;
-    $this.ve_1.v3();
-    var tmp1_safe_receiver = s.hf_1;
+    $this.xe_1.v3();
+    var tmp1_safe_receiver = s.jf_1;
     if ((tmp1_safe_receiver == null ? null : tmp1_safe_receiver.l1(i)) === false) {
-      s.mh(i);
+      s.oh(i);
       say($this, Note_PICK_getInstance());
-      $this.sd_1.nh(Cue_REFUSE_getInstance(), 0, 0.0);
+      $this.sd_1.ph(Cue_REFUSE_getInstance(), 0, 0.0);
       return Unit_instance;
     }
-    if (!s.af_1.hd(i, $this.ve_1)) {
-      say($this, s.mh(i));
-      $this.sd_1.nh(Cue_REFUSE_getInstance(), 0, 0.0);
+    if (!s.cf_1.hd(i, $this.xe_1)) {
+      say($this, s.oh(i));
+      $this.sd_1.ph(Cue_REFUSE_getInstance(), 0, 0.0);
       return Unit_instance;
     }
     choosing($this, false);
-    s.ij($this.ve_1);
-    $this.sd_1.nh(Cue_HOOK_getInstance(), 0, 0.0);
+    s.pj($this.xe_1);
+    $this.sd_1.ph(Cue_HOOK_getInstance(), 0, 0.0);
     used($this, Tool_HOOK_getInstance(), 'h' + i);
   }
   function say($this, n, v) {
     v = v === VOID ? 0 : v;
     if (n.equals(Note_NONE_getInstance()))
       return Unit_instance;
-    $this.he_1 = n;
-    $this.ie_1 = v;
-    $this.je_1 = $this.je_1 + 1 | 0;
-    $this.kj();
+    $this.je_1 = n;
+    $this.ke_1 = v;
+    $this.le_1 = $this.le_1 + 1 | 0;
+    $this.rj();
   }
   function choosing($this, on) {
-    var tmp0_elvis_lhs = $this.ue_1;
+    var tmp0_elvis_lhs = $this.we_1;
     var tmp;
     if (tmp0_elvis_lhs == null) {
       return Unit_instance;
@@ -7392,7 +7395,7 @@ if (typeof Math.hypot === 'undefined') {
     var s = tmp;
     var tmp_0 = s;
     var tmp_1;
-    if (on && s.af_1.kd()) {
+    if (on && s.cf_1.kd()) {
       // Inline function 'kotlin.collections.ifEmpty' call
       var this_0 = worth($this);
       var tmp_2;
@@ -7405,8 +7408,8 @@ if (typeof Math.hypot === 'undefined') {
     } else {
       tmp_1 = null;
     }
-    tmp_0.hf_1 = tmp_1;
-    s.gf_1 = on;
+    tmp_0.jf_1 = tmp_1;
+    s.if_1 = on;
   }
   function opens($this) {
     if ($this.be_1)
@@ -7450,7 +7453,7 @@ if (typeof Math.hypot === 'undefined') {
     return tmp;
   }
   function worth($this) {
-    var tmp0_elvis_lhs = $this.ue_1;
+    var tmp0_elvis_lhs = $this.we_1;
     var tmp;
     if (tmp0_elvis_lhs == null) {
       return emptyList();
@@ -7459,36 +7462,36 @@ if (typeof Math.hypot === 'undefined') {
     }
     var s = tmp;
     // Inline function 'kotlin.collections.filter' call
-    var tmp0 = s.af_1.ld();
+    var tmp0 = s.cf_1.ld();
     // Inline function 'kotlin.collections.filterTo' call
     var destination = ArrayList_init_$Create$();
     var _iterator__ex2g4s = tmp0.g();
     while (_iterator__ex2g4s.h()) {
       var element = _iterator__ex2g4s.i();
-      if (s.lj(element)) {
+      if (s.sj(element)) {
         destination.f(element);
       }
     }
     return destination;
   }
   function offer($this, t) {
-    $this.ce_1 = t;
-    $this.kj();
+    $this.ee_1 = t;
+    $this.rj();
   }
   function used($this, t, a) {
-    $this.td_1.mj(t, -1);
+    $this.td_1.tj(t, -1);
     // Inline function 'kotlin.collections.plusAssign' call
     $this.zd_1.f(a);
     $this.ae_1 = $this.ae_1 + 1 | 0;
-    $this.qe_1 = null;
-    $this.ud_1.xf_1 = -1;
-    $this.le_1 = $this.le_1 + 1 | 0;
-    $this.ke_1 = false;
-    $this.jj();
-    $this.kj();
+    $this.se_1 = null;
+    $this.ud_1.zf_1 = -1;
+    $this.ne_1 = $this.ne_1 + 1 | 0;
+    $this.me_1 = false;
+    $this.qj();
+    $this.rj();
   }
   function think($this, found) {
-    var tmp0_elvis_lhs = $this.ue_1;
+    var tmp0_elvis_lhs = $this.we_1;
     var tmp;
     if (tmp0_elvis_lhs == null) {
       return Unit_instance;
@@ -7501,28 +7504,28 @@ if (typeof Math.hypot === 'undefined') {
       null;
     else {
       // Inline function 'kotlin.let' call
-      if (tmp1_safe_receiver.ek_1 >= 0) {
-        tmp1_safe_receiver.rk(-1);
+      if (tmp1_safe_receiver.lk_1 >= 0) {
+        tmp1_safe_receiver.yk(-1);
       }
     }
-    var tmp2_safe_receiver = $this.qe_1;
-    var known = tmp2_safe_receiver == null ? null : getOrNull(tmp2_safe_receiver, $this.re_1);
+    var tmp2_safe_receiver = $this.se_1;
+    var known = tmp2_safe_receiver == null ? null : getOrNull(tmp2_safe_receiver, $this.te_1);
     if (!(known == null)) {
-      $this.ud_1.xf_1 = known;
+      $this.ud_1.zf_1 = known;
       found();
-      $this.kj();
+      $this.rj();
       return Unit_instance;
     }
-    var e = $this.le_1;
+    var e = $this.ne_1;
     var n = $this.zd_1.k();
-    var q = s.af_1.dc();
-    $this.ke_1 = true;
-    $this.kj();
+    var q = s.cf_1.dc();
+    $this.me_1 = true;
+    $this.rj();
     var tmp_0 = Game$think$lambda(q);
-    $this.sd_1.sk(tmp_0, Game$think$lambda_0(e, $this, n, found));
+    $this.sd_1.zk(tmp_0, Game$think$lambda_0(e, $this, n, found));
   }
   function tick($this, dt) {
-    var tmp0_elvis_lhs = $this.ue_1;
+    var tmp0_elvis_lhs = $this.we_1;
     var tmp;
     if (tmp0_elvis_lhs == null) {
       return Unit_instance;
@@ -7530,68 +7533,68 @@ if (typeof Math.hypot === 'undefined') {
       tmp = tmp0_elvis_lhs;
     }
     var s = tmp;
-    var c = s.bf_1;
+    var c = s.df_1;
     var inductionVariable = 0;
-    var last = c.yk_1;
+    var last = c.fl_1;
     if (inductionVariable < last)
       do {
         var i = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
-        $this.sd_1.nh(c.tk_1[i], c.wk_1[i], c.xk_1[i]);
+        $this.sd_1.ph(c.al_1[i], c.dl_1[i], c.el_1[i]);
       }
        while (inductionVariable < last);
     if (!$this.wd_1.equals(Phase_PLAY_getInstance()))
       return Unit_instance;
-    $this.me_1 = $this.me_1 - dt;
-    var p = s.af_1;
+    $this.oe_1 = $this.oe_1 - dt;
+    var p = s.cf_1;
     if (p.tc()) {
-      if (s.zk())
-        $this.ne_1 = $this.ne_1 + dt;
-      if ($this.ne_1 > 0.45) {
+      if (s.gl())
+        $this.pe_1 = $this.pe_1 + dt;
+      if ($this.pe_1 > 0.45) {
         win($this);
       }
       return Unit_instance;
     }
     if (p.kd()) {
-      if (s.zk())
-        $this.ne_1 = $this.ne_1 + dt;
-      if ($this.ne_1 > 0.9 && !s.gf_1 && $this.ce_1 == null && !$this.de_1) {
+      if (s.gl())
+        $this.pe_1 = $this.pe_1 + dt;
+      if ($this.pe_1 > 0.9 && !s.if_1 && $this.ee_1 == null && !$this.fe_1) {
         $this.wd_1 = Phase_STUCK_getInstance();
-        $this.sd_1.nh(Cue_STUCK_getInstance(), 0, 0.0);
-        $this.kj();
+        $this.sd_1.ph(Cue_STUCK_getInstance(), 0, 0.0);
+        $this.rj();
       }
       return Unit_instance;
     }
-    $this.ne_1 = 0.0;
-    if ($this.me_1 > 0.0)
+    $this.pe_1 = 0.0;
+    if ($this.oe_1 > 0.0)
       return Unit_instance;
-    if ($this.te_1) {
-      $this.me_1 = 0.2;
+    if ($this.ve_1) {
+      $this.oe_1 = 0.2;
       var m = p.gc();
       // Inline function 'kotlin.collections.isNotEmpty' call
       // Inline function 'kotlin.collections.isEmpty' call
       if (!(m.length === 0)) {
-        act($this, m[$this.oe_1.r(m.length)]);
+        act($this, m[$this.qe_1.r(m.length)]);
       }
     } else {
-      if ($this.pe_1) {
-        var tmp1_safe_receiver = $this.qe_1;
-        var w = tmp1_safe_receiver == null ? null : getOrNull(tmp1_safe_receiver, $this.re_1);
+      if ($this.re_1) {
+        var tmp1_safe_receiver = $this.se_1;
+        var w = tmp1_safe_receiver == null ? null : getOrNull(tmp1_safe_receiver, $this.te_1);
         if (!(w == null)) {
-          $this.me_1 = $this.se_1;
-          var k = $this.re_1;
+          $this.oe_1 = $this.ue_1;
+          var k = $this.te_1;
           if (act($this, w)) {
-            $this.me_1 = $this.se_1;
-          } else if (k === $this.re_1)
-            $this.qe_1 = null;
-        } else if (!$this.ke_1) {
+            $this.oe_1 = $this.ue_1;
+          } else if (k === $this.te_1)
+            $this.se_1 = null;
+        } else if (!$this.me_1) {
           think($this, Game$tick$lambda);
         }
       } else {
         var tmp_0;
-        if ($this.yd_1 === 1 && $this.ud_1.xf_1 < 0 && !$this.ke_1 && !s.gf_1 && s.zk()) {
+        if ($this.yd_1 === 1 && $this.ud_1.zf_1 < 0 && !$this.me_1 && !s.if_1 && s.gl()) {
           var tmp2_safe_receiver = s instanceof Stand ? s : null;
-          var tmp3_safe_receiver = tmp2_safe_receiver == null ? null : tmp2_safe_receiver.ek_1;
+          var tmp3_safe_receiver = tmp2_safe_receiver == null ? null : tmp2_safe_receiver.lk_1;
           var tmp_1;
           if (tmp3_safe_receiver == null) {
             tmp_1 = null;
@@ -7611,26 +7614,26 @@ if (typeof Math.hypot === 'undefined') {
   }
   function win($this) {
     $this.wd_1 = Phase_WON_getInstance();
-    $this.ee_1 = $this.ae_1 === 0 ? 3 : $this.ae_1 <= 2 ? 2 : 1;
-    var h = $this.al($this.xd_1, $this.yd_1);
+    $this.ge_1 = $this.ae_1 === 0 ? 3 : $this.ae_1 <= 2 ? 2 : 1;
+    var h = $this.hl($this.xd_1, $this.yd_1);
     var tmp = $this;
     // Inline function 'kotlin.intArrayOf' call
-    tmp.fe_1 = (new Int32Array([20, 35, 60]))[h] + imul($this.ee_1, 2) | 0;
+    tmp.he_1 = (new Int32Array([20, 35, 60]))[h] + imul($this.ge_1, 2) | 0;
     var _receiver__tnumb7 = $this.td_1;
-    _receiver__tnumb7.cl(_receiver__tnumb7.bl() + $this.fe_1 | 0);
-    $this.td_1.dl($this.xd_1, $this.yd_1, $this.ee_1);
-    $this.td_1.el(null);
-    var tmp0_safe_receiver = $this.ue_1;
+    _receiver__tnumb7.jl(_receiver__tnumb7.il() + $this.he_1 | 0);
+    $this.td_1.kl($this.xd_1, $this.yd_1, $this.ge_1);
+    $this.td_1.ll(null);
+    var tmp0_safe_receiver = $this.we_1;
     if (tmp0_safe_receiver == null)
       null;
     else {
       // Inline function 'kotlin.let' call
-      $this.td_1.fl(tmp0_safe_receiver.df_1);
+      $this.td_1.ml(tmp0_safe_receiver.ff_1);
     }
-    $this.ud_1.xf_1 = -1;
-    $this.ud_1.gl();
-    $this.sd_1.nh(Cue_WIN_getInstance(), 0, $this.ee_1);
-    $this.kj();
+    $this.ud_1.zf_1 = -1;
+    $this.ud_1.nl();
+    $this.sd_1.ph(Cue_WIN_getInstance(), 0, $this.ge_1);
+    $this.rj();
   }
   function Game$tick$ref(p0) {
     return constructCallableReference(function (p0_0) {
@@ -7641,7 +7644,7 @@ if (typeof Math.hypot === 'undefined') {
   }
   function Game$tool$lambda(this$0) {
     return function () {
-      this$0.td_1.mj(Tool_HINT_getInstance(), -1);
+      this$0.td_1.tj(Tool_HINT_getInstance(), -1);
       return Unit_instance;
     };
   }
@@ -7654,7 +7657,7 @@ if (typeof Math.hypot === 'undefined') {
       } else {
         tmp_0 = 64;
       }
-      var tmp0_safe_receiver = tmp.hl($q, tmp_0);
+      var tmp0_safe_receiver = tmp.ol($q, tmp_0);
       var tmp_1;
       if (tmp0_safe_receiver == null) {
         tmp_1 = null;
@@ -7674,7 +7677,7 @@ if (typeof Math.hypot === 'undefined') {
       var tmp_3;
       if (tmp1_elvis_lhs == null) {
         // Inline function 'kotlin.let' call
-        var it = Solver_instance.il($q, 1);
+        var it = Solver_instance.pl($q, 1);
         var tmp_4;
         if (it < 0) {
           tmp_4 = null;
@@ -7692,15 +7695,15 @@ if (typeof Math.hypot === 'undefined') {
   function Game$think$lambda_0($e, this$0, $n, $found) {
     return function (w) {
       var tmp;
-      if ($e === this$0.le_1) {
-        this$0.ke_1 = false;
+      if ($e === this$0.ne_1) {
+        this$0.me_1 = false;
         if (!(w == null) && $n === this$0.zd_1.k() && this$0.wd_1.equals(Phase_PLAY_getInstance())) {
-          this$0.qe_1 = w;
-          this$0.re_1 = 0;
-          this$0.ud_1.xf_1 = w[0];
+          this$0.se_1 = w;
+          this$0.te_1 = 0;
+          this$0.ud_1.zf_1 = w[0];
           $found();
         }
-        this$0.kj();
+        this$0.rj();
         tmp = Unit_instance;
       }
       return Unit_instance;
@@ -7725,64 +7728,66 @@ if (typeof Math.hypot === 'undefined') {
     this.zd_1 = ArrayList_init_$Create$();
     this.ae_1 = 0;
     this.be_1 = false;
-    this.ce_1 = null;
-    this.de_1 = false;
-    this.ee_1 = 0;
-    this.fe_1 = 0;
-    this.ge_1 = false;
-    this.he_1 = Note_NONE_getInstance();
-    this.ie_1 = 0;
-    this.je_1 = 0;
-    this.ke_1 = false;
+    this.ce_1 = 0;
+    this.de_1 = 0;
+    this.ee_1 = null;
+    this.fe_1 = false;
+    this.ge_1 = 0;
+    this.he_1 = 0;
+    this.ie_1 = false;
+    this.je_1 = Note_NONE_getInstance();
+    this.ke_1 = 0;
     this.le_1 = 0;
-    this.me_1 = 0.0;
-    this.ne_1 = 0.0;
-    this.oe_1 = Random_0(77);
-    this.pe_1 = false;
-    this.qe_1 = null;
-    this.re_1 = 0;
-    this.se_1 = 0.5;
-    this.te_1 = false;
-    this.ue_1 = null;
-    this.jl();
-    this.ve_1 = new Tape();
+    this.me_1 = false;
+    this.ne_1 = 0;
+    this.oe_1 = 0.0;
+    this.pe_1 = 0.0;
+    this.qe_1 = Random_0(77);
+    this.re_1 = false;
+    this.se_1 = null;
+    this.te_1 = 0;
+    this.ue_1 = 0.5;
+    this.ve_1 = false;
+    this.we_1 = null;
+    this.ql();
+    this.xe_1 = new Tape();
   }
-  protoOf(Game).jl = function () {
-    this.ud_1.ll(this.td_1.kl('shapes', false));
-    if (!this.wd_1.equals(Phase_HOME_getInstance()) || !(this.ue_1 == null)) {
-      this.ud_1.ml(this.td_1.jh(this.xd_1, this.yd_1));
+  protoOf(Game).ql = function () {
+    this.ud_1.sl(this.td_1.rl('shapes', false));
+    if (!this.wd_1.equals(Phase_HOME_getInstance()) || !(this.we_1 == null)) {
+      this.ud_1.tl(this.td_1.lh(this.xd_1, this.yd_1));
     }
   };
-  protoOf(Game).ze = function (m) {
-    return book(this, m).vg_1;
+  protoOf(Game).bf = function (m) {
+    return book(this, m).xg_1;
   };
-  protoOf(Game).al = function (m, n) {
-    return book(this, m).nl(index(this, m, n));
+  protoOf(Game).hl = function (m, n) {
+    return book(this, m).ul(index(this, m, n));
   };
-  protoOf(Game).ol = function (m) {
-    this.jj();
-    this.le_1 = this.le_1 + 1 | 0;
+  protoOf(Game).vl = function (m) {
+    this.qj();
+    this.ne_1 = this.ne_1 + 1 | 0;
     clear(this);
     this.wd_1 = Phase_HOME_getInstance();
     this.xd_1 = m;
-    this.td_1.pl(m);
-    this.ue_1 = null;
-    this.ud_1.sl(this.td_1.ql(), this.td_1.rl(m));
-    this.kj();
+    this.td_1.wl(m);
+    this.we_1 = null;
+    this.ud_1.zl(this.td_1.xl(), this.td_1.yl(m));
+    this.rj();
   };
-  protoOf(Game).tl = function (m, $super) {
-    m = m === VOID ? this.td_1.ul() : m;
+  protoOf(Game).am = function (m, $super) {
+    m = m === VOID ? this.td_1.bm() : m;
     var tmp;
     if ($super === VOID) {
-      this.ol(m);
+      this.vl(m);
       tmp = Unit_instance;
     } else {
-      tmp = $super.ol.call(this, m);
+      tmp = $super.vl.call(this, m);
     }
     return tmp;
   };
-  protoOf(Game).vl = function () {
-    var tmp0_elvis_lhs = this.td_1.wl();
+  protoOf(Game).cm = function () {
+    var tmp0_elvis_lhs = this.td_1.dm();
     var tmp;
     if (tmp0_elvis_lhs == null) {
       return false;
@@ -7830,11 +7835,27 @@ if (typeof Math.hypot === 'undefined') {
       tmp_3 = '';
     }
     var tmp$ret$2 = tmp_3;
-    this.xl(m, tmp_2, tmp$ret$2);
+    this.em(m, tmp_2, tmp$ret$2);
+    var tmp4_safe_receiver = getOrNull_1(f, 3);
+    var tmp5_safe_receiver = tmp4_safe_receiver == null ? null : split(tmp4_safe_receiver, charArrayOf([_Char___init__impl__6a9atx(46)]));
+    if (tmp5_safe_receiver == null)
+      null;
+    else {
+      // Inline function 'kotlin.let' call
+      var tmp_4 = this;
+      var tmp0_elvis_lhs_0 = toIntOrNull(tmp5_safe_receiver.j(0));
+      tmp_4.ce_1 = tmp0_elvis_lhs_0 == null ? 0 : tmp0_elvis_lhs_0;
+      var tmp_5 = this;
+      var tmp1_safe_receiver = getOrNull_1(tmp5_safe_receiver, 1);
+      var tmp2_elvis_lhs = tmp1_safe_receiver == null ? null : toIntOrNull(tmp1_safe_receiver);
+      tmp_5.de_1 = tmp2_elvis_lhs == null ? 0 : tmp2_elvis_lhs;
+      this.ae_1 = this.ae_1 + this.ce_1 | 0;
+      this.rj();
+    }
     return true;
   };
-  protoOf(Game).yl = function () {
-    var tmp0_safe_receiver = this.td_1.wl();
+  protoOf(Game).fm = function () {
+    var tmp0_safe_receiver = this.td_1.dm();
     var tmp1_safe_receiver = tmp0_safe_receiver == null ? null : split(tmp0_safe_receiver, charArrayOf([_Char___init__impl__6a9atx(58)]));
     var tmp;
     if (tmp1_safe_receiver == null) {
@@ -7876,14 +7897,16 @@ if (typeof Math.hypot === 'undefined') {
     }
     return tmp;
   };
-  protoOf(Game).xl = function (m, n, past) {
-    this.le_1 = this.le_1 + 1 | 0;
+  protoOf(Game).em = function (m, n, past) {
+    this.ne_1 = this.ne_1 + 1 | 0;
     clear(this);
     this.xd_1 = m;
     this.yd_1 = n;
-    this.td_1.pl(m);
+    this.td_1.wl(m);
     this.wd_1 = Phase_PLAY_getInstance();
     this.ae_1 = 0;
+    this.ce_1 = 0;
+    this.de_1 = 0;
     // Inline function 'kotlin.collections.filter' call
     var tmp0 = split(past, charArrayOf([_Char___init__impl__6a9atx(44)]));
     // Inline function 'kotlin.collections.filterTo' call
@@ -7897,32 +7920,43 @@ if (typeof Math.hypot === 'undefined') {
       }
     }
     build(this, destination);
-    this.me_1 = 0.7;
-    this.kj();
+    this.oe_1 = 0.7;
+    this.rj();
   };
-  protoOf(Game).zl = function (m, n, past, $super) {
+  protoOf(Game).gm = function (m, n, past, $super) {
     past = past === VOID ? '' : past;
     var tmp;
     if ($super === VOID) {
-      this.xl(m, n, past);
+      this.em(m, n, past);
       tmp = Unit_instance;
     } else {
-      tmp = $super.xl.call(this, m, n, past);
+      tmp = $super.em.call(this, m, n, past);
     }
     return tmp;
   };
-  protoOf(Game).am = function () {
-    return this.zl(this.xd_1, this.yd_1);
+  protoOf(Game).hm = function () {
+    return this.gm(this.xd_1, this.yd_1);
   };
-  protoOf(Game).jj = function () {
-    if (this.wd_1.equals(Phase_PLAY_getInstance()) || this.wd_1.equals(Phase_STUCK_getInstance())) {
-      this.td_1.el(this.zd_1.q() ? null : this.xd_1.u1_1 + ':' + this.yd_1 + ':' + joinToString_0(this.zd_1, ','));
+  protoOf(Game).qj = function () {
+    if (!this.wd_1.equals(Phase_PLAY_getInstance()) && !this.wd_1.equals(Phase_STUCK_getInstance()))
+      return Unit_instance;
+    // Inline function 'kotlin.collections.isNotEmpty' call
+    if (!this.zd_1.q()) {
+      this.td_1.ll(this.xd_1.u1_1 + ':' + this.yd_1 + ':' + joinToString_0(this.zd_1, ',') + ((this.ce_1 + this.de_1 | 0) > 0 ? ':' + this.ce_1 + '.' + this.de_1 : ''));
+    } else {
+      if (equals(this.fm(), to(this.xd_1, this.yd_1))) {
+        this.td_1.ll(null);
+      }
     }
   };
-  protoOf(Game).bm = function (x, y) {
+  protoOf(Game).im = function () {
+    this.de_1 = this.de_1 + 1 | 0;
+    this.qj();
+  };
+  protoOf(Game).jm = function (x, y) {
     if (!this.wd_1.equals(Phase_PLAY_getInstance()))
       return Unit_instance;
-    var tmp0_elvis_lhs = this.ue_1;
+    var tmp0_elvis_lhs = this.we_1;
     var tmp;
     if (tmp0_elvis_lhs == null) {
       return Unit_instance;
@@ -7930,10 +7964,10 @@ if (typeof Math.hypot === 'undefined') {
       tmp = tmp0_elvis_lhs;
     }
     var s = tmp;
-    var i = s.cm(x, y);
+    var i = s.km(x, y);
     if (i === -2) {
-      this.de_1 = true;
-      this.kj();
+      this.fe_1 = true;
+      this.rj();
       return Unit_instance;
     }
     if (i === -1) {
@@ -7941,11 +7975,11 @@ if (typeof Math.hypot === 'undefined') {
       if (tmp1_safe_receiver == null)
         null;
       else {
-        tmp1_safe_receiver.rk(-1);
+        tmp1_safe_receiver.yk(-1);
       }
       return Unit_instance;
     }
-    if (s.gf_1) {
+    if (s.if_1) {
       hooked(this, i);
       return Unit_instance;
     }
@@ -7953,54 +7987,54 @@ if (typeof Math.hypot === 'undefined') {
       act(this, i);
       return Unit_instance;
     }
-    var tmp_0 = s.af_1;
+    var tmp_0 = s.cf_1;
     var g = tmp_0 instanceof Pegs ? tmp_0 : THROW_CCE();
-    var c = s.ek_1;
+    var c = s.lk_1;
     if (c === i) {
-      s.rk(-1);
+      s.yk(-1);
     } else {
-      if (c >= 0 && g.em(c, i) > 0)
+      if (c >= 0 && g.mm(c, i) > 0)
         act(this, imul(c, 32) + i | 0);
       else {
         var tmp_1;
         // Inline function 'kotlin.collections.isNotEmpty' call
         // Inline function 'kotlin.collections.isEmpty' call
-        if (!(g.fh_1.j(i).length === 0)) {
-          tmp_1 = !g.dm(i);
+        if (!(g.hh_1.j(i).length === 0)) {
+          tmp_1 = !g.lm(i);
         } else {
           tmp_1 = false;
         }
         if (tmp_1) {
-          s.rk(i);
+          s.yk(i);
         } else {
-          s.mh(i);
+          s.oh(i);
           if (c >= 0) {
-            this.sd_1.nh(Cue_REFUSE_getInstance(), 0, 0.0);
+            this.sd_1.ph(Cue_REFUSE_getInstance(), 0, 0.0);
           }
         }
       }
     }
   };
-  protoOf(Game).fm = function (x, y) {
+  protoOf(Game).nm = function (x, y) {
     var tmp;
     if (this.wd_1.equals(Phase_PLAY_getInstance())) {
-      var tmp0_safe_receiver = this.ue_1;
-      var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.cm(x, y);
+      var tmp0_safe_receiver = this.we_1;
+      var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.km(x, y);
       tmp = !((tmp1_elvis_lhs == null ? -1 : tmp1_elvis_lhs) === -1);
     } else {
       tmp = false;
     }
     return tmp;
   };
-  protoOf(Game).gm = function () {
-    this.ce_1 = null;
-    this.de_1 = false;
-    this.kj();
+  protoOf(Game).om = function () {
+    this.ee_1 = null;
+    this.fe_1 = false;
+    this.rj();
   };
-  protoOf(Game).hm = function (t) {
+  protoOf(Game).pm = function (t) {
     if (!this.wd_1.equals(Phase_PLAY_getInstance()) && !this.wd_1.equals(Phase_STUCK_getInstance()))
       return Unit_instance;
-    var tmp0_elvis_lhs = this.ue_1;
+    var tmp0_elvis_lhs = this.we_1;
     var tmp;
     if (tmp0_elvis_lhs == null) {
       return Unit_instance;
@@ -8008,9 +8042,9 @@ if (typeof Math.hypot === 'undefined') {
       tmp = tmp0_elvis_lhs;
     }
     var s = tmp;
-    if (s.gf_1) {
+    if (s.if_1) {
       choosing(this, false);
-      this.kj();
+      this.rj();
       if (t.equals(Tool_HOOK_getInstance()))
         return Unit_instance;
     }
@@ -8046,17 +8080,17 @@ if (typeof Math.hypot === 'undefined') {
     }
     if (tmp_0)
       return Unit_instance;
-    if (this.td_1.im(t) <= 0) {
+    if (this.td_1.qm(t) <= 0) {
       offer(this, t);
       return Unit_instance;
     }
     if (this.wd_1.equals(Phase_STUCK_getInstance()) && !t.equals(Tool_HINT_getInstance())) {
       this.wd_1 = Phase_PLAY_getInstance();
-      this.ne_1 = 0.0;
+      this.pe_1 = 0.0;
     }
     switch (t.v1_1) {
       case 3:
-        if (!this.ke_1 && this.ud_1.xf_1 < 0 && !s.af_1.tc()) {
+        if (!this.me_1 && this.ud_1.zf_1 < 0 && !s.cf_1.tc()) {
           think(this, Game$tool$lambda(this));
         }
 
@@ -8066,10 +8100,10 @@ if (typeof Math.hypot === 'undefined') {
         say(this, Note_PICK_getInstance());
         break;
       case 1:
-        var seed = 1 + this.oe_1.r(1000000) | 0;
-        if (s.af_1.jd(seed)) {
-          s.jm();
-          this.sd_1.nh(Cue_SHUFFLE_getInstance(), 0, 0.0);
+        var seed = 1 + this.qe_1.r(1000000) | 0;
+        if (s.cf_1.jd(seed)) {
+          s.rm();
+          this.sd_1.ph(Cue_SHUFFLE_getInstance(), 0, 0.0);
           used(this, t, 's' + seed);
         } else {
           say(this, Note_WAIT_getInstance());
@@ -8113,24 +8147,25 @@ if (typeof Math.hypot === 'undefined') {
 
         var past = destination;
         var keep = this.ae_1;
-        this.le_1 = this.le_1 + 1 | 0;
-        this.ke_1 = false;
-        this.qe_1 = null;
+        this.ne_1 = this.ne_1 + 1 | 0;
+        this.me_1 = false;
+        this.se_1 = null;
         build(this, past, false);
         this.ae_1 = keep + 1 | 0;
-        this.td_1.mj(t, -1);
-        this.sd_1.nh(Cue_SHUFFLE_getInstance(), 0, 1.0);
-        this.jj();
-        this.kj();
+        this.ce_1 = this.ce_1 + 1 | 0;
+        this.td_1.tj(t, -1);
+        this.sd_1.ph(Cue_SHUFFLE_getInstance(), 0, 1.0);
+        this.qj();
+        this.rj();
         break;
       default:
         noWhenBranchMatchedException();
         break;
     }
   };
-  protoOf(Game).km = function () {
-    this.de_1 = false;
-    var tmp0_elvis_lhs = this.ue_1;
+  protoOf(Game).sm = function () {
+    this.fe_1 = false;
+    var tmp0_elvis_lhs = this.we_1;
     var tmp;
     if (tmp0_elvis_lhs == null) {
       return Unit_instance;
@@ -8138,64 +8173,64 @@ if (typeof Math.hypot === 'undefined') {
       tmp = tmp0_elvis_lhs;
     }
     var s = tmp;
-    if (!this.be_1 && s.af_1.fd()) {
+    if (!this.be_1 && s.cf_1.fd()) {
       this.be_1 = true;
-      s.jm();
+      s.rm();
       // Inline function 'kotlin.collections.plusAssign' call
       this.zd_1.f('o');
       this.ae_1 = this.ae_1 + 1 | 0;
-      this.qe_1 = null;
-      this.sd_1.nh(Cue_UNLOCK_getInstance(), 0, 0.0);
+      this.se_1 = null;
+      this.sd_1.ph(Cue_UNLOCK_getInstance(), 0, 0.0);
       if (this.wd_1.equals(Phase_STUCK_getInstance())) {
         this.wd_1 = Phase_PLAY_getInstance();
-        this.ne_1 = 0.0;
+        this.pe_1 = 0.0;
       }
-      this.jj();
+      this.qj();
     }
-    this.kj();
+    this.rj();
   };
-  protoOf(Game).lm = function () {
-    if (this.td_1.bl() < 150 || this.be_1)
+  protoOf(Game).tm = function () {
+    if (this.td_1.il() < 150 || this.be_1)
       return false;
     var _receiver__tnumb7 = this.td_1;
-    _receiver__tnumb7.cl(_receiver__tnumb7.bl() - 150 | 0);
-    this.km();
+    _receiver__tnumb7.jl(_receiver__tnumb7.il() - 150 | 0);
+    this.sm();
     return true;
   };
-  protoOf(Game).mm = function (t) {
-    if (this.td_1.bl() < t.pm_1)
+  protoOf(Game).um = function (t) {
+    if (this.td_1.il() < t.xm_1)
       return false;
     var _receiver__tnumb7 = this.td_1;
-    _receiver__tnumb7.cl(_receiver__tnumb7.bl() - t.pm_1 | 0);
-    this.rm(t);
+    _receiver__tnumb7.jl(_receiver__tnumb7.il() - t.xm_1 | 0);
+    this.zm(t);
     return true;
   };
-  protoOf(Game).rm = function (t) {
-    this.td_1.mj(t, 1);
-    this.ce_1 = null;
-    this.kj();
-    this.hm(t);
+  protoOf(Game).zm = function (t) {
+    this.td_1.tj(t, 1);
+    this.ee_1 = null;
+    this.rj();
+    this.pm(t);
   };
-  protoOf(Game).sm = function () {
-    if (!this.ge_1 && this.wd_1.equals(Phase_WON_getInstance())) {
-      this.ge_1 = true;
+  protoOf(Game).an = function () {
+    if (!this.ie_1 && this.wd_1.equals(Phase_WON_getInstance())) {
+      this.ie_1 = true;
       var _receiver__tnumb7 = this.td_1;
-      _receiver__tnumb7.cl(_receiver__tnumb7.bl() + this.fe_1 | 0);
-      this.kj();
+      _receiver__tnumb7.jl(_receiver__tnumb7.il() + this.he_1 | 0);
+      this.rj();
     }
   };
-  protoOf(Game).tm = function (n) {
+  protoOf(Game).bn = function (n) {
     var _receiver__tnumb7 = this.td_1;
-    _receiver__tnumb7.cl(_receiver__tnumb7.bl() + n | 0);
-    this.kj();
+    _receiver__tnumb7.jl(_receiver__tnumb7.il() + n | 0);
+    this.rj();
   };
-  protoOf(Game).kj = function () {
+  protoOf(Game).rj = function () {
     var p = _get_puzzle__y9y3d9(this);
     var tmp = this.wd_1;
     var tmp_0 = this.xd_1;
     var tmp_1 = this.yd_1;
-    var tmp_2 = this.wd_1.equals(Phase_HOME_getInstance()) ? 0 : this.al(this.xd_1, this.yd_1);
-    var tmp_3 = this.td_1.bl();
+    var tmp_2 = this.wd_1.equals(Phase_HOME_getInstance()) ? 0 : this.hl(this.xd_1, this.yd_1);
+    var tmp_3 = this.td_1.il();
     // Inline function 'kotlin.collections.map' call
     var this_0 = get_tools(this.xd_1);
     // Inline function 'kotlin.collections.mapTo' call
@@ -8203,16 +8238,16 @@ if (typeof Math.hypot === 'undefined') {
     var _iterator__ex2g4s = this_0.g();
     while (_iterator__ex2g4s.h()) {
       var item = _iterator__ex2g4s.i();
-      var tmp$ret$2 = to(item, this.td_1.im(item));
+      var tmp$ret$2 = to(item, this.td_1.qm(item));
       destination.f(tmp$ret$2);
     }
     var tmp_4 = destination;
     var tmp_5 = p == null ? 0 : numberToInt((1 - p.bd()) * 100);
-    var tmp0_safe_receiver = this.ue_1;
-    var tmp_6 = (tmp0_safe_receiver == null ? null : tmp0_safe_receiver.gf_1) === true;
-    var tmp_7 = this.ke_1;
-    var tmp_8 = this.ce_1;
-    var tmp_9 = this.de_1;
+    var tmp0_safe_receiver = this.we_1;
+    var tmp_6 = (tmp0_safe_receiver == null ? null : tmp0_safe_receiver.if_1) === true;
+    var tmp_7 = this.me_1;
+    var tmp_8 = this.ee_1;
+    var tmp_9 = this.fe_1;
     var tmp_10 = !(p == null) && opens(this);
     var tmp0 = this.zd_1;
     var tmp$ret$3;
@@ -8239,19 +8274,19 @@ if (typeof Math.hypot === 'undefined') {
       tmp$ret$3 = false;
     }
     var tmp_12 = tmp$ret$3;
-    var tmp_13 = this.ee_1;
-    var tmp_14 = this.fe_1;
-    var tmp_15 = this.ge_1;
-    var tmp_16 = this.he_1;
-    var tmp_17 = this.ie_1;
-    var tmp_18 = this.je_1;
+    var tmp_13 = this.ge_1;
+    var tmp_14 = this.he_1;
+    var tmp_15 = this.ie_1;
+    var tmp_16 = this.je_1;
+    var tmp_17 = this.ke_1;
+    var tmp_18 = this.le_1;
     var tmp_19;
     if (!(this.yd_1 === 1)) {
       tmp_19 = 0;
     } else {
       var tmp_20;
       if (p instanceof Belt) {
-        tmp_20 = this.ud_1.xf_1 >= p.bb_1.length;
+        tmp_20 = this.ud_1.zf_1 >= p.bb_1.length;
       } else {
         tmp_20 = false;
       }
@@ -8261,9 +8296,9 @@ if (typeof Math.hypot === 'undefined') {
         tmp_19 = 1;
       }
     }
-    this.sd_1.um(new Hud(tmp, tmp_0, tmp_1, tmp_2, tmp_3, tmp_4, tmp_5, 100, tmp_6, tmp_7, tmp_8, tmp_9, 150, tmp_10, tmp_12, tmp_13, tmp_14, tmp_15, tmp_16, tmp_17, tmp_18, tmp_19, this.wd_1.equals(Phase_STUCK_getInstance()) && !opens(this) ? wayOut(this) : null));
+    this.sd_1.cn(new Hud(tmp, tmp_0, tmp_1, tmp_2, tmp_3, tmp_4, tmp_5, 100, tmp_6, tmp_7, tmp_8, tmp_9, 150, tmp_10, tmp_12, tmp_13, tmp_14, tmp_15, tmp_16, tmp_17, tmp_18, tmp_19, this.wd_1.equals(Phase_STUCK_getInstance()) && !opens(this) ? wayOut(this) : null, this.de_1));
   };
-  function Hud(phase, mode, number, hard, coins, tools, done, total, choosing, thinking, offer, offerSpot, spotPrice, canSpot, canUndo, stars, reward, doubled, note, noteValue, noteId, coach, rescue) {
+  function Hud(phase, mode, number, hard, coins, tools, done, total, choosing, thinking, offer, offerSpot, spotPrice, canSpot, canUndo, stars, reward, doubled, note, noteValue, noteId, coach, rescue, rescued) {
     phase = phase === VOID ? Phase_HOME_getInstance() : phase;
     mode = mode === VOID ? Mode_PICTURE_getInstance() : mode;
     number = number === VOID ? 1 : number;
@@ -8287,57 +8322,60 @@ if (typeof Math.hypot === 'undefined') {
     noteId = noteId === VOID ? 0 : noteId;
     coach = coach === VOID ? 0 : coach;
     rescue = rescue === VOID ? null : rescue;
-    this.vm_1 = phase;
-    this.wm_1 = mode;
-    this.xm_1 = number;
-    this.ym_1 = hard;
-    this.zm_1 = coins;
-    this.an_1 = tools;
-    this.bn_1 = done;
-    this.cn_1 = total;
-    this.dn_1 = choosing;
-    this.en_1 = thinking;
-    this.fn_1 = offer;
-    this.gn_1 = offerSpot;
-    this.hn_1 = spotPrice;
-    this.in_1 = canSpot;
-    this.jn_1 = canUndo;
-    this.kn_1 = stars;
-    this.ln_1 = reward;
-    this.mn_1 = doubled;
-    this.nn_1 = note;
-    this.on_1 = noteValue;
-    this.pn_1 = noteId;
-    this.qn_1 = coach;
-    this.rn_1 = rescue;
+    rescued = rescued === VOID ? 0 : rescued;
+    this.dn_1 = phase;
+    this.en_1 = mode;
+    this.fn_1 = number;
+    this.gn_1 = hard;
+    this.hn_1 = coins;
+    this.in_1 = tools;
+    this.jn_1 = done;
+    this.kn_1 = total;
+    this.ln_1 = choosing;
+    this.mn_1 = thinking;
+    this.nn_1 = offer;
+    this.on_1 = offerSpot;
+    this.pn_1 = spotPrice;
+    this.qn_1 = canSpot;
+    this.rn_1 = canUndo;
+    this.sn_1 = stars;
+    this.tn_1 = reward;
+    this.un_1 = doubled;
+    this.vn_1 = note;
+    this.wn_1 = noteValue;
+    this.xn_1 = noteId;
+    this.yn_1 = coach;
+    this.zn_1 = rescue;
+    this.ao_1 = rescued;
   }
   protoOf(Hud).toString = function () {
-    return 'Hud(phase=' + this.vm_1.toString() + ', mode=' + this.wm_1.toString() + ', number=' + this.xm_1 + ', hard=' + this.ym_1 + ', coins=' + this.zm_1 + ', tools=' + toString_1(this.an_1) + ', done=' + this.bn_1 + ', total=' + this.cn_1 + ', choosing=' + this.dn_1 + ', thinking=' + this.en_1 + ', offer=' + toString_0(this.fn_1) + ', offerSpot=' + this.gn_1 + ', spotPrice=' + this.hn_1 + ', canSpot=' + this.in_1 + ', canUndo=' + this.jn_1 + ', stars=' + this.kn_1 + ', reward=' + this.ln_1 + ', doubled=' + this.mn_1 + ', note=' + this.nn_1.toString() + ', noteValue=' + this.on_1 + ', noteId=' + this.pn_1 + ', coach=' + this.qn_1 + ', rescue=' + toString_0(this.rn_1) + ')';
+    return 'Hud(phase=' + this.dn_1.toString() + ', mode=' + this.en_1.toString() + ', number=' + this.fn_1 + ', hard=' + this.gn_1 + ', coins=' + this.hn_1 + ', tools=' + toString_1(this.in_1) + ', done=' + this.jn_1 + ', total=' + this.kn_1 + ', choosing=' + this.ln_1 + ', thinking=' + this.mn_1 + ', offer=' + toString_0(this.nn_1) + ', offerSpot=' + this.on_1 + ', spotPrice=' + this.pn_1 + ', canSpot=' + this.qn_1 + ', canUndo=' + this.rn_1 + ', stars=' + this.sn_1 + ', reward=' + this.tn_1 + ', doubled=' + this.un_1 + ', note=' + this.vn_1.toString() + ', noteValue=' + this.wn_1 + ', noteId=' + this.xn_1 + ', coach=' + this.yn_1 + ', rescue=' + toString_0(this.zn_1) + ', rescued=' + this.ao_1 + ')';
   };
   protoOf(Hud).hashCode = function () {
-    var result = this.vm_1.hashCode();
-    result = imul(result, 31) + this.wm_1.hashCode() | 0;
-    result = imul(result, 31) + this.xm_1 | 0;
-    result = imul(result, 31) + this.ym_1 | 0;
-    result = imul(result, 31) + this.zm_1 | 0;
-    result = imul(result, 31) + hashCode_0(this.an_1) | 0;
-    result = imul(result, 31) + this.bn_1 | 0;
-    result = imul(result, 31) + this.cn_1 | 0;
-    result = imul(result, 31) + getBooleanHashCode(this.dn_1) | 0;
-    result = imul(result, 31) + getBooleanHashCode(this.en_1) | 0;
-    result = imul(result, 31) + (this.fn_1 == null ? 0 : this.fn_1.hashCode()) | 0;
-    result = imul(result, 31) + getBooleanHashCode(this.gn_1) | 0;
+    var result = this.dn_1.hashCode();
+    result = imul(result, 31) + this.en_1.hashCode() | 0;
+    result = imul(result, 31) + this.fn_1 | 0;
+    result = imul(result, 31) + this.gn_1 | 0;
     result = imul(result, 31) + this.hn_1 | 0;
-    result = imul(result, 31) + getBooleanHashCode(this.in_1) | 0;
-    result = imul(result, 31) + getBooleanHashCode(this.jn_1) | 0;
+    result = imul(result, 31) + hashCode_0(this.in_1) | 0;
+    result = imul(result, 31) + this.jn_1 | 0;
     result = imul(result, 31) + this.kn_1 | 0;
-    result = imul(result, 31) + this.ln_1 | 0;
+    result = imul(result, 31) + getBooleanHashCode(this.ln_1) | 0;
     result = imul(result, 31) + getBooleanHashCode(this.mn_1) | 0;
-    result = imul(result, 31) + this.nn_1.hashCode() | 0;
-    result = imul(result, 31) + this.on_1 | 0;
+    result = imul(result, 31) + (this.nn_1 == null ? 0 : this.nn_1.hashCode()) | 0;
+    result = imul(result, 31) + getBooleanHashCode(this.on_1) | 0;
     result = imul(result, 31) + this.pn_1 | 0;
-    result = imul(result, 31) + this.qn_1 | 0;
-    result = imul(result, 31) + (this.rn_1 == null ? 0 : this.rn_1.hashCode()) | 0;
+    result = imul(result, 31) + getBooleanHashCode(this.qn_1) | 0;
+    result = imul(result, 31) + getBooleanHashCode(this.rn_1) | 0;
+    result = imul(result, 31) + this.sn_1 | 0;
+    result = imul(result, 31) + this.tn_1 | 0;
+    result = imul(result, 31) + getBooleanHashCode(this.un_1) | 0;
+    result = imul(result, 31) + this.vn_1.hashCode() | 0;
+    result = imul(result, 31) + this.wn_1 | 0;
+    result = imul(result, 31) + this.xn_1 | 0;
+    result = imul(result, 31) + this.yn_1 | 0;
+    result = imul(result, 31) + (this.zn_1 == null ? 0 : this.zn_1.hashCode()) | 0;
+    result = imul(result, 31) + this.ao_1 | 0;
     return result;
   };
   protoOf(Hud).equals = function (other) {
@@ -8345,33 +8383,17 @@ if (typeof Math.hypot === 'undefined') {
       return true;
     if (!(other instanceof Hud))
       return false;
-    if (!this.vm_1.equals(other.vm_1))
+    if (!this.dn_1.equals(other.dn_1))
       return false;
-    if (!this.wm_1.equals(other.wm_1))
+    if (!this.en_1.equals(other.en_1))
       return false;
-    if (!(this.xm_1 === other.xm_1))
-      return false;
-    if (!(this.ym_1 === other.ym_1))
-      return false;
-    if (!(this.zm_1 === other.zm_1))
-      return false;
-    if (!equals(this.an_1, other.an_1))
-      return false;
-    if (!(this.bn_1 === other.bn_1))
-      return false;
-    if (!(this.cn_1 === other.cn_1))
-      return false;
-    if (!(this.dn_1 === other.dn_1))
-      return false;
-    if (!(this.en_1 === other.en_1))
-      return false;
-    if (!equals(this.fn_1, other.fn_1))
+    if (!(this.fn_1 === other.fn_1))
       return false;
     if (!(this.gn_1 === other.gn_1))
       return false;
     if (!(this.hn_1 === other.hn_1))
       return false;
-    if (!(this.in_1 === other.in_1))
+    if (!equals(this.in_1, other.in_1))
       return false;
     if (!(this.jn_1 === other.jn_1))
       return false;
@@ -8381,7 +8403,7 @@ if (typeof Math.hypot === 'undefined') {
       return false;
     if (!(this.mn_1 === other.mn_1))
       return false;
-    if (!this.nn_1.equals(other.nn_1))
+    if (!equals(this.nn_1, other.nn_1))
       return false;
     if (!(this.on_1 === other.on_1))
       return false;
@@ -8389,7 +8411,25 @@ if (typeof Math.hypot === 'undefined') {
       return false;
     if (!(this.qn_1 === other.qn_1))
       return false;
-    if (!equals(this.rn_1, other.rn_1))
+    if (!(this.rn_1 === other.rn_1))
+      return false;
+    if (!(this.sn_1 === other.sn_1))
+      return false;
+    if (!(this.tn_1 === other.tn_1))
+      return false;
+    if (!(this.un_1 === other.un_1))
+      return false;
+    if (!this.vn_1.equals(other.vn_1))
+      return false;
+    if (!(this.wn_1 === other.wn_1))
+      return false;
+    if (!(this.xn_1 === other.xn_1))
+      return false;
+    if (!(this.yn_1 === other.yn_1))
+      return false;
+    if (!equals(this.zn_1, other.zn_1))
+      return false;
+    if (!(this.ao_1 === other.ao_1))
       return false;
     return true;
   };
@@ -8427,28 +8467,28 @@ if (typeof Math.hypot === 'undefined') {
     return Phase_STUCK_instance;
   }
   function drop_0($this, i, b, tape) {
-    var _array__4zh2yp = $this.wn_1;
+    var _array__4zh2yp = $this.fo_1;
     _array__4zh2yp[b] = _array__4zh2yp[b] + 1 | 0;
-    $this.ao_1 = $this.ao_1 + 1 | 0;
+    $this.jo_1 = $this.jo_1 + 1 | 0;
     if (tape == null)
       null;
     else {
-      tape.qb(6, i, b, $this.wn_1[b]);
+      tape.qb(6, i, b, $this.fo_1[b]);
     }
-    if ($this.wn_1[b] < 3)
+    if ($this.fo_1[b] < 3)
       return Unit_instance;
-    var k = $this.sn_1.eo_1[$this.vn_1[b]];
+    var k = $this.bo_1.no_1[$this.eo_1[b]];
     var tmp;
-    if ($this.xn_1 < $this.sn_1.eo_1.length) {
-      var _unary__edvuaz = $this.xn_1;
-      $this.xn_1 = _unary__edvuaz + 1 | 0;
+    if ($this.go_1 < $this.bo_1.no_1.length) {
+      var _unary__edvuaz = $this.go_1;
+      $this.go_1 = _unary__edvuaz + 1 | 0;
       tmp = _unary__edvuaz;
     } else {
       tmp = -1;
     }
     var n = tmp;
-    $this.vn_1[b] = n;
-    $this.wn_1[b] = 0;
+    $this.eo_1[b] = n;
+    $this.fo_1[b] = 0;
     if (tape == null)
       null;
     else {
@@ -8456,58 +8496,58 @@ if (typeof Math.hypot === 'undefined') {
     }
     if (n < 0)
       return Unit_instance;
-    var c = $this.sn_1.eo_1[n];
+    var c = $this.bo_1.no_1[n];
     var inductionVariable = 0;
-    var last = $this.yn_1;
+    var last = $this.ho_1;
     if (inductionVariable < last)
       do {
         var p = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
-        if ($this.vn_1[b] === n && $this.zn_1[p] >= 0 && $this.sn_1.do_1.j($this.zn_1[p]).ho_1 === c) {
-          var s = $this.zn_1[p];
-          $this.zn_1[p] = -1;
+        if ($this.eo_1[b] === n && $this.io_1[p] >= 0 && $this.bo_1.mo_1.j($this.io_1[p]).qo_1 === c) {
+          var s = $this.io_1[p];
+          $this.io_1[p] = -1;
           drop_0($this, s, b, tape);
         }
       }
        while (inductionVariable < last);
   }
   function Companion_12() {
-    this.lo_1 = 3;
-    this.mo_1 = 4;
+    this.uo_1 = 3;
+    this.vo_1 = 4;
   }
   var Companion_instance_12;
   function Companion_getInstance_12() {
     return Companion_instance_12;
   }
   function Knots(tangle) {
-    this.sn_1 = tangle;
-    this.tn_1 = this.sn_1.do_1.k();
+    this.bo_1 = tangle;
+    this.co_1 = this.bo_1.mo_1.k();
     var tmp = this;
     var tmp_0;
-    if (this.tn_1 === 64) {
+    if (this.co_1 === 64) {
       tmp_0 = new Long(-1, -1);
     } else {
       // Inline function 'kotlin.Long.minus' call
-      var this_0 = shiftLeft(new Long(1, 0), this.tn_1);
+      var this_0 = shiftLeft(new Long(1, 0), this.co_1);
       tmp_0 = subtract(this_0, fromInt(1));
     }
-    tmp.un_1 = tmp_0;
+    tmp.do_1 = tmp_0;
     var tmp_1 = this;
     var tmp_2 = 0;
     var tmp_3 = new Int32Array(4);
     while (tmp_2 < 4) {
       var tmp_4 = tmp_2;
-      tmp_3[tmp_4] = tmp_4 < this.sn_1.fo_1 && tmp_4 < this.sn_1.eo_1.length ? tmp_4 : -1;
+      tmp_3[tmp_4] = tmp_4 < this.bo_1.oo_1 && tmp_4 < this.bo_1.no_1.length ? tmp_4 : -1;
       tmp_2 = tmp_2 + 1 | 0;
     }
-    tmp_1.vn_1 = tmp_3;
-    this.wn_1 = new Int32Array(4);
+    tmp_1.eo_1 = tmp_3;
+    this.fo_1 = new Int32Array(4);
     var tmp_5 = this;
-    var tmp0 = this.sn_1.fo_1;
+    var tmp0 = this.bo_1.oo_1;
     // Inline function 'kotlin.comparisons.minOf' call
-    var b = this.sn_1.eo_1.length;
-    tmp_5.xn_1 = Math.min(tmp0, b);
-    this.yn_1 = this.sn_1.go_1;
+    var b = this.bo_1.no_1.length;
+    tmp_5.go_1 = Math.min(tmp0, b);
+    this.ho_1 = this.bo_1.po_1;
     var tmp_6 = this;
     var tmp_7 = 0;
     var tmp_8 = new Int32Array(10);
@@ -8515,16 +8555,16 @@ if (typeof Math.hypot === 'undefined') {
       tmp_8[tmp_7] = -1;
       tmp_7 = tmp_7 + 1 | 0;
     }
-    tmp_6.zn_1 = tmp_8;
-    this.ao_1 = 0;
+    tmp_6.io_1 = tmp_8;
+    this.jo_1 = 0;
   }
   protoOf(Knots).dc = function () {
     // Inline function 'kotlin.also' call
-    var this_0 = new Knots(this.sn_1);
-    this_0.un_1 = this.un_1;
-    var tmp0 = this.vn_1;
+    var this_0 = new Knots(this.bo_1);
+    this_0.do_1 = this.do_1;
+    var tmp0 = this.eo_1;
     // Inline function 'kotlin.collections.copyInto' call
-    var destination = this_0.vn_1;
+    var destination = this_0.eo_1;
     var endIndex = tmp0.length;
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
@@ -8532,9 +8572,9 @@ if (typeof Math.hypot === 'undefined') {
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
     arrayCopy(tmp, destination, 0, 0, endIndex);
-    var tmp0_0 = this.wn_1;
+    var tmp0_0 = this.fo_1;
     // Inline function 'kotlin.collections.copyInto' call
-    var destination_0 = this_0.wn_1;
+    var destination_0 = this_0.fo_1;
     var endIndex_0 = tmp0_0.length;
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
@@ -8542,11 +8582,11 @@ if (typeof Math.hypot === 'undefined') {
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
     arrayCopy(tmp_0, destination_0, 0, 0, endIndex_0);
-    this_0.xn_1 = this.xn_1;
-    this_0.yn_1 = this.yn_1;
-    var tmp0_1 = this.zn_1;
+    this_0.go_1 = this.go_1;
+    this_0.ho_1 = this.ho_1;
+    var tmp0_1 = this.io_1;
     // Inline function 'kotlin.collections.copyInto' call
-    var destination_1 = this_0.zn_1;
+    var destination_1 = this_0.io_1;
     var endIndex_1 = tmp0_1.length;
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
@@ -8554,24 +8594,24 @@ if (typeof Math.hypot === 'undefined') {
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
     arrayCopy(tmp_1, destination_1, 0, 0, endIndex_1);
-    this_0.ao_1 = this.ao_1;
+    this_0.jo_1 = this.jo_1;
     return this_0;
   };
   protoOf(Knots).tc = function () {
-    return this.ao_1 === this.tn_1;
+    return this.jo_1 === this.co_1;
   };
   protoOf(Knots).bd = function () {
-    return 1 - this.ao_1 / this.tn_1;
+    return 1 - this.jo_1 / this.co_1;
   };
   protoOf(Knots).cd = function () {
     var k = 0;
     var inductionVariable = 0;
-    var last = this.yn_1;
+    var last = this.ho_1;
     if (inductionVariable < last)
       do {
         var i = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
-        if (this.zn_1[i] >= 0) {
+        if (this.io_1[i] >= 0) {
           k = k + 1 | 0;
         }
       }
@@ -8579,39 +8619,39 @@ if (typeof Math.hypot === 'undefined') {
     return k;
   };
   protoOf(Knots).hc = function () {
-    return this.yn_1 - this.cd() | 0;
+    return this.ho_1 - this.cd() | 0;
   };
-  protoOf(Knots).no = function (i) {
-    return equalsLong(bitwiseAnd(shiftRight(this.un_1, i), new Long(1, 0)), new Long(1, 0));
+  protoOf(Knots).wo = function (i) {
+    return equalsLong(bitwiseAnd(shiftRight(this.do_1, i), new Long(1, 0)), new Long(1, 0));
   };
-  protoOf(Knots).oo = function (i) {
-    return this.no(i) && equalsLong(bitwiseAnd(this.sn_1.do_1.j(i).jo_1, this.un_1), new Long(0, 0));
+  protoOf(Knots).xo = function (i) {
+    return this.wo(i) && equalsLong(bitwiseAnd(this.bo_1.mo_1.j(i).so_1, this.do_1), new Long(0, 0));
   };
-  protoOf(Knots).po = function (k) {
+  protoOf(Knots).yo = function (k) {
     var b = -1;
     var inductionVariable = 0;
-    var last = this.sn_1.fo_1;
+    var last = this.bo_1.oo_1;
     if (inductionVariable < last)
       do {
         var o = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
-        if (this.vn_1[o] >= 0 && this.sn_1.eo_1[this.vn_1[o]] === k && (b < 0 || this.wn_1[o] > this.wn_1[b]))
+        if (this.eo_1[o] >= 0 && this.bo_1.no_1[this.eo_1[o]] === k && (b < 0 || this.fo_1[o] > this.fo_1[b]))
           b = o;
       }
        while (inductionVariable < last);
     return b;
   };
   protoOf(Knots).gc = function () {
-    var out = new Int32Array(this.tn_1);
+    var out = new Int32Array(this.co_1);
     var k = 0;
     var f = this.hc() > 0;
     var inductionVariable = 0;
-    var last = this.tn_1;
+    var last = this.co_1;
     if (inductionVariable < last)
       do {
         var i = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
-        if (this.oo(i) && (f || this.po(this.sn_1.do_1.j(i).ho_1) >= 0)) {
+        if (this.xo(i) && (f || this.yo(this.bo_1.mo_1.j(i).qo_1) >= 0)) {
           var _unary__edvuaz = k;
           k = _unary__edvuaz + 1 | 0;
           out[_unary__edvuaz] = i;
@@ -8621,20 +8661,20 @@ if (typeof Math.hypot === 'undefined') {
     return copyOf(out, k);
   };
   protoOf(Knots).lc = function (move, tape) {
-    if (!(0 <= move ? move < this.tn_1 : false) || !this.oo(move))
+    if (!(0 <= move ? move < this.co_1 : false) || !this.xo(move))
       return false;
-    var b = this.po(this.sn_1.do_1.j(move).ho_1);
+    var b = this.yo(this.bo_1.mo_1.j(move).qo_1);
     if (b < 0 && this.hc() === 0)
       return false;
-    this.un_1 = bitwiseAnd(this.un_1, invert(shiftLeft(new Long(1, 0), move)));
+    this.do_1 = bitwiseAnd(this.do_1, invert(shiftLeft(new Long(1, 0), move)));
     if (b >= 0) {
       drop_0(this, move, b, tape);
     } else {
       var i = 0;
-      while (this.zn_1[i] >= 0) {
+      while (this.io_1[i] >= 0) {
         i = i + 1 | 0;
       }
-      this.zn_1[i] = move;
+      this.io_1[i] = move;
       if (tape == null)
         null;
       else {
@@ -8644,20 +8684,20 @@ if (typeof Math.hypot === 'undefined') {
     return true;
   };
   protoOf(Knots).hd = function (id, tape) {
-    if (!(0 <= id ? id < this.tn_1 : false) || !this.no(id))
+    if (!(0 <= id ? id < this.co_1 : false) || !this.wo(id))
       return false;
-    var b = this.po(this.sn_1.do_1.j(id).ho_1);
+    var b = this.yo(this.bo_1.mo_1.j(id).qo_1);
     if (b < 0 && this.hc() === 0)
       return false;
-    this.un_1 = bitwiseAnd(this.un_1, invert(shiftLeft(new Long(1, 0), id)));
+    this.do_1 = bitwiseAnd(this.do_1, invert(shiftLeft(new Long(1, 0), id)));
     if (b >= 0) {
       drop_0(this, id, b, tape);
     } else {
       var i = 0;
-      while (this.zn_1[i] >= 0) {
+      while (this.io_1[i] >= 0) {
         i = i + 1 | 0;
       }
-      this.zn_1[i] = id;
+      this.io_1[i] = id;
       if (tape == null)
         null;
       else {
@@ -8668,7 +8708,7 @@ if (typeof Math.hypot === 'undefined') {
   };
   protoOf(Knots).gd = function () {
     // Inline function 'kotlin.collections.filter' call
-    var tmp0 = until(0, this.tn_1);
+    var tmp0 = until(0, this.co_1);
     // Inline function 'kotlin.collections.filterTo' call
     var destination = ArrayList_init_$Create$();
     var inductionVariable = tmp0.v_1;
@@ -8678,7 +8718,7 @@ if (typeof Math.hypot === 'undefined') {
         var element = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
         var p0 = element;
-        if (this.no(p0)) {
+        if (this.wo(p0)) {
           destination.f(element);
         }
       }
@@ -8686,21 +8726,21 @@ if (typeof Math.hypot === 'undefined') {
     return destination;
   };
   protoOf(Knots).fd = function () {
-    if (this.yn_1 > this.sn_1.go_1)
+    if (this.ho_1 > this.bo_1.po_1)
       return false;
-    this.yn_1 = this.yn_1 + 1 | 0;
+    this.ho_1 = this.ho_1 + 1 | 0;
     return true;
   };
   protoOf(Knots).n1 = function () {
-    var h = mix(mix(new Long(1939669891, 342167472), convertToInt(this.un_1)), convertToInt(shiftRightUnsigned(this.un_1, 32)));
-    h = mix(h, this.yn_1);
+    var h = mix(mix(new Long(1939669891, 342167472), convertToInt(this.do_1)), convertToInt(shiftRightUnsigned(this.do_1, 32)));
+    h = mix(h, this.ho_1);
     var inductionVariable = 0;
-    var last = this.sn_1.fo_1;
+    var last = this.bo_1.oo_1;
     if (inductionVariable < last)
       do {
         var o = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
-        h = mix(h, imul(this.vn_1[o], 4) + this.wn_1[o] | 0);
+        h = mix(h, imul(this.eo_1[o], 4) + this.fo_1[o] | 0);
       }
        while (inductionVariable < last);
     return h;
@@ -8708,61 +8748,61 @@ if (typeof Math.hypot === 'undefined') {
   protoOf(Knots).sc = function () {
     if (this.tc())
       return 1000000;
-    var s = imul(this.hc(), 100) + imul(this.ao_1, 12) | 0;
+    var s = imul(this.hc(), 100) + imul(this.jo_1, 12) | 0;
     var inductionVariable = 0;
-    var last = this.sn_1.fo_1;
+    var last = this.bo_1.oo_1;
     if (inductionVariable < last)
       do {
         var o = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
-        s = s + imul(this.wn_1[o], 12) | 0;
+        s = s + imul(this.fo_1[o], 12) | 0;
       }
        while (inductionVariable < last);
     var inductionVariable_0 = 0;
-    var last_0 = this.tn_1;
+    var last_0 = this.co_1;
     if (inductionVariable_0 < last_0)
       do {
         var i = inductionVariable_0;
         inductionVariable_0 = inductionVariable_0 + 1 | 0;
-        if (this.oo(i))
-          s = s + (this.po(this.sn_1.do_1.j(i).ho_1) >= 0 ? 16 : 2) | 0;
+        if (this.xo(i))
+          s = s + (this.yo(this.bo_1.mo_1.j(i).qo_1) >= 0 ? 16 : 2) | 0;
       }
        while (inductionVariable_0 < last_0);
     return s;
   };
   function Companion_13() {
-    this.qo_1 = 100.0;
-    this.ro_1 = 104.0;
+    this.zo_1 = 100.0;
+    this.ap_1 = 104.0;
   }
   var Companion_instance_13;
   function Companion_getInstance_13() {
     return Companion_instance_13;
   }
   function Tangle(number, hard, strands, baskets, open, pegs) {
-    this.bo_1 = number;
-    this.co_1 = hard;
-    this.do_1 = strands;
-    this.eo_1 = baskets;
-    this.fo_1 = open;
-    this.go_1 = pegs;
+    this.ko_1 = number;
+    this.lo_1 = hard;
+    this.mo_1 = strands;
+    this.no_1 = baskets;
+    this.oo_1 = open;
+    this.po_1 = pegs;
   }
   function Strand(color, points, above, hidden) {
     hidden = hidden === VOID ? false : hidden;
-    this.ho_1 = color;
-    this.io_1 = points;
-    this.jo_1 = above;
-    this.ko_1 = hidden;
+    this.qo_1 = color;
+    this.ro_1 = points;
+    this.so_1 = above;
+    this.to_1 = hidden;
   }
   function Book(b) {
-    this.ug_1 = b;
-    var r = new Reader(this.ug_1);
+    this.wg_1 = b;
+    var r = new Reader(this.wg_1);
     var m = 0;
     var inductionVariable = 0;
     if (inductionVariable <= 3)
       do {
         var i = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
-        m = m | r.uo() << imul(8, i);
+        m = m | r.dp() << imul(8, i);
       }
        while (inductionVariable <= 3);
     // Inline function 'kotlin.require' call
@@ -8770,30 +8810,30 @@ if (typeof Math.hypot === 'undefined') {
       var message = 'not a level file';
       throw IllegalArgumentException_init_$Create$_0(toString_1(message));
     }
-    r.uo();
-    this.vg_1 = r.vo();
-    this.wg_1 = 7 + imul(3, this.vg_1) | 0;
+    r.dp();
+    this.xg_1 = r.ep();
+    this.yg_1 = 7 + imul(3, this.xg_1) | 0;
   }
-  protoOf(Book).xg = function (i) {
-    var r = new Reader(this.ug_1, 7 + imul(3, i) | 0);
-    return new Reader(this.ug_1, this.wg_1 + (r.vo() | r.uo() << 16) | 0);
+  protoOf(Book).zg = function (i) {
+    var r = new Reader(this.wg_1, 7 + imul(3, i) | 0);
+    return new Reader(this.wg_1, this.yg_1 + (r.ep() | r.dp() << 16) | 0);
   };
-  protoOf(Book).nl = function (i) {
-    return this.xg(i).uo();
+  protoOf(Book).ul = function (i) {
+    return this.zg(i).dp();
   };
   function Pack() {
-    this.yg_1 = 827544409;
+    this.ah_1 = 827544409;
   }
-  protoOf(Pack).zg = function (number, r) {
-    var hard = r.uo();
-    var w = r.uo();
-    var h = r.uo();
-    var slots = r.uo();
+  protoOf(Pack).bh = function (number, r) {
+    var hard = r.dp();
+    var w = r.dp();
+    var h = r.dp();
+    var slots = r.dp();
     var c = new Int8Array(imul(w, h));
     var i = 0;
     while (i < c.length) {
-      var k = r.uo();
-      var v = toByte(r.uo() - 1 | 0);
+      var k = r.dp();
+      var v = toByte(r.dp() - 1 | 0);
       var inductionVariable = 0;
       if (inductionVariable < k)
         do {
@@ -8807,7 +8847,7 @@ if (typeof Math.hypot === 'undefined') {
     }
     // Inline function 'kotlin.collections.List' call
     // Inline function 'kotlin.collections.MutableList' call
-    var size = r.uo();
+    var size = r.dp();
     var list = ArrayList_init_$Create$_0(size);
     // Inline function 'kotlin.repeat' call
     var inductionVariable_0 = 0;
@@ -8817,7 +8857,7 @@ if (typeof Math.hypot === 'undefined') {
         inductionVariable_0 = inductionVariable_0 + 1 | 0;
         // Inline function 'kotlin.collections.List' call
         // Inline function 'kotlin.collections.MutableList' call
-        var size_0 = r.uo();
+        var size_0 = r.dp();
         var list_0 = ArrayList_init_$Create$_0(size_0);
         // Inline function 'kotlin.repeat' call
         var inductionVariable_1 = 0;
@@ -8825,12 +8865,12 @@ if (typeof Math.hypot === 'undefined') {
           do {
             var index_0 = inductionVariable_1;
             inductionVariable_1 = inductionVariable_1 + 1 | 0;
-            var f = r.uo();
-            var n = r.uo();
+            var f = r.dp();
+            var n = r.dp();
             var two = !((f & 16) === 0);
-            var next = two ? r.uo() : -1;
-            var more = two ? r.uo() : 0;
-            var tmp$ret$9 = new Spool(f & 15, n, next, more, !((f & 32) === 0), !((f & 64) === 0) ? r.uo() : 0, !((f & 128) === 0) ? r.uo() : 0);
+            var next = two ? r.dp() : -1;
+            var more = two ? r.dp() : 0;
+            var tmp$ret$9 = new Spool(f & 15, n, next, more, !((f & 32) === 0), !((f & 64) === 0) ? r.dp() : 0, !((f & 128) === 0) ? r.dp() : 0);
             list_0.f(tmp$ret$9);
           }
            while (inductionVariable_1 < size_0);
@@ -8839,13 +8879,13 @@ if (typeof Math.hypot === 'undefined') {
        while (inductionVariable_0 < size);
     return new Weave(number, hard, w, h, c, list, slots);
   };
-  protoOf(Pack).ah = function (number, r) {
-    var hard = r.uo();
-    var open = r.uo();
-    var pegs = r.uo();
+  protoOf(Pack).ch = function (number, r) {
+    var hard = r.dp();
+    var open = r.dp();
+    var pegs = r.dp();
     // Inline function 'kotlin.collections.List' call
     // Inline function 'kotlin.collections.MutableList' call
-    var size = r.uo();
+    var size = r.dp();
     var list = ArrayList_init_$Create$_0(size);
     // Inline function 'kotlin.repeat' call
     var inductionVariable = 0;
@@ -8853,36 +8893,36 @@ if (typeof Math.hypot === 'undefined') {
       do {
         var index = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
-        var f = r.uo();
+        var f = r.dp();
         var tmp = 0;
-        var tmp_0 = r.uo();
+        var tmp_0 = r.dp();
         var tmp_1 = new Float32Array(tmp_0);
         while (tmp < tmp_0) {
-          tmp_1[tmp] = r.uo() / 2.0;
+          tmp_1[tmp] = r.dp() / 2.0;
           tmp = tmp + 1 | 0;
         }
         var p = tmp_1;
-        var tmp$ret$4 = new Strand(f & 15, p, r.wo(), !((f & 32) === 0));
+        var tmp$ret$4 = new Strand(f & 15, p, r.fp(), !((f & 32) === 0));
         list.f(tmp$ret$4);
       }
        while (inductionVariable < size);
     var s = list;
     var tmp_2 = 0;
-    var tmp_3 = r.uo();
+    var tmp_3 = r.dp();
     var tmp_4 = new Int8Array(tmp_3);
     while (tmp_2 < tmp_3) {
-      tmp_4[tmp_2] = toByte(r.uo());
+      tmp_4[tmp_2] = toByte(r.dp());
       tmp_2 = tmp_2 + 1 | 0;
     }
     return new Tangle(number, hard, s, tmp_4, open, pegs);
   };
-  protoOf(Pack).bh = function (number, r) {
-    var hard = r.uo();
-    var cap = r.uo();
-    var hid = r.uo() === 1;
+  protoOf(Pack).dh = function (number, r) {
+    var hard = r.dp();
+    var cap = r.dp();
+    var hid = r.dp() === 1;
     // Inline function 'kotlin.collections.List' call
     // Inline function 'kotlin.collections.MutableList' call
-    var size = r.uo();
+    var size = r.dp();
     var list = ArrayList_init_$Create$_0(size);
     // Inline function 'kotlin.repeat' call
     var inductionVariable = 0;
@@ -8891,10 +8931,10 @@ if (typeof Math.hypot === 'undefined') {
         var index = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
         var tmp = 0;
-        var tmp_0 = r.uo();
+        var tmp_0 = r.dp();
         var tmp_1 = new Int8Array(tmp_0);
         while (tmp < tmp_0) {
-          tmp_1[tmp] = toByte(r.uo());
+          tmp_1[tmp] = toByte(r.dp());
           tmp = tmp + 1 | 0;
         }
         list.f(tmp_1);
@@ -8908,34 +8948,34 @@ if (typeof Math.hypot === 'undefined') {
   }
   function Reader(b, at) {
     at = at === VOID ? 0 : at;
-    this.so_1 = b;
-    this.to_1 = at;
+    this.bp_1 = b;
+    this.cp_1 = at;
   }
-  protoOf(Reader).uo = function () {
-    var _unary__edvuaz = this.to_1;
-    this.to_1 = _unary__edvuaz + 1 | 0;
-    return this.so_1[_unary__edvuaz] & 255;
+  protoOf(Reader).dp = function () {
+    var _unary__edvuaz = this.cp_1;
+    this.cp_1 = _unary__edvuaz + 1 | 0;
+    return this.bp_1[_unary__edvuaz] & 255;
   };
-  protoOf(Reader).vo = function () {
-    return this.uo() | this.uo() << 8;
+  protoOf(Reader).ep = function () {
+    return this.dp() | this.dp() << 8;
   };
-  protoOf(Reader).wo = function () {
+  protoOf(Reader).fp = function () {
     var x = new Long(0, 0);
     var inductionVariable = 0;
     if (inductionVariable <= 7)
       do {
         var i = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
-        x = bitwiseOr(x, shiftLeft(fromInt(this.uo()), imul(8, i)));
+        x = bitwiseOr(x, shiftLeft(fromInt(this.dp()), imul(8, i)));
       }
        while (inductionVariable <= 7);
     return x;
   };
   function plain1($this, p) {
-    return $this.xo(p) === $this.fh_1.j(p).length;
+    return $this.gp(p) === $this.hh_1.j(p).length;
   }
   function runs($this, a) {
-    a = a === VOID ? $this.fh_1 : a;
+    a = a === VOID ? $this.hh_1 : a;
     var k = 0;
     var _iterator__ex2g4s = a.g();
     while (_iterator__ex2g4s.h()) {
@@ -8955,12 +8995,12 @@ if (typeof Math.hypot === 'undefined') {
     return k;
   }
   function Pegs(rack) {
-    this.ch_1 = rack;
-    this.dh_1 = this.ch_1.ap_1;
-    this.eh_1 = false;
+    this.eh_1 = rack;
+    this.fh_1 = this.eh_1.jp_1;
+    this.gh_1 = false;
     var tmp = this;
     // Inline function 'kotlin.collections.map' call
-    var this_0 = this.ch_1.bp_1;
+    var this_0 = this.eh_1.kp_1;
     // Inline function 'kotlin.collections.mapTo' call
     var destination = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_0, 10));
     var _iterator__ex2g4s = this_0.g();
@@ -8971,25 +9011,25 @@ if (typeof Math.hypot === 'undefined') {
       var tmp$ret$2 = item.slice();
       destination.f(tmp$ret$2);
     }
-    tmp.fh_1 = destination;
+    tmp.hh_1 = destination;
     var tmp_0 = this;
     // Inline function 'kotlin.collections.sumOf' call
     var sum = 0;
-    var _iterator__ex2g4s_0 = this.ch_1.bp_1.g();
+    var _iterator__ex2g4s_0 = this.eh_1.kp_1.g();
     while (_iterator__ex2g4s_0.h()) {
       var element = _iterator__ex2g4s_0.i();
       var tmp_1 = sum;
       sum = tmp_1 + element.length | 0;
     }
-    tmp_0.gh_1 = sum / this.dh_1 | 0;
-    this.hh_1 = coerceAtLeast(runs(this, this.ch_1.bp_1) - this.gh_1 | 0, 1);
+    tmp_0.ih_1 = sum / this.fh_1 | 0;
+    this.jh_1 = coerceAtLeast(runs(this, this.eh_1.kp_1) - this.ih_1 | 0, 1);
   }
   protoOf(Pegs).dc = function () {
     // Inline function 'kotlin.also' call
-    var this_0 = new Pegs(this.ch_1);
+    var this_0 = new Pegs(this.eh_1);
     var tmp = this_0;
     // Inline function 'kotlin.collections.map' call
-    var this_1 = this.fh_1;
+    var this_1 = this.hh_1;
     // Inline function 'kotlin.collections.mapTo' call
     var destination = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_1, 10));
     var _iterator__ex2g4s = this_1.g();
@@ -9000,28 +9040,28 @@ if (typeof Math.hypot === 'undefined') {
       var tmp$ret$4 = item.slice();
       destination.f(tmp$ret$4);
     }
-    tmp.fh_1 = destination;
-    this_0.eh_1 = this.eh_1;
+    tmp.hh_1 = destination;
+    this_0.gh_1 = this.gh_1;
     return this_0;
   };
-  protoOf(Pegs).dp = function (p) {
-    var tmp0_safe_receiver = lastOrNull(this.fh_1.j(p));
+  protoOf(Pegs).mp = function (p) {
+    var tmp0_safe_receiver = lastOrNull(this.hh_1.j(p));
     var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver;
     return tmp1_elvis_lhs == null ? -1 : tmp1_elvis_lhs;
   };
-  protoOf(Pegs).xo = function (p) {
-    var a = this.fh_1.j(p);
+  protoOf(Pegs).gp = function (p) {
+    var a = this.hh_1.j(p);
     var k = 0;
     while (k < a.length && a[(a.length - 1 | 0) - k | 0] === a[a.length - 1 | 0]) {
       k = k + 1 | 0;
     }
     return k;
   };
-  protoOf(Pegs).dm = function (p) {
-    return this.fh_1.j(p).length === this.dh_1 && plain1(this, p);
+  protoOf(Pegs).lm = function (p) {
+    return this.hh_1.j(p).length === this.fh_1 && plain1(this, p);
   };
   protoOf(Pegs).tc = function () {
-    var tmp0 = get_indices_0(this.fh_1);
+    var tmp0 = get_indices_0(this.hh_1);
     var tmp$ret$0;
     $l$block_0: {
       // Inline function 'kotlin.collections.all' call
@@ -9044,10 +9084,10 @@ if (typeof Math.hypot === 'undefined') {
           var it = element;
           var tmp_0;
           // Inline function 'kotlin.collections.isEmpty' call
-          if (this.fh_1.j(it).length === 0) {
+          if (this.hh_1.j(it).length === 0) {
             tmp_0 = true;
           } else {
-            tmp_0 = this.dm(it);
+            tmp_0 = this.lm(it);
           }
           if (!tmp_0) {
             tmp$ret$0 = false;
@@ -9060,25 +9100,25 @@ if (typeof Math.hypot === 'undefined') {
     return tmp$ret$0;
   };
   protoOf(Pegs).bd = function () {
-    return coerceIn_1((runs(this) - this.gh_1 | 0) / this.hh_1, 0.0, 1.0);
+    return coerceIn_1((runs(this) - this.ih_1 | 0) / this.jh_1, 0.0, 1.0);
   };
-  protoOf(Pegs).em = function (a, b) {
+  protoOf(Pegs).mm = function (a, b) {
     var tmp;
     var tmp_0;
     if (a === b) {
       tmp_0 = true;
     } else {
       // Inline function 'kotlin.collections.isEmpty' call
-      tmp_0 = this.fh_1.j(a).length === 0;
+      tmp_0 = this.hh_1.j(a).length === 0;
     }
     if (tmp_0) {
       tmp = true;
     } else {
-      tmp = this.dm(a);
+      tmp = this.lm(a);
     }
     if (tmp)
       return 0;
-    var space = this.dh_1 - this.fh_1.j(b).length | 0;
+    var space = this.fh_1 - this.hh_1.j(b).length | 0;
     var tmp_1;
     if (space === 0) {
       tmp_1 = true;
@@ -9086,8 +9126,8 @@ if (typeof Math.hypot === 'undefined') {
       var tmp_2;
       // Inline function 'kotlin.collections.isNotEmpty' call
       // Inline function 'kotlin.collections.isEmpty' call
-      if (!(this.fh_1.j(b).length === 0)) {
-        tmp_2 = !(this.dp(a) === this.dp(b));
+      if (!(this.hh_1.j(b).length === 0)) {
+        tmp_2 = !(this.mp(a) === this.mp(b));
       } else {
         tmp_2 = false;
       }
@@ -9097,7 +9137,7 @@ if (typeof Math.hypot === 'undefined') {
       return 0;
     var tmp_3;
     // Inline function 'kotlin.collections.isEmpty' call
-    if (this.fh_1.j(b).length === 0) {
+    if (this.hh_1.j(b).length === 0) {
       tmp_3 = plain1(this, a);
     } else {
       tmp_3 = false;
@@ -9105,13 +9145,13 @@ if (typeof Math.hypot === 'undefined') {
     if (tmp_3)
       return 0;
     // Inline function 'kotlin.comparisons.minOf' call
-    var b_0 = this.xo(a);
+    var b_0 = this.gp(a);
     return Math.min(space, b_0);
   };
   protoOf(Pegs).kd = function () {
     var tmp;
     if (!this.tc()) {
-      var tmp0 = get_indices_0(this.fh_1);
+      var tmp0 = get_indices_0(this.hh_1);
       var tmp$ret$0;
       $l$block_0: {
         // Inline function 'kotlin.collections.none' call
@@ -9136,15 +9176,15 @@ if (typeof Math.hypot === 'undefined') {
             var tmp_2;
             // Inline function 'kotlin.collections.isNotEmpty' call
             // Inline function 'kotlin.collections.isEmpty' call
-            if (!(this.fh_1.j(a).length === 0)) {
-              tmp_2 = !this.dm(a);
+            if (!(this.hh_1.j(a).length === 0)) {
+              tmp_2 = !this.lm(a);
             } else {
               tmp_2 = false;
             }
             if (tmp_2) {
               // Inline function 'kotlin.collections.sumOf' call
               var sum = 0;
-              var progression = get_indices_0(this.fh_1);
+              var progression = get_indices_0(this.hh_1);
               var inductionVariable_0 = progression.v_1;
               var last_0 = progression.w_1;
               if (inductionVariable_0 <= last_0)
@@ -9153,10 +9193,10 @@ if (typeof Math.hypot === 'undefined') {
                   inductionVariable_0 = inductionVariable_0 + 1 | 0;
                   var tmp_3 = sum;
                   var b = element_0;
-                  sum = tmp_3 + (this.em(a, b) > 0 ? this.dh_1 - this.fh_1.j(b).length | 0 : 0) | 0;
+                  sum = tmp_3 + (this.mm(a, b) > 0 ? this.fh_1 - this.hh_1.j(b).length | 0 : 0) | 0;
                 }
                  while (!(element_0 === last_0));
-              tmp_1 = sum >= this.xo(a);
+              tmp_1 = sum >= this.gp(a);
             } else {
               tmp_1 = false;
             }
@@ -9175,29 +9215,29 @@ if (typeof Math.hypot === 'undefined') {
     return tmp;
   };
   protoOf(Pegs).gc = function () {
-    var out = new Int32Array(imul(this.fh_1.k(), this.fh_1.k()));
+    var out = new Int32Array(imul(this.hh_1.k(), this.hh_1.k()));
     var k = 0;
     var inductionVariable = 0;
-    var last = this.fh_1.k() - 1 | 0;
+    var last = this.hh_1.k() - 1 | 0;
     if (inductionVariable <= last)
       do {
         var a = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
         var empty = false;
         var inductionVariable_0 = 0;
-        var last_0 = this.fh_1.k() - 1 | 0;
+        var last_0 = this.hh_1.k() - 1 | 0;
         if (inductionVariable_0 <= last_0)
           $l$loop: do {
             var b = inductionVariable_0;
             inductionVariable_0 = inductionVariable_0 + 1 | 0;
             // Inline function 'kotlin.collections.isEmpty' call
-            if (this.fh_1.j(b).length === 0) {
+            if (this.hh_1.j(b).length === 0) {
               if (empty)
                 continue $l$loop;
               empty = true;
             }
-            var c = this.em(a, b);
-            if (c > 0 && c === this.xo(a)) {
+            var c = this.mm(a, b);
+            if (c > 0 && c === this.gp(a)) {
               var _unary__edvuaz = k;
               k = _unary__edvuaz + 1 | 0;
               out[_unary__edvuaz] = imul(a, 32) + b | 0;
@@ -9211,31 +9251,31 @@ if (typeof Math.hypot === 'undefined') {
   protoOf(Pegs).lc = function (move, tape) {
     var a = move / 32 | 0;
     var b = move % 32 | 0;
-    if (!(0 <= a ? a <= (this.fh_1.k() - 1 | 0) : false) || !(0 <= b ? b <= (this.fh_1.k() - 1 | 0) : false))
+    if (!(0 <= a ? a <= (this.hh_1.k() - 1 | 0) : false) || !(0 <= b ? b <= (this.hh_1.k() - 1 | 0) : false))
       return false;
-    var k = this.em(a, b);
+    var k = this.mm(a, b);
     if (k === 0)
       return false;
-    this.ep(a, b, k);
+    this.np(a, b, k);
     if (tape == null)
       null;
     else {
       tape.qb(8, a, b, k);
     }
-    if (this.dm(b)) {
+    if (this.lm(b)) {
       if (tape == null)
         null;
       else {
-        tape.qb(9, b, 0, this.dp(b));
+        tape.qb(9, b, 0, this.mp(b));
       }
     }
     return true;
   };
-  protoOf(Pegs).ep = function (a, b, k) {
-    var p = toMutableList(this.fh_1);
-    var c = last(this.fh_1.j(a));
-    p.s(a, copyOf_1(this.fh_1.j(a), this.fh_1.j(a).length - k | 0));
-    var tmp0 = this.fh_1.j(b);
+  protoOf(Pegs).np = function (a, b, k) {
+    var p = toMutableList(this.hh_1);
+    var c = last(this.hh_1.j(a));
+    p.s(a, copyOf_1(this.hh_1.j(a), this.hh_1.j(a).length - k | 0));
+    var tmp0 = this.hh_1.j(b);
     var tmp = 0;
     var tmp_0 = new Int8Array(k);
     while (tmp < k) {
@@ -9245,18 +9285,18 @@ if (typeof Math.hypot === 'undefined') {
     // Inline function 'kotlin.collections.plus' call
     var tmp$ret$1 = primitiveArrayConcat([tmp0, tmp_0]);
     p.s(b, tmp$ret$1);
-    this.fh_1 = p;
+    this.hh_1 = p;
   };
   protoOf(Pegs).fd = function () {
-    if (this.eh_1)
+    if (this.gh_1)
       return false;
-    this.eh_1 = true;
-    this.fh_1 = plus(this.fh_1, new Int8Array(0));
+    this.gh_1 = true;
+    this.hh_1 = plus(this.hh_1, new Int8Array(0));
     return true;
   };
   protoOf(Pegs).n1 = function () {
     var s = new Long(0, 0);
-    var _iterator__ex2g4s = this.fh_1.g();
+    var _iterator__ex2g4s = this.hh_1.g();
     while (_iterator__ex2g4s.h()) {
       var p = _iterator__ex2g4s.i();
       var h = new Long(1939669891, 342167472);
@@ -9273,23 +9313,23 @@ if (typeof Math.hypot === 'undefined') {
       var tmp$ret$0 = multiply(this_0, fromInt(31));
       s = add(tmp, bitwiseXor(tmp$ret$0, shiftRightUnsigned(h, 17)));
     }
-    return mix(s, this.fh_1.k());
+    return mix(s, this.hh_1.k());
   };
   protoOf(Pegs).sc = function () {
     if (this.tc())
       return 1000000;
     var s = imul(-runs(this) | 0, 40);
     var inductionVariable = 0;
-    var last = this.fh_1.k() - 1 | 0;
+    var last = this.hh_1.k() - 1 | 0;
     if (inductionVariable <= last)
       do {
         var p = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
         // Inline function 'kotlin.collections.isEmpty' call
-        if (this.fh_1.j(p).length === 0)
+        if (this.hh_1.j(p).length === 0)
           s = s + 45 | 0;
         else {
-          if (this.dm(p))
+          if (this.lm(p))
             s = s + 40 | 0;
           else {
             if (plain1(this, p))
@@ -9304,8 +9344,8 @@ if (typeof Math.hypot === 'undefined') {
             var tmp;
             // Inline function 'kotlin.collections.isNotEmpty' call
             // Inline function 'kotlin.collections.isEmpty' call
-            if (!(this.fh_1.j(p).length === 0)) {
-              tmp = this.dp(p) === this.dp(q);
+            if (!(this.hh_1.j(p).length === 0)) {
+              tmp = this.mp(p) === this.mp(q);
             } else {
               tmp = false;
             }
@@ -9318,25 +9358,25 @@ if (typeof Math.hypot === 'undefined') {
     return s;
   };
   function Rack(number, hard, cap, pegs, hidden) {
-    this.yo_1 = number;
-    this.zo_1 = hard;
-    this.ap_1 = cap;
-    this.bp_1 = pegs;
-    this.cp_1 = hidden;
+    this.hp_1 = number;
+    this.ip_1 = hard;
+    this.jp_1 = cap;
+    this.kp_1 = pegs;
+    this.lp_1 = hidden;
   }
   function Puzzle() {
   }
   function Companion_14() {
-    this.fp_1 = 0;
-    this.gp_1 = 1;
-    this.hp_1 = 2;
-    this.ip_1 = 3;
-    this.jp_1 = 4;
-    this.kp_1 = 5;
-    this.lp_1 = 6;
-    this.mp_1 = 7;
-    this.np_1 = 8;
-    this.op_1 = 9;
+    this.op_1 = 0;
+    this.pp_1 = 1;
+    this.qp_1 = 2;
+    this.rp_1 = 3;
+    this.sp_1 = 4;
+    this.tp_1 = 5;
+    this.up_1 = 6;
+    this.vp_1 = 7;
+    this.wp_1 = 8;
+    this.xp_1 = 9;
   }
   var Companion_instance_14;
   function Companion_getInstance_14() {
@@ -9372,33 +9412,33 @@ if (typeof Math.hypot === 'undefined') {
     this.pb_1 = 0;
   };
   function Node(p, up, move, score) {
-    this.pp_1 = p;
-    this.qp_1 = up;
-    this.rp_1 = move;
-    this.sp_1 = score;
+    this.yp_1 = p;
+    this.zp_1 = up;
+    this.aq_1 = move;
+    this.bq_1 = score;
   }
   function way($this, e) {
     var out = ArrayList_init_$Create$();
     var n = e;
-    while (!(n == null) && n.rp_1 >= 0) {
+    while (!(n == null) && n.aq_1 >= 0) {
       // Inline function 'kotlin.collections.plusAssign' call
-      var element = n.rp_1;
+      var element = n.aq_1;
       out.f(element);
-      n = n.qp_1;
+      n = n.zp_1;
     }
     return toIntArray(reversed(out));
   }
   function sam$kotlin_Comparator$0_0(function_0) {
-    this.tp_1 = function_0;
+    this.cq_1 = function_0;
   }
   protoOf(sam$kotlin_Comparator$0_0).g7 = function (a, b) {
-    return this.tp_1(a, b);
+    return this.cq_1(a, b);
   };
   protoOf(sam$kotlin_Comparator$0_0).compare = function (a, b) {
     return this.g7(a, b);
   };
   protoOf(sam$kotlin_Comparator$0_0).e2 = function () {
-    return this.tp_1;
+    return this.cq_1;
   };
   protoOf(sam$kotlin_Comparator$0_0).equals = function (other) {
     var tmp;
@@ -9420,13 +9460,13 @@ if (typeof Math.hypot === 'undefined') {
   };
   function Solver$solve$lambda(a, b) {
     // Inline function 'kotlin.comparisons.compareValuesBy' call
-    var tmp = b.sp_1;
-    var tmp$ret$2 = a.sp_1;
+    var tmp = b.bq_1;
+    var tmp$ret$2 = a.bq_1;
     return compareValues(tmp, tmp$ret$2);
   }
   function Solver() {
   }
-  protoOf(Solver).up = function (start, width, depth) {
+  protoOf(Solver).dq = function (start, width, depth) {
     if (start.tc())
       return new Int32Array(0);
     var row = listOf(new Node(start, null, -1, 0));
@@ -9441,13 +9481,13 @@ if (typeof Math.hypot === 'undefined') {
         var _iterator__ex2g4s = row.g();
         while (_iterator__ex2g4s.h()) {
           var n = _iterator__ex2g4s.i();
-          var indexedObject = n.pp_1.gc();
+          var indexedObject = n.yp_1.gc();
           var inductionVariable_0 = 0;
           var last = indexedObject.length;
           $l$loop: while (inductionVariable_0 < last) {
             var m = indexedObject[inductionVariable_0];
             inductionVariable_0 = inductionVariable_0 + 1 | 0;
-            var q = n.pp_1.dc();
+            var q = n.yp_1.dc();
             if (!q.jc(m))
               continue $l$loop;
             var e = new Node(q, n, m, q.sc());
@@ -9475,13 +9515,13 @@ if (typeof Math.hypot === 'undefined') {
        while (inductionVariable < depth);
     return null;
   };
-  protoOf(Solver).hl = function (start, width, depth, $super) {
+  protoOf(Solver).ol = function (start, width, depth, $super) {
     width = width === VOID ? 64 : width;
     depth = depth === VOID ? 400 : depth;
-    return $super === VOID ? this.up(start, width, depth) : $super.up.call(this, start, width, depth);
+    return $super === VOID ? this.dq(start, width, depth) : $super.dq.call(this, start, width, depth);
   };
-  protoOf(Solver).il = function (p, width) {
-    var tmp0_safe_receiver = this.hl(p, width);
+  protoOf(Solver).pl = function (p, width) {
+    var tmp0_safe_receiver = this.ol(p, width);
     var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : firstOrNull(tmp0_safe_receiver);
     var tmp;
     if (tmp1_elvis_lhs == null) {
@@ -9546,9 +9586,9 @@ if (typeof Math.hypot === 'undefined') {
   function Gift(coins, tool, count) {
     tool = tool === VOID ? null : tool;
     count = count === VOID ? 0 : count;
-    this.vp_1 = coins;
-    this.wp_1 = tool;
-    this.xp_1 = count;
+    this.eq_1 = coins;
+    this.fq_1 = tool;
+    this.gq_1 = count;
   }
   var static_init_called_1;
   function static_init_1() {
@@ -9582,26 +9622,26 @@ if (typeof Math.hypot === 'undefined') {
   }
   function Tool(name, ordinal, price, gift) {
     Enum.call(this, name, ordinal);
-    this.pm_1 = price;
-    this.qm_1 = gift;
+    this.xm_1 = price;
+    this.ym_1 = gift;
   }
   function int($this, k, d) {
-    var tmp0_safe_receiver = $this.ih_1.yp(k);
+    var tmp0_safe_receiver = $this.kh_1.hq(k);
     var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : toIntOrNull(tmp0_safe_receiver);
     return tmp1_elvis_lhs == null ? d : tmp1_elvis_lhs;
   }
   function put($this, k, x) {
-    return $this.ih_1.zp(k, x.toString());
+    return $this.kh_1.iq(k, x.toString());
   }
   function hand($this, g, times) {
     times = times === VOID ? 1 : times;
-    $this.cl($this.bl() + imul(g.vp_1, times) | 0);
-    var tmp0_safe_receiver = g.wp_1;
+    $this.jl($this.il() + imul(g.eq_1, times) | 0);
+    var tmp0_safe_receiver = g.fq_1;
     if (tmp0_safe_receiver == null)
       null;
     else {
       // Inline function 'kotlin.let' call
-      $this.mj(tmp0_safe_receiver, imul(g.xp_1, times));
+      $this.tj(tmp0_safe_receiver, imul(g.gq_1, times));
     }
   }
   function missed($this, today) {
@@ -9613,25 +9653,25 @@ if (typeof Math.hypot === 'undefined') {
     return toString(Char__plus_impl_qi7pgj(_Char___init__impl__6a9atx(97), it));
   }
   function Save(v) {
-    this.ih_1 = v;
+    this.kh_1 = v;
   }
-  protoOf(Save).cl = function (x) {
+  protoOf(Save).jl = function (x) {
     return put(this, 'coins', coerceIn(x, 0, 9999999));
   };
-  protoOf(Save).bl = function () {
+  protoOf(Save).il = function () {
     return int(this, 'coins', 150);
   };
-  protoOf(Save).im = function (t) {
-    return int(this, 'tool_' + t.u1_1, t.qm_1);
+  protoOf(Save).qm = function (t) {
+    return int(this, 'tool_' + t.u1_1, t.ym_1);
   };
-  protoOf(Save).mj = function (t, n) {
-    return put(this, 'tool_' + t.u1_1, coerceIn(this.im(t) + n | 0, 0, 999));
+  protoOf(Save).tj = function (t, n) {
+    return put(this, 'tool_' + t.u1_1, coerceIn(this.qm(t) + n | 0, 0, 999));
   };
-  protoOf(Save).aq = function (m) {
+  protoOf(Save).jq = function (m) {
     return int(this, 'open_' + m.u1_1, 1);
   };
-  protoOf(Save).bq = function (m, n) {
-    var tmp0_safe_receiver = this.ih_1.yp('stars_' + m.u1_1);
+  protoOf(Save).kq = function (m, n) {
+    var tmp0_safe_receiver = this.kh_1.hq('stars_' + m.u1_1);
     var tmp1_safe_receiver = tmp0_safe_receiver == null ? null : getOrNull_2(tmp0_safe_receiver, n - 1 | 0);
     var tmp;
     var tmp_0 = tmp1_safe_receiver;
@@ -9643,8 +9683,8 @@ if (typeof Math.hypot === 'undefined') {
     var tmp2_elvis_lhs = tmp;
     return tmp2_elvis_lhs == null ? 0 : tmp2_elvis_lhs;
   };
-  protoOf(Save).cq = function (m) {
-    var tmp0_safe_receiver = this.ih_1.yp('stars_' + m.u1_1);
+  protoOf(Save).lq = function (m) {
+    var tmp0_safe_receiver = this.kh_1.hq('stars_' + m.u1_1);
     var tmp;
     if (tmp0_safe_receiver == null) {
       tmp = null;
@@ -9664,13 +9704,13 @@ if (typeof Math.hypot === 'undefined') {
     var tmp1_elvis_lhs = tmp;
     return tmp1_elvis_lhs == null ? 0 : tmp1_elvis_lhs;
   };
-  protoOf(Save).dl = function (m, n, stars) {
-    if (n > this.aq(m)) {
-      var _unary__edvuaz = this.dq();
-      this.eq(_unary__edvuaz + 1 | 0);
+  protoOf(Save).kl = function (m, n, stars) {
+    if (n > this.jq(m)) {
+      var _unary__edvuaz = this.mq();
+      this.nq(_unary__edvuaz + 1 | 0);
       return Unit_instance;
     }
-    var tmp0_elvis_lhs = this.ih_1.yp('stars_' + m.u1_1);
+    var tmp0_elvis_lhs = this.kh_1.hq('stars_' + m.u1_1);
     var s = new StringBuilder(tmp0_elvis_lhs == null ? '' : tmp0_elvis_lhs);
     while (s.a() < n) {
       s.k6(_Char___init__impl__6a9atx(48));
@@ -9678,33 +9718,33 @@ if (typeof Math.hypot === 'undefined') {
     var tmp1_elvis_lhs = digitToIntOrNull(s.b(n - 1 | 0));
     if (stars > (tmp1_elvis_lhs == null ? 0 : tmp1_elvis_lhs)) {
       var t = s.toString();
-      this.ih_1.zp('stars_' + m.u1_1, substring(t, 0, n - 1 | 0) + stars + substring_0(t, n));
+      this.kh_1.iq('stars_' + m.u1_1, substring(t, 0, n - 1 | 0) + stars + substring_0(t, n));
     } else {
-      this.ih_1.zp('stars_' + m.u1_1, s.toString());
+      this.kh_1.iq('stars_' + m.u1_1, s.toString());
     }
-    if (n >= this.aq(m)) {
+    if (n >= this.jq(m)) {
       put(this, 'open_' + m.u1_1, n + 1 | 0);
     }
-    var _unary__edvuaz_0 = this.dq();
-    this.eq(_unary__edvuaz_0 + 1 | 0);
+    var _unary__edvuaz_0 = this.mq();
+    this.nq(_unary__edvuaz_0 + 1 | 0);
   };
-  protoOf(Save).eq = function (x) {
+  protoOf(Save).nq = function (x) {
     return put(this, 'wins', x);
   };
-  protoOf(Save).dq = function () {
+  protoOf(Save).mq = function () {
     return int(this, 'wins', 0);
   };
-  protoOf(Save).jh = function (m, n) {
-    return this.fq() >= 0 ? this.fq() : (((n - 1 | 0) / 10 | 0) + m.v1_1 | 0) % 5 | 0;
+  protoOf(Save).lh = function (m, n) {
+    return this.oq() >= 0 ? this.oq() : (((n - 1 | 0) / 10 | 0) + m.v1_1 | 0) % 5 | 0;
   };
-  protoOf(Save).rl = function (m, n, $super) {
-    n = n === VOID ? this.aq(m) : n;
-    return $super === VOID ? this.jh(m, n) : $super.jh.call(this, m, n);
+  protoOf(Save).yl = function (m, n, $super) {
+    n = n === VOID ? this.jq(m) : n;
+    return $super === VOID ? this.lh(m, n) : $super.lh.call(this, m, n);
   };
-  protoOf(Save).pl = function (m) {
-    return this.ih_1.zp('last', m.u1_1);
+  protoOf(Save).wl = function (m) {
+    return this.kh_1.iq('last', m.u1_1);
   };
-  protoOf(Save).ul = function () {
+  protoOf(Save).bm = function () {
     var tmp0 = get_entries();
     var tmp$ret$0;
     $l$block: {
@@ -9712,7 +9752,7 @@ if (typeof Math.hypot === 'undefined') {
       var _iterator__ex2g4s = tmp0.g();
       while (_iterator__ex2g4s.h()) {
         var element = _iterator__ex2g4s.i();
-        if (element.u1_1 === this.ih_1.yp('last')) {
+        if (element.u1_1 === this.kh_1.hq('last')) {
           tmp$ret$0 = element;
           break $l$block;
         }
@@ -9722,20 +9762,20 @@ if (typeof Math.hypot === 'undefined') {
     var tmp0_elvis_lhs = tmp$ret$0;
     return tmp0_elvis_lhs == null ? Mode_PICTURE_getInstance() : tmp0_elvis_lhs;
   };
-  protoOf(Save).el = function (s) {
-    return this.ih_1.zp('run', s);
+  protoOf(Save).ll = function (s) {
+    return this.kh_1.iq('run', s);
   };
-  protoOf(Save).wl = function () {
-    return this.ih_1.yp('run');
+  protoOf(Save).dm = function () {
+    return this.kh_1.hq('run');
   };
-  protoOf(Save).ml = function (x) {
+  protoOf(Save).tl = function (x) {
     return put(this, 'scenery', x);
   };
-  protoOf(Save).fq = function () {
+  protoOf(Save).oq = function () {
     return coerceIn(int(this, 'scenery', -1), -1, 4);
   };
-  protoOf(Save).ql = function () {
-    var tmp0_safe_receiver = this.ih_1.yp('rows');
+  protoOf(Save).xl = function () {
+    var tmp0_safe_receiver = this.kh_1.hq('rows');
     var tmp1_safe_receiver = tmp0_safe_receiver == null ? null : split(tmp0_safe_receiver, charArrayOf([_Char___init__impl__6a9atx(46)]));
     var tmp;
     if (tmp1_safe_receiver == null) {
@@ -9757,15 +9797,15 @@ if (typeof Math.hypot === 'undefined') {
     var tmp2_elvis_lhs = tmp;
     return tmp2_elvis_lhs == null ? emptyList() : tmp2_elvis_lhs;
   };
-  protoOf(Save).fl = function (colors) {
+  protoOf(Save).ml = function (colors) {
     if (colors.q())
       return Unit_instance;
-    var tmp = this.ql();
+    var tmp = this.xl();
     var tmp_0 = take(colors, 40);
-    this.ih_1.zp('rows', joinToString_0(takeLast(plus(tmp, joinToString_0(tmp_0, '', VOID, VOID, VOID, VOID, Save$knit$lambda)), 1200), '.'));
+    this.kh_1.iq('rows', joinToString_0(takeLast(plus(tmp, joinToString_0(tmp_0, '', VOID, VOID, VOID, VOID, Save$knit$lambda)), 1200), '.'));
   };
-  protoOf(Save).kl = function (k, d) {
-    var tmp0_safe_receiver = this.ih_1.yp('is_' + k);
+  protoOf(Save).rl = function (k, d) {
+    var tmp0_safe_receiver = this.kh_1.hq('is_' + k);
     var tmp;
     if (tmp0_safe_receiver == null) {
       tmp = null;
@@ -9776,22 +9816,22 @@ if (typeof Math.hypot === 'undefined') {
     var tmp1_elvis_lhs = tmp;
     return tmp1_elvis_lhs == null ? d : tmp1_elvis_lhs;
   };
-  protoOf(Save).gq = function (k, d, x) {
-    return this.ih_1.zp('is_' + k, x ? '1' : '0');
+  protoOf(Save).pq = function (k, d, x) {
+    return this.kh_1.iq('is_' + k, x ? '1' : '0');
   };
-  protoOf(Save).hq = function () {
+  protoOf(Save).qq = function () {
     return (int(this, 'gift_n', 0) % 7 | 0) + 1 | 0;
   };
-  protoOf(Save).iq = function () {
+  protoOf(Save).rq = function () {
     return int(this, 'gift_n', 0);
   };
-  protoOf(Save).jq = function (today) {
+  protoOf(Save).sq = function (today) {
     // Inline function 'kotlin.let' call
     var it = int(this, 'gift_day', -9);
     return it < today || it > (today + 1 | 0);
   };
-  protoOf(Save).kq = function (today, times) {
-    var n = this.hq();
+  protoOf(Save).tq = function (today, times) {
+    var n = this.qq();
     put(this, 'gift_day', today);
     put(this, 'gift_n', n);
     // Inline function 'kotlin.also' call
@@ -9799,13 +9839,13 @@ if (typeof Math.hypot === 'undefined') {
     hand(this, this_0, times);
     return this_0;
   };
-  protoOf(Save).lq = function () {
+  protoOf(Save).uq = function () {
     return int(this, 'str_tickets', 1);
   };
-  protoOf(Save).mq = function () {
+  protoOf(Save).vq = function () {
     return int(this, 'str_best', 0);
   };
-  protoOf(Save).nq = function (today) {
+  protoOf(Save).wq = function (today) {
     var tmp;
     if (int(this, 'str_n', 0) > 0) {
       // Inline function 'kotlin.let' call
@@ -9816,28 +9856,28 @@ if (typeof Math.hypot === 'undefined') {
     }
     return tmp;
   };
-  protoOf(Save).oq = function (today) {
+  protoOf(Save).xq = function (today) {
     var n = int(this, 'str_n', 0);
-    return n > 0 && missed(this, today) <= this.lq() ? n : 0;
+    return n > 0 && missed(this, today) <= this.uq() ? n : 0;
   };
-  protoOf(Save).pq = function (today) {
+  protoOf(Save).yq = function (today) {
     if (int(this, 'str_lost_day', -99) === today)
       return int(this, 'str_lost', 0);
     var n = int(this, 'str_n', 0);
-    return n >= 2 && this.oq(today) === 0 && missed(this, today) <= (this.lq() + 2 | 0) ? n : 0;
+    return n >= 2 && this.xq(today) === 0 && missed(this, today) <= (this.uq() + 2 | 0) ? n : 0;
   };
-  protoOf(Save).qq = function (today) {
-    if (this.nq(today))
+  protoOf(Save).zq = function (today) {
+    if (this.wq(today))
       return null;
-    var before = this.oq(today);
+    var before = this.xq(today);
     var used = before > 0 ? missed(this, today) : 0;
-    var lost = before === 0 ? this.pq(today) : 0;
+    var lost = before === 0 ? this.yq(today) : 0;
     if (lost > 0) {
       put(this, 'str_lost', lost);
       put(this, 'str_lost_day', today);
     }
     var n = before + 1 | 0;
-    var t = this.lq() - used | 0;
+    var t = this.uq() - used | 0;
     var won = (n % 7 | 0) === 0 && t < 2;
     if (won) {
       t = t + 1 | 0;
@@ -9845,7 +9885,7 @@ if (typeof Math.hypot === 'undefined') {
     put(this, 'str_n', n);
     put(this, 'str_day', today);
     put(this, 'str_tickets', t);
-    if (n > this.mq()) {
+    if (n > this.vq()) {
       put(this, 'str_best', n);
     }
     var prize = milestone(n);
@@ -9854,16 +9894,16 @@ if (typeof Math.hypot === 'undefined') {
     }
     return new StreakDay(n, used, won, prize);
   };
-  protoOf(Save).rq = function (today) {
-    var n = this.pq(today);
+  protoOf(Save).ar = function (today) {
+    var n = this.yq(today);
     if (n === 0)
       return null;
-    var done = this.nq(today);
+    var done = this.wq(today);
     put(this, 'str_n', n);
     put(this, 'str_day', today - 1 | 0);
     put(this, 'str_lost', 0);
     put(this, 'str_lost_day', -99);
-    return done ? this.qq(today) : null;
+    return done ? this.zq(today) : null;
   };
   var static_init_called_2;
   function static_init_2() {
@@ -9908,13 +9948,13 @@ if (typeof Math.hypot === 'undefined') {
   var $ENTRIES;
   function Mode(name, ordinal, file) {
     Enum.call(this, name, ordinal);
-    this.ye_1 = file;
+    this.af_1 = file;
   }
   function StreakDay(days, used, ticket, prize) {
-    this.sq_1 = days;
-    this.tq_1 = used;
-    this.uq_1 = ticket;
-    this.vq_1 = prize;
+    this.br_1 = days;
+    this.cr_1 = used;
+    this.dr_1 = ticket;
+    this.er_1 = prize;
   }
   function nextMilestone(n) {
     _init_properties_Save_kt__3e3icd();
@@ -9989,7 +10029,7 @@ if (typeof Math.hypot === 'undefined') {
   }
   function climb($this, c, from) {
     var r = from;
-    while (r < $this.ab_1.xb_1 && $this.lr_1[imul(r, $this.ab_1.wb_1) + c | 0] < 0) {
+    while (r < $this.ab_1.xb_1 && $this.ur_1[imul(r, $this.ab_1.wb_1) + c | 0] < 0) {
       r = r + 1 | 0;
     }
     return r;
@@ -10012,8 +10052,8 @@ if (typeof Math.hypot === 'undefined') {
             continue $l$loop_0;
           busy = busy | 1 << $this.ib_1[i];
           any = true;
-          var at = imul($this.mr_1[c], $this.kr_1) + c | 0;
-          $this.mr_1[c] = climb($this, c, $this.mr_1[c] + 1 | 0);
+          var at = imul($this.vr_1[c], $this.tr_1) + c | 0;
+          $this.vr_1[c] = climb($this, c, $this.vr_1[c] + 1 | 0);
           $this.mb_1 = $this.mb_1 + 1 | 0;
           var _array__4zh2yp = $this.jb_1;
           _array__4zh2yp[i] = _array__4zh2yp[i] - 1 | 0;
@@ -10050,13 +10090,13 @@ if (typeof Math.hypot === 'undefined') {
     var best = -1;
     var row = 2147483647;
     var inductionVariable = 0;
-    var last = $this.kr_1;
+    var last = $this.tr_1;
     if (inductionVariable < last)
       $l$loop: do {
         var c = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
-        var r = $this.mr_1[c];
-        if (r > row || r >= $this.ab_1.xb_1 || !($this.lr_1[imul(r, $this.kr_1) + c | 0] === k))
+        var r = $this.vr_1[c];
+        if (r > row || r >= $this.ab_1.xb_1 || !($this.ur_1[imul(r, $this.tr_1) + c | 0] === k))
           continue $l$loop;
         if (r < row || (r & 1) === 1) {
           row = r;
@@ -10068,33 +10108,33 @@ if (typeof Math.hypot === 'undefined') {
   }
   function Unravel(weave) {
     Spools.call(this, weave);
-    this.kr_1 = weave.wb_1;
-    this.lr_1 = weave.yb_1;
+    this.tr_1 = weave.wb_1;
+    this.ur_1 = weave.yb_1;
     var tmp = this;
     var tmp_0 = 0;
-    var tmp_1 = this.kr_1;
+    var tmp_1 = this.tr_1;
     var tmp_2 = new Int32Array(tmp_1);
     while (tmp_0 < tmp_1) {
       var tmp_3 = tmp_0;
       tmp_2[tmp_3] = climb(this, tmp_3, 0);
       tmp_0 = tmp_0 + 1 | 0;
     }
-    tmp.mr_1 = tmp_2;
+    tmp.vr_1 = tmp_2;
   }
-  protoOf(Unravel).nr = function (c) {
-    return this.mr_1[c] < this.ab_1.xb_1 ? this.lr_1[imul(this.mr_1[c], this.kr_1) + c | 0] : -1;
+  protoOf(Unravel).wr = function (c) {
+    return this.vr_1[c] < this.ab_1.xb_1 ? this.ur_1[imul(this.vr_1[c], this.tr_1) + c | 0] : -1;
   };
   protoOf(Unravel).cc = function (cell) {
-    return this.lr_1[cell] >= 0 && (cell / this.kr_1 | 0) >= this.mr_1[cell % this.kr_1 | 0];
+    return this.ur_1[cell] >= 0 && (cell / this.tr_1 | 0) >= this.vr_1[cell % this.tr_1 | 0];
   };
   protoOf(Unravel).fc = function (k) {
     var inductionVariable = 0;
-    var last = this.kr_1;
+    var last = this.tr_1;
     if (inductionVariable < last)
       do {
         var c = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
-        if (this.nr(c) === k)
+        if (this.wr(c) === k)
           return true;
       }
        while (inductionVariable < last);
@@ -10104,9 +10144,9 @@ if (typeof Math.hypot === 'undefined') {
     // Inline function 'kotlin.also' call
     var this_0 = new Unravel(this.ab_1);
     this_0.ec(this);
-    var tmp0 = this.mr_1;
+    var tmp0 = this.vr_1;
     // Inline function 'kotlin.collections.copyInto' call
-    var destination = this_0.mr_1;
+    var destination = this_0.vr_1;
     var endIndex = tmp0.length;
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
@@ -10184,7 +10224,7 @@ if (typeof Math.hypot === 'undefined') {
   };
   protoOf(Unravel).n1 = function () {
     var h = this.rc(new Long(1939669891, 342167472));
-    var indexedObject = this.mr_1;
+    var indexedObject = this.vr_1;
     var inductionVariable = 0;
     var last = indexedObject.length;
     while (inductionVariable < last) {
@@ -10262,27 +10302,27 @@ if (typeof Math.hypot === 'undefined') {
     }
     tmp.bc_1 = count;
   }
-  protoOf(Weave).lh = function (id) {
+  protoOf(Weave).nh = function (id) {
     return this.zb_1.j(id >> 8).j(id & 255);
   };
   function Companion_15() {
-    this.or_1 = 9;
+    this.xr_1 = 9;
   }
   var Companion_instance_15;
   function Companion_getInstance_15() {
     return Companion_instance_15;
   }
   function sam$kotlin_Comparator$0_1(function_0) {
-    this.pr_1 = function_0;
+    this.yr_1 = function_0;
   }
   protoOf(sam$kotlin_Comparator$0_1).g7 = function (a, b) {
-    return this.pr_1(a, b);
+    return this.yr_1(a, b);
   };
   protoOf(sam$kotlin_Comparator$0_1).compare = function (a, b) {
     return this.g7(a, b);
   };
   protoOf(sam$kotlin_Comparator$0_1).e2 = function () {
-    return this.pr_1;
+    return this.yr_1;
   };
   protoOf(sam$kotlin_Comparator$0_1).equals = function (other) {
     var tmp;
@@ -10454,13 +10494,13 @@ if (typeof Math.hypot === 'undefined') {
   protoOf(Spools).oc = function (lane) {
     // Inline function 'kotlin.let' call
     var it = this.nc(lane);
-    return it < 0 ? null : this.ab_1.lh(it);
+    return it < 0 ? null : this.ab_1.nh(it);
   };
   protoOf(Spools).dd = function (id) {
-    return contains(this.db_1, id) ? 0 : coerceAtLeast(this.ab_1.lh(id).zc_1 - this.nb_1 | 0, 0);
+    return contains(this.db_1, id) ? 0 : coerceAtLeast(this.ab_1.nh(id).zc_1 - this.nb_1 | 0, 0);
   };
   protoOf(Spools).ed = function (id) {
-    return id < 0 || contains(this.db_1, id) ? 0 : this.ab_1.lh(id).ad_1;
+    return id < 0 || contains(this.db_1, id) ? 0 : this.ab_1.nh(id).ad_1;
   };
   protoOf(Spools).ic = function (lane) {
     var t = this.ed(this.nc(lane));
@@ -10583,7 +10623,7 @@ if (typeof Math.hypot === 'undefined') {
         while (inductionVariable_1 < last_1) {
           var x = r[inductionVariable_1];
           inductionVariable_1 = inductionVariable_1 + 1 | 0;
-          if (!(x === id) && this.ab_1.lh(x).ad_1 === t) {
+          if (!(x === id) && this.ab_1.nh(x).ad_1 === t) {
             var tmp_1 = this;
             // Inline function 'kotlin.collections.plus' call
             var tmp0_1 = this.db_1;
@@ -10658,7 +10698,7 @@ if (typeof Math.hypot === 'undefined') {
       var l_0 = element_0.t9();
       var i = element_0.u9();
       // Inline function 'kotlin.let' call
-      var it_0 = this.ab_1.lh(this.cb_1[l_0][i]);
+      var it_0 = this.ab_1.nh(this.cb_1[l_0][i]);
       if (it_0.zc_1 === 0 && it_0.ad_1 === 0) {
         destination_1.f(element_0);
       }
@@ -10708,7 +10748,7 @@ if (typeof Math.hypot === 'undefined') {
           var _iterator__ex2g4s_2 = ids.g();
           while (_iterator__ex2g4s_2.h()) {
             var item_1 = _iterator__ex2g4s_2.i();
-            if (this.fc(this.ab_1.lh(item_1).uc_1)) {
+            if (this.fc(this.ab_1.nh(item_1).uc_1)) {
               tmp$ret$20 = index;
               break $l$block;
             }
@@ -10850,20 +10890,20 @@ if (typeof Math.hypot === 'undefined') {
   };
   function Glyphs() {
     Glyphs_instance = this;
-    this.qr_1 = 10;
-    this.rr_1 = 100.0;
-    this.sr_1 = 1024.0;
-    this.tr_1 = 512.0;
-    this.ur_1 = 74.0;
-    this.vr_1 = '0123456789+\xD7?!/';
-    this.wr_1 = 15;
-    this.xr_1 = 27;
-    this.yr_1 = 28;
-    this.zr_1 = 29;
-    this.as_1 = 30;
+    this.zr_1 = 10;
+    this.as_1 = 100.0;
+    this.bs_1 = 1024.0;
+    this.cs_1 = 512.0;
+    this.ds_1 = 74.0;
+    this.es_1 = '0123456789+\xD7?!/';
+    this.fs_1 = 15;
+    this.gs_1 = 27;
+    this.hs_1 = 28;
+    this.is_1 = 29;
+    this.js_1 = 30;
     var tmp = this;
     // Inline function 'kotlin.floatArrayOf' call
-    tmp.bs_1 = new Float32Array([0.601, 0.601, 0.601, 0.601, 0.601, 0.601, 0.601, 0.601, 0.601, 0.601, 0.601, 0.601, 0.483, 0.277, 0.361, 0.86, 0.86, 0.86, 0.86, 0.86, 0.86, 0.86, 0.86, 0.86, 0.86, 0.86, 0.86, 0.86, 0.86, 0.86, 0.86]);
+    tmp.ks_1 = new Float32Array([0.601, 0.601, 0.601, 0.601, 0.601, 0.601, 0.601, 0.601, 0.601, 0.601, 0.601, 0.601, 0.483, 0.277, 0.361, 0.86, 0.86, 0.86, 0.86, 0.86, 0.86, 0.86, 0.86, 0.86, 0.86, 0.86, 0.86, 0.86, 0.86, 0.86, 0.86]);
   }
   var Glyphs_instance;
   function Glyphs_getInstance() {
@@ -10877,50 +10917,52 @@ if (typeof Math.hypot === 'undefined') {
   }
   var PALETTE;
   function second($this, kind, x, y, hw, hh, angle, p, q, rgb, light, alpha, other, v) {
-    return $this.ks(kind, x, y, hw, hh, angle, p, q, rgb, light, alpha, (other >> 16 & 255) / 255.0, (other >> 8 & 255) / 255.0, (other & 255) / 255.0, v);
+    return $this.us(kind, x, y, hw, hh, angle, p, q, rgb, light, alpha, (other >> 16 & 255) / 255.0, (other >> 8 & 255) / 255.0, (other & 255) / 255.0, v);
   }
   function Companion_16() {
-    this.ls_1 = '#version 300 es\nprecision highp float;\nlayout(location=0) in vec2 c; layout(location=4) in vec4 a; layout(location=5) in vec4 b; layout(location=6) in vec4 d; layout(location=7) in vec4 e;\nuniform vec4 view; out vec2 p; out vec2 turn; flat out vec2 h; flat out vec3 k; flat out vec4 col; flat out vec4 x;\nvoid main() { vec2 w = a.zw + 1.; p = c * w; float s = sin(b.x), o = cos(b.x); vec2 q = a.xy + vec2(p.x * o - p.y * s, p.x * s + p.y * o); gl_Position = vec4(q.x * view.x - 1., 1. - q.y * view.y, 0., 1.); h = a.zw; k = b.yzw; col = d; x = e; turn = vec2(s, o); }';
-    this.ms_1 = '#version 300 es\nprecision highp float;\nin vec2 p; in vec2 turn; flat in vec2 h; flat in vec3 k; flat in vec4 col; flat in vec4 x; out vec4 o; uniform sampler2D glyphs; uniform sampler2D back;\nfloat box(vec2 q, vec2 b, float r) { r = min(r, min(b.x, b.y)); vec2 d = abs(q) - b + r; return length(max(d, 0.)) + min(max(d.x, d.y), 0.) - r; }\nfloat cover(float d) { return clamp(.5 - d, 0., 1.); }\nfloat grain(vec2 q) { return fract(sin(dot(floor(q), vec2(12.9898, 78.233))) * 43758.5453); }\nvoid main() {\n  float a = 1.; vec3 c = col.rgb; vec2 n = p / h; int kind = int(k.x + .5);\n  if (kind == 2) {\n    // One stitch of plain knitting: two leaning loops, each reaching into the row above.\n    vec2 m = vec2(abs(n.x), n.y); float best = 9., tall = 0., lit = 0.;\n    for (int i = -1; i <= 1; i++) { vec2 q = m - vec2(.5, float(i) * 2.); q = vec2(q.x * .93 + q.y * .34, q.y * .93 - q.x * .34); vec2 e = q / vec2(.47, 1.22); float r = dot(e, e); if (r < best) { best = r; tall = q.y; lit = e.x * sign(n.x) + e.y * .8; } }\n    float hill = sqrt(max(0., 1. - best)); float ply = sin((tall * 5.2 + m.x * 3.4) * 2.2); c *= mix(.52, .78 + .38 * hill - .1 * lit + .05 * ply, smoothstep(1.06, .86, best)); a = cover(max(abs(p.x) - h.x, abs(p.y) - h.y));\n  } else if (kind == 3) {\n    float d = box(p, h, k.y); a = cover(d); float share = fract(x.w * .5) * 2., go = floor(x.w * .5) / 64.;\n    if (share > .001 && (h.y - p.y) < share * 2. * h.y) c = x.rgb;\n    float t = (p.y + p.x * .2) / k.z + go, l = abs(fract(t) - .5) * 2.; float side = n.x * .96; float lamp = sqrt(max(0., 1. - side * side));\n    c *= (.46 + .62 * lamp - .1 * n.x) * mix(1.08, .7, smoothstep(.45, 1., l)) * (.965 + .07 * grain(vec2(p.x * .7 + floor(t) * 7., floor(t) * 3.))); c += .1 * smoothstep(.55, 0., length(n - vec2(-.38, -.42)));\n  } else if (kind == 4) {\n    vec2 q = vec2(max(abs(p.x) - (h.x - h.y), 0.) * sign(p.x), p.y); float r = length(q); a = cover(r - h.y);\n    if (k.z < .5) { vec2 f = q / h.y; vec2 w = vec2(f.x * turn.y - f.y * turn.x, f.x * turn.x + f.y * turn.y); float z = sqrt(max(0., 1. - dot(f, f)));\n      float lamp = dot(vec3(w, z), vec3(-.36, -.52, .78)); float t = (p.x + k.y) / (h.y * 1.5) + f.y * .62; float l = abs(fract(t) - .5) * 2.; float l2 = abs(fract(t * 4. + f.y) - .5) * 2.;\n      c *= (.5 + .6 * max(lamp, 0.)) * mix(1.08, .62, smoothstep(.62, 1., l)) * (.95 + .08 * l2); c += .14 * pow(max(lamp, 0.), 9.); }\n  } else if (kind == 0) {\n    float d = box(p, h, k.y); a = cover(d); c *= 1. - x.w * n.y; if (k.z > 0.) c = mix(c, x.rgb, cover(-(d + k.z)));\n  } else if (kind == 1) { float d = box(p, h - k.z, k.y - k.z); a = 1. - smoothstep(-k.z, k.z, d); a *= a;\n  } else if (kind == 5) {\n    float d = box(p, h, k.y); a = cover(d); bool lie = h.x > h.y; float u = lie ? p.x : p.y, v = lie ? p.y : p.x, hv = lie ? h.y : h.x; float s = v / hv;\n    float g = sin(v * .55 + sin(u * .035) * 2.4 + sin(u * .011 + 2.) * 3.) * .5 + .5; c *= (.8 + .3 * sqrt(max(0., 1. - s * s * .9)) - .12 * s) * (.93 + .1 * g); c += .1 * smoothstep(.35, .0, abs(s + .45));\n  } else if (kind == 6) { vec4 t = texture(glyphs, x.xy + (n * .5 + .5) * x.zw); if (max(abs(n.x), abs(n.y)) > 1.) discard; float e = t.g * k.z; a = max(t.r, e); c = mix(vec3(.16, .11, .26), c, a > 0. ? t.r / max(a, .001) : 0.);\n  } else if (kind == 7) { c = texture(back, x.xy + (n * .5 + .5) * x.zw).rgb * col.rgb;\n  } else if (kind == 8) { float d = box(p, h - k.z, k.y - k.z); a = exp(-abs(d) * abs(d) / (k.z * k.z * .16));\n  } else if (kind == 9) {\n    float d = box(p, h, k.y); a = cover(d); float e = smoothstep(-h.x * .3, 0., d); float s = fract((p.x + p.y * .6) / h.x * .9 + .2); float w = smoothstep(.0, .05, s) * smoothstep(.34, .3, s) * .5 + smoothstep(.42, .45, s) * smoothstep(.53, .5, s) * .4;\n    c = mix(c, vec3(1.), max(e * .75, w)); a *= .5 + .4 * e + .3 * w;\n  } else if (kind == 10) {\n    float d = box(p, h, k.y); a = cover(d); vec2 q = p / vec2(k.z * 1.7, k.z); float row = floor(q.y); float u = fract(q.x + mod(row, 2.) * .5) * 2. - 1.; float v = fract(q.y) * 2. - 1.;\n    c *= (.62 + .5 * sqrt(max(0., 1. - u * u * .85)) * sqrt(max(0., 1. - v * v * .7))) * (1.04 - .16 * n.y - .12 * abs(n.x) * abs(n.x));\n  } else if (kind == 11) { vec2 q = abs(n); float r = pow(q.x, .55) + pow(q.y, .55); a = smoothstep(1., .55, r); c = mix(c, vec3(1.), smoothstep(.8, .3, r));\n  } else {\n    float d = box(p, h, k.y); a = cover(d); vec2 q = p / k.z; float g = grain(q * 9.) * .5 + grain(q * 3.7 + 9.) * .5; c *= .97 + .05 * g - .05 * n.y; c = mix(c, c * 1.12, cover(-(d + 2.5)) * .6);\n    float stitch = abs(d + k.z * .55); float dash = step(.42, fract((abs(p.x) > h.x - k.y ? p.y : p.x) / (k.z * .7))); c = mix(c, c * .78, smoothstep(1.6, .6, stitch) * dash);\n  }\n  a *= col.a; if (a <= .002) discard; o = vec4(clamp(c, 0., 1.) * a, a);\n}';
+    this.vs_1 = '#version 300 es\nprecision highp float;\nlayout(location=0) in vec2 c; layout(location=4) in vec4 a; layout(location=5) in vec4 b; layout(location=6) in vec4 d; layout(location=7) in vec4 e;\nuniform vec4 view; out vec2 p; out vec2 turn; flat out vec2 h; flat out vec3 k; flat out vec4 col; flat out vec4 x;\nvoid main() { vec2 w = a.zw + 1.; p = c * w; float s = sin(b.x), o = cos(b.x); vec2 q = a.xy + vec2(p.x * o - p.y * s, p.x * s + p.y * o); gl_Position = vec4(q.x * view.x - 1., 1. - q.y * view.y, 0., 1.); h = a.zw; k = b.yzw; col = d; x = e; turn = vec2(s, o); }';
+    this.ws_1 = '#version 300 es\nprecision highp float;\nin vec2 p; in vec2 turn; flat in vec2 h; flat in vec3 k; flat in vec4 col; flat in vec4 x; out vec4 o; uniform sampler2D glyphs; uniform sampler2D back; uniform sampler2D wool;\n// Light on yarn of a color: dark hollows are deeper in color, bright fibres paler. l is already multiplied by the cover g.\nvec3 wool3(vec3 c, float l, float g) { float k = l * 1.72 / max(g, .001); return (c * k * mix(c * .4 + .6, vec3(1.), smoothstep(.3, 1.05, k)) + .15 * max(k - 1., 0.) + .015 * k) * g; }\n// A straight piece of the same yarn: v from 0 to 1 across it, u along it in the same measure, px how many pixels it is thick.\nvec3 yarn(vec3 c, float u, float v, float px) { vec4 t = textureLod(wool, vec2(fract(u * .0603), .8333 + (.5 + (v - .5) * .84) * .1667), max(0., log2(54. / px))); return wool3(c, t.r, t.g) + c * .3 * (1. - t.g); }\nfloat box(vec2 q, vec2 b, float r) { r = min(r, min(b.x, b.y)); vec2 d = abs(q) - b + r; return length(max(d, 0.)) + min(max(d.x, d.y), 0.) - r; }\nfloat cover(float d) { return clamp(.5 - d, 0., 1.); }\nfloat grain(vec2 q) { return fract(sin(dot(floor(q), vec2(12.9898, 78.233))) * 43758.5453); }\nvoid main() {\n  float a = 1.; vec3 c = col.rgb; vec2 n = p / h; int kind = int(k.x + .5);\n  if (kind == 2) {\n    // One stitch of plain knitting, or with k.y the dark behind it. No stitch ever shows the color of another one.\n    vec4 t = texture(wool, x.xy + (n * .5 + .5) * vec2(.25, .75)); if (max(abs(n.x), abs(n.y)) > 1.) discard; if (k.y > .5) { a = .85 * t.b * t.b; c *= .26; }\n    else { a = max(t.g, .42 * t.b); c = 1.08 * wool3(c, t.r, t.g) / max(a, .001) + col.rgb * .2 * (a - t.g) / max(a, .001); }\n  } else if (kind == 3) {\n    float d = box(p, h, k.y); a = cover(d); float share = fract(x.w * .5) * 2., go = floor(x.w * .5) / 64.;\n    if (share > .001 && (h.y - p.y) < share * 2. * h.y) c = x.rgb;\n    float t = (p.y + p.x * .2) / k.z + go; float side = n.x * .96; float lamp = sqrt(max(0., 1. - side * side));\n    c = yarn(c, (p.x - p.y * .2) / k.z + floor(t) * 3.7, fract(t), k.z) * .95 * (.5 + .6 * lamp - .1 * n.x); c += .08 * smoothstep(.55, 0., length(n - vec2(-.38, -.42)));\n  } else if (kind == 4) {\n    vec2 q = vec2(max(abs(p.x) - (h.x - h.y), 0.) * sign(p.x), p.y); float r = length(q); a = cover(r - h.y);\n    if (k.z < .5) { vec2 f = q / h.y; vec2 w = vec2(f.x * turn.y - f.y * turn.x, f.x * turn.x + f.y * turn.y); float z = sqrt(max(0., 1. - dot(f, f)));\n      float lamp = max(dot(vec3(w, z), vec3(-.36, -.52, .78)), 0.); c = yarn(c, (p.x + k.y) / (h.y * 2.), f.y * .5 + .5, h.y * 2.) * (.6 + .5 * lamp) + .07 * pow(lamp, 9.); }\n  } else if (kind == 0) {\n    float d = box(p, h, k.y); a = cover(d); c *= 1. - x.w * n.y; if (k.z > 0.) c = mix(c, x.rgb, cover(-(d + k.z)));\n  } else if (kind == 1) { float d = box(p, h - k.z, k.y - k.z); a = 1. - smoothstep(-k.z, k.z, d); a *= a;\n  } else if (kind == 5) {\n    float d = box(p, h, k.y); a = cover(d); bool lie = h.x > h.y; float u = lie ? p.x : p.y, v = lie ? p.y : p.x, hv = lie ? h.y : h.x; float s = v / hv;\n    float g = sin(v * .55 + sin(u * .035) * 2.4 + sin(u * .011 + 2.) * 3.) * .5 + .5; c *= (.8 + .3 * sqrt(max(0., 1. - s * s * .9)) - .12 * s) * (.93 + .1 * g); c += .1 * smoothstep(.35, .0, abs(s + .45));\n  } else if (kind == 6) { vec4 t = texture(glyphs, x.xy + (n * .5 + .5) * x.zw); if (max(abs(n.x), abs(n.y)) > 1.) discard; float e = t.g * k.z; a = max(t.r, e); c = mix(vec3(.16, .11, .26), c, a > 0. ? t.r / max(a, .001) : 0.);\n  } else if (kind == 7) { c = texture(back, x.xy + (n * .5 + .5) * x.zw).rgb * col.rgb;\n  } else if (kind == 8) { float d = box(p, h - k.z, k.y - k.z); a = exp(-abs(d) * abs(d) / (k.z * k.z * .16));\n  } else if (kind == 9) {\n    float d = box(p, h, k.y); a = cover(d); float e = smoothstep(-h.x * .3, 0., d); float s = fract((p.x + p.y * .6) / h.x * .9 + .2); float w = smoothstep(.0, .05, s) * smoothstep(.34, .3, s) * .5 + smoothstep(.42, .45, s) * smoothstep(.53, .5, s) * .4;\n    c = mix(c, vec3(1.), max(e * .75, w)); a *= .5 + .4 * e + .3 * w;\n  } else if (kind == 10) {\n    float d = box(p, h, k.y); a = cover(d); vec2 q = p / vec2(k.z * 1.7, k.z); float row = floor(q.y); float u = fract(q.x + mod(row, 2.) * .5) * 2. - 1.; float v = fract(q.y) * 2. - 1.;\n    c *= (.62 + .5 * sqrt(max(0., 1. - u * u * .85)) * sqrt(max(0., 1. - v * v * .7))) * (1.04 - .16 * n.y - .12 * abs(n.x) * abs(n.x));\n  } else if (kind == 11) { vec2 q = abs(n); float r = pow(q.x, .55) + pow(q.y, .55); a = smoothstep(1., .55, r); c = mix(c, vec3(1.), smoothstep(.8, .3, r));\n  } else {\n    float d = box(p, h, k.y); a = cover(d); vec2 q = p / k.z; float g = grain(q * 9.) * .5 + grain(q * 3.7 + 9.) * .5; c *= .97 + .05 * g - .05 * n.y; c = mix(c, c * 1.12, cover(-(d + 2.5)) * .6);\n    float stitch = abs(d + k.z * .55); float dash = step(.42, fract((abs(p.x) > h.x - k.y ? p.y : p.x) / (k.z * .7))); c = mix(c, c * .78, smoothstep(1.6, .6, stitch) * dash);\n  }\n  a *= col.a; if (a <= .002) discard; o = vec4(clamp(c, 0., 1.) * a, a);\n}';
   }
   var Companion_instance_16;
   function Companion_getInstance_16() {
     return Companion_instance_16;
   }
   function Paint(gpu) {
-    this.cs_1 = gpu;
-    this.ds_1 = this.cs_1.ns('#version 300 es\nprecision highp float;\nlayout(location=0) in vec2 c; layout(location=4) in vec4 a; layout(location=5) in vec4 b; layout(location=6) in vec4 d; layout(location=7) in vec4 e;\nuniform vec4 view; out vec2 p; out vec2 turn; flat out vec2 h; flat out vec3 k; flat out vec4 col; flat out vec4 x;\nvoid main() { vec2 w = a.zw + 1.; p = c * w; float s = sin(b.x), o = cos(b.x); vec2 q = a.xy + vec2(p.x * o - p.y * s, p.x * s + p.y * o); gl_Position = vec4(q.x * view.x - 1., 1. - q.y * view.y, 0., 1.); h = a.zw; k = b.yzw; col = d; x = e; turn = vec2(s, o); }', '#version 300 es\nprecision highp float;\nin vec2 p; in vec2 turn; flat in vec2 h; flat in vec3 k; flat in vec4 col; flat in vec4 x; out vec4 o; uniform sampler2D glyphs; uniform sampler2D back;\nfloat box(vec2 q, vec2 b, float r) { r = min(r, min(b.x, b.y)); vec2 d = abs(q) - b + r; return length(max(d, 0.)) + min(max(d.x, d.y), 0.) - r; }\nfloat cover(float d) { return clamp(.5 - d, 0., 1.); }\nfloat grain(vec2 q) { return fract(sin(dot(floor(q), vec2(12.9898, 78.233))) * 43758.5453); }\nvoid main() {\n  float a = 1.; vec3 c = col.rgb; vec2 n = p / h; int kind = int(k.x + .5);\n  if (kind == 2) {\n    // One stitch of plain knitting: two leaning loops, each reaching into the row above.\n    vec2 m = vec2(abs(n.x), n.y); float best = 9., tall = 0., lit = 0.;\n    for (int i = -1; i <= 1; i++) { vec2 q = m - vec2(.5, float(i) * 2.); q = vec2(q.x * .93 + q.y * .34, q.y * .93 - q.x * .34); vec2 e = q / vec2(.47, 1.22); float r = dot(e, e); if (r < best) { best = r; tall = q.y; lit = e.x * sign(n.x) + e.y * .8; } }\n    float hill = sqrt(max(0., 1. - best)); float ply = sin((tall * 5.2 + m.x * 3.4) * 2.2); c *= mix(.52, .78 + .38 * hill - .1 * lit + .05 * ply, smoothstep(1.06, .86, best)); a = cover(max(abs(p.x) - h.x, abs(p.y) - h.y));\n  } else if (kind == 3) {\n    float d = box(p, h, k.y); a = cover(d); float share = fract(x.w * .5) * 2., go = floor(x.w * .5) / 64.;\n    if (share > .001 && (h.y - p.y) < share * 2. * h.y) c = x.rgb;\n    float t = (p.y + p.x * .2) / k.z + go, l = abs(fract(t) - .5) * 2.; float side = n.x * .96; float lamp = sqrt(max(0., 1. - side * side));\n    c *= (.46 + .62 * lamp - .1 * n.x) * mix(1.08, .7, smoothstep(.45, 1., l)) * (.965 + .07 * grain(vec2(p.x * .7 + floor(t) * 7., floor(t) * 3.))); c += .1 * smoothstep(.55, 0., length(n - vec2(-.38, -.42)));\n  } else if (kind == 4) {\n    vec2 q = vec2(max(abs(p.x) - (h.x - h.y), 0.) * sign(p.x), p.y); float r = length(q); a = cover(r - h.y);\n    if (k.z < .5) { vec2 f = q / h.y; vec2 w = vec2(f.x * turn.y - f.y * turn.x, f.x * turn.x + f.y * turn.y); float z = sqrt(max(0., 1. - dot(f, f)));\n      float lamp = dot(vec3(w, z), vec3(-.36, -.52, .78)); float t = (p.x + k.y) / (h.y * 1.5) + f.y * .62; float l = abs(fract(t) - .5) * 2.; float l2 = abs(fract(t * 4. + f.y) - .5) * 2.;\n      c *= (.5 + .6 * max(lamp, 0.)) * mix(1.08, .62, smoothstep(.62, 1., l)) * (.95 + .08 * l2); c += .14 * pow(max(lamp, 0.), 9.); }\n  } else if (kind == 0) {\n    float d = box(p, h, k.y); a = cover(d); c *= 1. - x.w * n.y; if (k.z > 0.) c = mix(c, x.rgb, cover(-(d + k.z)));\n  } else if (kind == 1) { float d = box(p, h - k.z, k.y - k.z); a = 1. - smoothstep(-k.z, k.z, d); a *= a;\n  } else if (kind == 5) {\n    float d = box(p, h, k.y); a = cover(d); bool lie = h.x > h.y; float u = lie ? p.x : p.y, v = lie ? p.y : p.x, hv = lie ? h.y : h.x; float s = v / hv;\n    float g = sin(v * .55 + sin(u * .035) * 2.4 + sin(u * .011 + 2.) * 3.) * .5 + .5; c *= (.8 + .3 * sqrt(max(0., 1. - s * s * .9)) - .12 * s) * (.93 + .1 * g); c += .1 * smoothstep(.35, .0, abs(s + .45));\n  } else if (kind == 6) { vec4 t = texture(glyphs, x.xy + (n * .5 + .5) * x.zw); if (max(abs(n.x), abs(n.y)) > 1.) discard; float e = t.g * k.z; a = max(t.r, e); c = mix(vec3(.16, .11, .26), c, a > 0. ? t.r / max(a, .001) : 0.);\n  } else if (kind == 7) { c = texture(back, x.xy + (n * .5 + .5) * x.zw).rgb * col.rgb;\n  } else if (kind == 8) { float d = box(p, h - k.z, k.y - k.z); a = exp(-abs(d) * abs(d) / (k.z * k.z * .16));\n  } else if (kind == 9) {\n    float d = box(p, h, k.y); a = cover(d); float e = smoothstep(-h.x * .3, 0., d); float s = fract((p.x + p.y * .6) / h.x * .9 + .2); float w = smoothstep(.0, .05, s) * smoothstep(.34, .3, s) * .5 + smoothstep(.42, .45, s) * smoothstep(.53, .5, s) * .4;\n    c = mix(c, vec3(1.), max(e * .75, w)); a *= .5 + .4 * e + .3 * w;\n  } else if (kind == 10) {\n    float d = box(p, h, k.y); a = cover(d); vec2 q = p / vec2(k.z * 1.7, k.z); float row = floor(q.y); float u = fract(q.x + mod(row, 2.) * .5) * 2. - 1.; float v = fract(q.y) * 2. - 1.;\n    c *= (.62 + .5 * sqrt(max(0., 1. - u * u * .85)) * sqrt(max(0., 1. - v * v * .7))) * (1.04 - .16 * n.y - .12 * abs(n.x) * abs(n.x));\n  } else if (kind == 11) { vec2 q = abs(n); float r = pow(q.x, .55) + pow(q.y, .55); a = smoothstep(1., .55, r); c = mix(c, vec3(1.), smoothstep(.8, .3, r));\n  } else {\n    float d = box(p, h, k.y); a = cover(d); vec2 q = p / k.z; float g = grain(q * 9.) * .5 + grain(q * 3.7 + 9.) * .5; c *= .97 + .05 * g - .05 * n.y; c = mix(c, c * 1.12, cover(-(d + 2.5)) * .6);\n    float stitch = abs(d + k.z * .55); float dash = step(.42, fract((abs(p.x) > h.x - k.y ? p.y : p.x) / (k.z * .7))); c = mix(c, c * .78, smoothstep(1.6, .6, stitch) * dash);\n  }\n  a *= col.a; if (a <= .002) discard; o = vec4(clamp(c, 0., 1.) * a, a);\n}');
-    this.es_1 = this.cs_1.os(this.ds_1, 'view');
-    this.fs_1 = this.cs_1.os(this.ds_1, 'glyphs');
-    this.gs_1 = this.cs_1.os(this.ds_1, 'back');
-    this.hs_1 = this.cs_1.ps();
-    this.is_1 = new Float32Array(32768);
-    this.js_1 = 0;
+    this.ls_1 = gpu;
+    this.ms_1 = this.ls_1.xs('#version 300 es\nprecision highp float;\nlayout(location=0) in vec2 c; layout(location=4) in vec4 a; layout(location=5) in vec4 b; layout(location=6) in vec4 d; layout(location=7) in vec4 e;\nuniform vec4 view; out vec2 p; out vec2 turn; flat out vec2 h; flat out vec3 k; flat out vec4 col; flat out vec4 x;\nvoid main() { vec2 w = a.zw + 1.; p = c * w; float s = sin(b.x), o = cos(b.x); vec2 q = a.xy + vec2(p.x * o - p.y * s, p.x * s + p.y * o); gl_Position = vec4(q.x * view.x - 1., 1. - q.y * view.y, 0., 1.); h = a.zw; k = b.yzw; col = d; x = e; turn = vec2(s, o); }', '#version 300 es\nprecision highp float;\nin vec2 p; in vec2 turn; flat in vec2 h; flat in vec3 k; flat in vec4 col; flat in vec4 x; out vec4 o; uniform sampler2D glyphs; uniform sampler2D back; uniform sampler2D wool;\n// Light on yarn of a color: dark hollows are deeper in color, bright fibres paler. l is already multiplied by the cover g.\nvec3 wool3(vec3 c, float l, float g) { float k = l * 1.72 / max(g, .001); return (c * k * mix(c * .4 + .6, vec3(1.), smoothstep(.3, 1.05, k)) + .15 * max(k - 1., 0.) + .015 * k) * g; }\n// A straight piece of the same yarn: v from 0 to 1 across it, u along it in the same measure, px how many pixels it is thick.\nvec3 yarn(vec3 c, float u, float v, float px) { vec4 t = textureLod(wool, vec2(fract(u * .0603), .8333 + (.5 + (v - .5) * .84) * .1667), max(0., log2(54. / px))); return wool3(c, t.r, t.g) + c * .3 * (1. - t.g); }\nfloat box(vec2 q, vec2 b, float r) { r = min(r, min(b.x, b.y)); vec2 d = abs(q) - b + r; return length(max(d, 0.)) + min(max(d.x, d.y), 0.) - r; }\nfloat cover(float d) { return clamp(.5 - d, 0., 1.); }\nfloat grain(vec2 q) { return fract(sin(dot(floor(q), vec2(12.9898, 78.233))) * 43758.5453); }\nvoid main() {\n  float a = 1.; vec3 c = col.rgb; vec2 n = p / h; int kind = int(k.x + .5);\n  if (kind == 2) {\n    // One stitch of plain knitting, or with k.y the dark behind it. No stitch ever shows the color of another one.\n    vec4 t = texture(wool, x.xy + (n * .5 + .5) * vec2(.25, .75)); if (max(abs(n.x), abs(n.y)) > 1.) discard; if (k.y > .5) { a = .85 * t.b * t.b; c *= .26; }\n    else { a = max(t.g, .42 * t.b); c = 1.08 * wool3(c, t.r, t.g) / max(a, .001) + col.rgb * .2 * (a - t.g) / max(a, .001); }\n  } else if (kind == 3) {\n    float d = box(p, h, k.y); a = cover(d); float share = fract(x.w * .5) * 2., go = floor(x.w * .5) / 64.;\n    if (share > .001 && (h.y - p.y) < share * 2. * h.y) c = x.rgb;\n    float t = (p.y + p.x * .2) / k.z + go; float side = n.x * .96; float lamp = sqrt(max(0., 1. - side * side));\n    c = yarn(c, (p.x - p.y * .2) / k.z + floor(t) * 3.7, fract(t), k.z) * .95 * (.5 + .6 * lamp - .1 * n.x); c += .08 * smoothstep(.55, 0., length(n - vec2(-.38, -.42)));\n  } else if (kind == 4) {\n    vec2 q = vec2(max(abs(p.x) - (h.x - h.y), 0.) * sign(p.x), p.y); float r = length(q); a = cover(r - h.y);\n    if (k.z < .5) { vec2 f = q / h.y; vec2 w = vec2(f.x * turn.y - f.y * turn.x, f.x * turn.x + f.y * turn.y); float z = sqrt(max(0., 1. - dot(f, f)));\n      float lamp = max(dot(vec3(w, z), vec3(-.36, -.52, .78)), 0.); c = yarn(c, (p.x + k.y) / (h.y * 2.), f.y * .5 + .5, h.y * 2.) * (.6 + .5 * lamp) + .07 * pow(lamp, 9.); }\n  } else if (kind == 0) {\n    float d = box(p, h, k.y); a = cover(d); c *= 1. - x.w * n.y; if (k.z > 0.) c = mix(c, x.rgb, cover(-(d + k.z)));\n  } else if (kind == 1) { float d = box(p, h - k.z, k.y - k.z); a = 1. - smoothstep(-k.z, k.z, d); a *= a;\n  } else if (kind == 5) {\n    float d = box(p, h, k.y); a = cover(d); bool lie = h.x > h.y; float u = lie ? p.x : p.y, v = lie ? p.y : p.x, hv = lie ? h.y : h.x; float s = v / hv;\n    float g = sin(v * .55 + sin(u * .035) * 2.4 + sin(u * .011 + 2.) * 3.) * .5 + .5; c *= (.8 + .3 * sqrt(max(0., 1. - s * s * .9)) - .12 * s) * (.93 + .1 * g); c += .1 * smoothstep(.35, .0, abs(s + .45));\n  } else if (kind == 6) { vec4 t = texture(glyphs, x.xy + (n * .5 + .5) * x.zw); if (max(abs(n.x), abs(n.y)) > 1.) discard; float e = t.g * k.z; a = max(t.r, e); c = mix(vec3(.16, .11, .26), c, a > 0. ? t.r / max(a, .001) : 0.);\n  } else if (kind == 7) { c = texture(back, x.xy + (n * .5 + .5) * x.zw).rgb * col.rgb;\n  } else if (kind == 8) { float d = box(p, h - k.z, k.y - k.z); a = exp(-abs(d) * abs(d) / (k.z * k.z * .16));\n  } else if (kind == 9) {\n    float d = box(p, h, k.y); a = cover(d); float e = smoothstep(-h.x * .3, 0., d); float s = fract((p.x + p.y * .6) / h.x * .9 + .2); float w = smoothstep(.0, .05, s) * smoothstep(.34, .3, s) * .5 + smoothstep(.42, .45, s) * smoothstep(.53, .5, s) * .4;\n    c = mix(c, vec3(1.), max(e * .75, w)); a *= .5 + .4 * e + .3 * w;\n  } else if (kind == 10) {\n    float d = box(p, h, k.y); a = cover(d); vec2 q = p / vec2(k.z * 1.7, k.z); float row = floor(q.y); float u = fract(q.x + mod(row, 2.) * .5) * 2. - 1.; float v = fract(q.y) * 2. - 1.;\n    c *= (.62 + .5 * sqrt(max(0., 1. - u * u * .85)) * sqrt(max(0., 1. - v * v * .7))) * (1.04 - .16 * n.y - .12 * abs(n.x) * abs(n.x));\n  } else if (kind == 11) { vec2 q = abs(n); float r = pow(q.x, .55) + pow(q.y, .55); a = smoothstep(1., .55, r); c = mix(c, vec3(1.), smoothstep(.8, .3, r));\n  } else {\n    float d = box(p, h, k.y); a = cover(d); vec2 q = p / k.z; float g = grain(q * 9.) * .5 + grain(q * 3.7 + 9.) * .5; c *= .97 + .05 * g - .05 * n.y; c = mix(c, c * 1.12, cover(-(d + 2.5)) * .6);\n    float stitch = abs(d + k.z * .55); float dash = step(.42, fract((abs(p.x) > h.x - k.y ? p.y : p.x) / (k.z * .7))); c = mix(c, c * .78, smoothstep(1.6, .6, stitch) * dash);\n  }\n  a *= col.a; if (a <= .002) discard; o = vec4(clamp(c, 0., 1.) * a, a);\n}');
+    this.ns_1 = this.ls_1.ys(this.ms_1, 'view');
+    this.os_1 = this.ls_1.ys(this.ms_1, 'glyphs');
+    this.ps_1 = this.ls_1.ys(this.ms_1, 'back');
+    this.qs_1 = this.ls_1.ys(this.ms_1, 'wool');
+    this.rs_1 = this.ls_1.zs();
+    this.ss_1 = new Float32Array(32768);
+    this.ts_1 = 0;
   }
-  protoOf(Paint).qs = function () {
-    this.js_1 = 0;
+  protoOf(Paint).at = function () {
+    this.ts_1 = 0;
   };
-  protoOf(Paint).rs = function (w, h, sky) {
-    this.cs_1.ss(w, h, (sky >> 16 & 255) / 255.0, (sky >> 8 & 255) / 255.0, (sky & 255) / 255.0);
-    this.cs_1.ts(this.is_1, imul(this.js_1, 16));
-    this.cs_1.us(this.ds_1);
-    this.cs_1.vs(this.es_1, 2.0 / w, 2.0 / h, 0.0, 0.0);
-    this.cs_1.ws(this.fs_1, 0);
-    this.cs_1.ws(this.gs_1, 1);
-    this.cs_1.xs();
-    if (this.js_1 > 0) {
-      this.cs_1.ys(this.hs_1, this.js_1);
+  protoOf(Paint).bt = function (w, h, sky) {
+    this.ls_1.ct(w, h, (sky >> 16 & 255) / 255.0, (sky >> 8 & 255) / 255.0, (sky & 255) / 255.0);
+    this.ls_1.dt(this.ss_1, imul(this.ts_1, 16));
+    this.ls_1.et(this.ms_1);
+    this.ls_1.ft(this.ns_1, 2.0 / w, 2.0 / h, 0.0, 0.0);
+    this.ls_1.gt(this.os_1, 0);
+    this.ls_1.gt(this.ps_1, 1);
+    this.ls_1.gt(this.qs_1, 2);
+    this.ls_1.ht();
+    if (this.ts_1 > 0) {
+      this.ls_1.it(this.rs_1, this.ts_1);
     }
   };
-  protoOf(Paint).ks = function (kind, x, y, hw, hh, angle, p, q, rgb, light, alpha, s, t, u, v) {
+  protoOf(Paint).us = function (kind, x, y, hw, hh, angle, p, q, rgb, light, alpha, s, t, u, v) {
     if (alpha <= 0.003 || hw <= 0.0 || hh <= 0.0)
       return Unit_instance;
-    if (imul(this.js_1, 16) === this.is_1.length)
-      this.is_1 = copyOf_2(this.is_1, imul(this.is_1.length, 2));
-    var _unary__edvuaz = this.js_1;
-    this.js_1 = _unary__edvuaz + 1 | 0;
+    if (imul(this.ts_1, 16) === this.ss_1.length)
+      this.ss_1 = copyOf_2(this.ss_1, imul(this.ss_1.length, 2));
+    var _unary__edvuaz = this.ts_1;
+    this.ts_1 = _unary__edvuaz + 1 | 0;
     var o = imul(_unary__edvuaz, 16);
-    var a = this.is_1;
+    var a = this.ss_1;
     a[o] = x;
     a[o + 1 | 0] = y;
     a[o + 2 | 0] = hw;
@@ -10938,24 +10980,24 @@ if (typeof Math.hypot === 'undefined') {
     a[o + 14 | 0] = u;
     a[o + 15 | 0] = v;
   };
-  protoOf(Paint).zs = function (kind, x, y, hw, hh, angle, p, q, rgb, light, alpha, s, t, u, v, $super) {
+  protoOf(Paint).jt = function (kind, x, y, hw, hh, angle, p, q, rgb, light, alpha, s, t, u, v, $super) {
     s = s === VOID ? 0.0 : s;
     t = t === VOID ? 0.0 : t;
     u = u === VOID ? 0.0 : u;
     v = v === VOID ? 0.0 : v;
     var tmp;
     if ($super === VOID) {
-      this.ks(kind, x, y, hw, hh, angle, p, q, rgb, light, alpha, s, t, u, v);
+      this.us(kind, x, y, hw, hh, angle, p, q, rgb, light, alpha, s, t, u, v);
       tmp = Unit_instance;
     } else {
-      tmp = $super.ks.call(this, kind, x, y, hw, hh, angle, p, q, rgb, light, alpha, s, t, u, v);
+      tmp = $super.us.call(this, kind, x, y, hw, hh, angle, p, q, rgb, light, alpha, s, t, u, v);
     }
     return tmp;
   };
-  protoOf(Paint).at = function (x, y, hw, hh, radius, rgb, alpha, border, edge, slope, angle) {
+  protoOf(Paint).kt = function (x, y, hw, hh, radius, rgb, alpha, border, edge, slope, angle) {
     return second(this, 0.0, x, y, hw, hh, angle, radius, border, rgb, 1.0, alpha, edge, slope);
   };
-  protoOf(Paint).bt = function (x, y, hw, hh, radius, rgb, alpha, border, edge, slope, angle, $super) {
+  protoOf(Paint).lt = function (x, y, hw, hh, radius, rgb, alpha, border, edge, slope, angle, $super) {
     alpha = alpha === VOID ? 1.0 : alpha;
     border = border === VOID ? 0.0 : border;
     edge = edge === VOID ? 0 : edge;
@@ -10963,33 +11005,34 @@ if (typeof Math.hypot === 'undefined') {
     angle = angle === VOID ? 0.0 : angle;
     var tmp;
     if ($super === VOID) {
-      this.at(x, y, hw, hh, radius, rgb, alpha, border, edge, slope, angle);
+      this.kt(x, y, hw, hh, radius, rgb, alpha, border, edge, slope, angle);
       tmp = Unit_instance;
     } else {
-      tmp = $super.at.call(this, x, y, hw, hh, radius, rgb, alpha, border, edge, slope, angle);
+      tmp = $super.kt.call(this, x, y, hw, hh, radius, rgb, alpha, border, edge, slope, angle);
     }
     return tmp;
   };
-  protoOf(Paint).ct = function (x, y, hw, hh, radius, soft, alpha) {
-    return this.zs(1.0, x, y, hw + soft, hh + soft, 0.0, radius + soft, soft, 2758198, 1.0, alpha);
+  protoOf(Paint).mt = function (x, y, hw, hh, radius, soft, alpha) {
+    return this.jt(1.0, x, y, hw + soft, hh + soft, 0.0, radius + soft, soft, 2758198, 1.0, alpha);
   };
-  protoOf(Paint).dt = function (x, y, hw, hh, rgb, light, alpha, angle) {
-    return this.zs(2.0, x, y, hw, hh, angle, 0.0, 0.0, rgb, light, alpha);
+  protoOf(Paint).nt = function (x, y, hw, hh, rgb, light, alpha, back, kind) {
+    return this.jt(2.0, x, back ? y + hh * 0.16 : y, hw * 1.4, hh * 1.8, 0.0, back ? 1.0 : 0.0, 0.0, rgb, light, alpha, (kind & 3) * 0.25);
   };
-  protoOf(Paint).et = function (x, y, hw, hh, rgb, light, alpha, angle, $super) {
+  protoOf(Paint).ot = function (x, y, hw, hh, rgb, light, alpha, back, kind, $super) {
     light = light === VOID ? 1.0 : light;
     alpha = alpha === VOID ? 1.0 : alpha;
-    angle = angle === VOID ? 0.0 : angle;
+    back = back === VOID ? false : back;
+    kind = kind === VOID ? 0 : kind;
     var tmp;
     if ($super === VOID) {
-      this.dt(x, y, hw, hh, rgb, light, alpha, angle);
+      this.nt(x, y, hw, hh, rgb, light, alpha, back, kind);
       tmp = Unit_instance;
     } else {
-      tmp = $super.dt.call(this, x, y, hw, hh, rgb, light, alpha, angle);
+      tmp = $super.nt.call(this, x, y, hw, hh, rgb, light, alpha, back, kind);
     }
     return tmp;
   };
-  protoOf(Paint).ft = function (x, y, hw, hh, radius, pitch, turn, rgb, light, alpha, other, share, angle) {
+  protoOf(Paint).pt = function (x, y, hw, hh, radius, pitch, turn, rgb, light, alpha, other, share, angle) {
     var tmp = coerceIn_0(share, 0.0, 1.0);
     // Inline function 'kotlin.math.floor' call
     // Inline function 'kotlin.math.floor' call
@@ -10997,7 +11040,7 @@ if (typeof Math.hypot === 'undefined') {
     var tmp$ret$1 = Math.floor(x_0);
     return second(this, 3.0, x, y, hw, hh, angle, radius, pitch, rgb, light, alpha, other, tmp + 2.0 * tmp$ret$1);
   };
-  protoOf(Paint).gt = function (x, y, hw, hh, radius, pitch, turn, rgb, light, alpha, other, share, angle, $super) {
+  protoOf(Paint).qt = function (x, y, hw, hh, radius, pitch, turn, rgb, light, alpha, other, share, angle, $super) {
     light = light === VOID ? 1.0 : light;
     alpha = alpha === VOID ? 1.0 : alpha;
     other = other === VOID ? 0 : other;
@@ -11005,14 +11048,14 @@ if (typeof Math.hypot === 'undefined') {
     angle = angle === VOID ? 0.0 : angle;
     var tmp;
     if ($super === VOID) {
-      this.ft(x, y, hw, hh, radius, pitch, turn, rgb, light, alpha, other, share, angle);
+      this.pt(x, y, hw, hh, radius, pitch, turn, rgb, light, alpha, other, share, angle);
       tmp = Unit_instance;
     } else {
-      tmp = $super.ft.call(this, x, y, hw, hh, radius, pitch, turn, rgb, light, alpha, other, share, angle);
+      tmp = $super.pt.call(this, x, y, hw, hh, radius, pitch, turn, rgb, light, alpha, other, share, angle);
     }
     return tmp;
   };
-  protoOf(Paint).ht = function (x0, y0, x1, y1, r, along, rgb, light, alpha, plain) {
+  protoOf(Paint).rt = function (x0, y0, x1, y1, r, along, rgb, light, alpha, plain) {
     var dx = x1 - x0;
     var dy = y1 - y0;
     var tmp = (x0 + x1) / 2;
@@ -11022,102 +11065,102 @@ if (typeof Math.hypot === 'undefined') {
     var tmp_1 = Math.sqrt(x) / 2 + r;
     // Inline function 'kotlin.math.atan2' call
     var tmp$ret$1 = Math.atan2(dy, dx);
-    this.zs(4.0, tmp, tmp_0, tmp_1, r, tmp$ret$1, along, plain ? 1.0 : 0.0, rgb, light, alpha);
+    this.jt(4.0, tmp, tmp_0, tmp_1, r, tmp$ret$1, along, plain ? 1.0 : 0.0, rgb, light, alpha);
   };
-  protoOf(Paint).it = function (x0, y0, x1, y1, r, along, rgb, light, alpha, plain, $super) {
+  protoOf(Paint).st = function (x0, y0, x1, y1, r, along, rgb, light, alpha, plain, $super) {
     light = light === VOID ? 1.0 : light;
     alpha = alpha === VOID ? 1.0 : alpha;
     plain = plain === VOID ? false : plain;
     var tmp;
     if ($super === VOID) {
-      this.ht(x0, y0, x1, y1, r, along, rgb, light, alpha, plain);
+      this.rt(x0, y0, x1, y1, r, along, rgb, light, alpha, plain);
       tmp = Unit_instance;
     } else {
-      tmp = $super.ht.call(this, x0, y0, x1, y1, r, along, rgb, light, alpha, plain);
+      tmp = $super.rt.call(this, x0, y0, x1, y1, r, along, rgb, light, alpha, plain);
     }
     return tmp;
   };
-  protoOf(Paint).jt = function (x, y, hw, hh, radius, rgb, light, alpha, angle) {
-    return this.zs(5.0, x, y, hw, hh, angle, radius, 0.0, rgb, light, alpha);
+  protoOf(Paint).tt = function (x, y, hw, hh, radius, rgb, light, alpha, angle) {
+    return this.jt(5.0, x, y, hw, hh, angle, radius, 0.0, rgb, light, alpha);
   };
-  protoOf(Paint).kt = function (x, y, hw, hh, radius, rgb, light, alpha, angle, $super) {
+  protoOf(Paint).ut = function (x, y, hw, hh, radius, rgb, light, alpha, angle, $super) {
     rgb = rgb === VOID ? 14262374 : rgb;
     light = light === VOID ? 1.0 : light;
     alpha = alpha === VOID ? 1.0 : alpha;
     angle = angle === VOID ? 0.0 : angle;
     var tmp;
     if ($super === VOID) {
-      this.jt(x, y, hw, hh, radius, rgb, light, alpha, angle);
+      this.tt(x, y, hw, hh, radius, rgb, light, alpha, angle);
       tmp = Unit_instance;
     } else {
-      tmp = $super.jt.call(this, x, y, hw, hh, radius, rgb, light, alpha, angle);
+      tmp = $super.tt.call(this, x, y, hw, hh, radius, rgb, light, alpha, angle);
     }
     return tmp;
   };
-  protoOf(Paint).lt = function (x, y, hw, hh, radius, cell, rgb, light, alpha) {
-    return this.zs(10.0, x, y, hw, hh, 0.0, radius, cell, rgb, light, alpha);
+  protoOf(Paint).vt = function (x, y, hw, hh, radius, cell, rgb, light, alpha) {
+    return this.jt(10.0, x, y, hw, hh, 0.0, radius, cell, rgb, light, alpha);
   };
-  protoOf(Paint).mt = function (x, y, hw, hh, radius, thick, rgb, alpha) {
-    return this.zs(8.0, x, y, hw + thick, hh + thick, 0.0, radius + thick, thick, rgb, 1.0, alpha);
+  protoOf(Paint).wt = function (x, y, hw, hh, radius, thick, rgb, alpha) {
+    return this.jt(8.0, x, y, hw + thick, hh + thick, 0.0, radius + thick, thick, rgb, 1.0, alpha);
   };
-  protoOf(Paint).nt = function (x, y, hw, hh, radius, alpha) {
-    return this.zs(9.0, x, y, hw, hh, 0.0, radius, 0.0, 12577279, 1.0, alpha);
+  protoOf(Paint).xt = function (x, y, hw, hh, radius, alpha) {
+    return this.jt(9.0, x, y, hw, hh, 0.0, radius, 0.0, 12577279, 1.0, alpha);
   };
-  protoOf(Paint).ot = function (x, y, r, angle, rgb, alpha) {
-    return this.zs(11.0, x, y, r, r, angle, 0.0, 0.0, rgb, 1.0, alpha);
+  protoOf(Paint).yt = function (x, y, r, angle, rgb, alpha) {
+    return this.jt(11.0, x, y, r, r, angle, 0.0, 0.0, rgb, 1.0, alpha);
   };
-  protoOf(Paint).pt = function (x, y, hw, hh, radius, cell, rgb, alpha) {
-    return this.zs(12.0, x, y, hw, hh, 0.0, radius, cell, rgb, 1.0, alpha);
+  protoOf(Paint).zt = function (x, y, hw, hh, radius, cell, rgb, alpha) {
+    return this.jt(12.0, x, y, hw, hh, 0.0, radius, cell, rgb, 1.0, alpha);
   };
-  protoOf(Paint).qt = function (x, y, hw, hh, radius, cell, rgb, alpha, $super) {
+  protoOf(Paint).au = function (x, y, hw, hh, radius, cell, rgb, alpha, $super) {
     alpha = alpha === VOID ? 1.0 : alpha;
     var tmp;
     if ($super === VOID) {
-      this.pt(x, y, hw, hh, radius, cell, rgb, alpha);
+      this.zt(x, y, hw, hh, radius, cell, rgb, alpha);
       tmp = Unit_instance;
     } else {
-      tmp = $super.pt.call(this, x, y, hw, hh, radius, cell, rgb, alpha);
+      tmp = $super.zt.call(this, x, y, hw, hh, radius, cell, rgb, alpha);
     }
     return tmp;
   };
-  protoOf(Paint).rt = function (x, y, hw, hh, u0, v0, uw, vh, light, alpha) {
-    return this.ks(7.0, x, y, hw, hh, 0.0, 0.0, 0.0, 16777215, light, alpha, u0, v0, uw, vh);
+  protoOf(Paint).bu = function (x, y, hw, hh, u0, v0, uw, vh, light, alpha) {
+    return this.us(7.0, x, y, hw, hh, 0.0, 0.0, 0.0, 16777215, light, alpha, u0, v0, uw, vh);
   };
-  protoOf(Paint).st = function (i, x, y, h, rgb, alpha, edge, angle) {
+  protoOf(Paint).cu = function (i, x, y, h, rgb, alpha, edge, angle) {
     var k = h * 100.0 / 74.0 / 0.705 / 2;
     var c = i % 10 | 0;
     var r = i / 10 | 0;
-    this.ks(6.0, x, y, k, k, angle, 0.0, edge, rgb, 1.0, alpha, (c * 100.0 + 0.5) / 1024.0, (r * 100.0 + 0.5) / 512.0, (100.0 - 1) / 1024.0, (100.0 - 1) / 512.0);
+    this.us(6.0, x, y, k, k, angle, 0.0, edge, rgb, 1.0, alpha, (c * 100.0 + 0.5) / 1024.0, (r * 100.0 + 0.5) / 512.0, (100.0 - 1) / 1024.0, (100.0 - 1) / 512.0);
   };
-  protoOf(Paint).tt = function (i, x, y, h, rgb, alpha, edge, angle, $super) {
+  protoOf(Paint).du = function (i, x, y, h, rgb, alpha, edge, angle, $super) {
     alpha = alpha === VOID ? 1.0 : alpha;
     edge = edge === VOID ? 1.0 : edge;
     angle = angle === VOID ? 0.0 : angle;
     var tmp;
     if ($super === VOID) {
-      this.st(i, x, y, h, rgb, alpha, edge, angle);
+      this.cu(i, x, y, h, rgb, alpha, edge, angle);
       tmp = Unit_instance;
     } else {
-      tmp = $super.st.call(this, i, x, y, h, rgb, alpha, edge, angle);
+      tmp = $super.cu.call(this, i, x, y, h, rgb, alpha, edge, angle);
     }
     return tmp;
   };
-  protoOf(Paint).ut = function (v, x, y, h, rgb, alpha, edge) {
-    return this.vt(v.toString(), x, y, h, rgb, alpha, edge);
+  protoOf(Paint).eu = function (v, x, y, h, rgb, alpha, edge) {
+    return this.fu(v.toString(), x, y, h, rgb, alpha, edge);
   };
-  protoOf(Paint).wt = function (v, x, y, h, rgb, alpha, edge, $super) {
+  protoOf(Paint).gu = function (v, x, y, h, rgb, alpha, edge, $super) {
     alpha = alpha === VOID ? 1.0 : alpha;
     edge = edge === VOID ? 1.0 : edge;
     var tmp;
     if ($super === VOID) {
-      this.ut(v, x, y, h, rgb, alpha, edge);
+      this.eu(v, x, y, h, rgb, alpha, edge);
       tmp = Unit_instance;
     } else {
-      tmp = $super.ut.call(this, v, x, y, h, rgb, alpha, edge);
+      tmp = $super.eu.call(this, v, x, y, h, rgb, alpha, edge);
     }
     return tmp;
   };
-  protoOf(Paint).vt = function (s, x, y, h, rgb, alpha, edge) {
+  protoOf(Paint).fu = function (s, x, y, h, rgb, alpha, edge) {
     var em = h / 0.705;
     var w = 0.0;
     var inductionVariable = 0;
@@ -11125,7 +11168,7 @@ if (typeof Math.hypot === 'undefined') {
     while (inductionVariable < last) {
       var c = charCodeAt(s, inductionVariable);
       inductionVariable = inductionVariable + 1 | 0;
-      w = w + Glyphs_getInstance().bs_1[indexOf_1('0123456789+\xD7?!/', c)] * em * 0.94;
+      w = w + Glyphs_getInstance().ks_1[indexOf_1('0123456789+\xD7?!/', c)] * em * 0.94;
     }
     var at = x - w / 2;
     var inductionVariable_0 = 0;
@@ -11134,20 +11177,20 @@ if (typeof Math.hypot === 'undefined') {
       var c_0 = charCodeAt(s, inductionVariable_0);
       inductionVariable_0 = inductionVariable_0 + 1 | 0;
       var i = indexOf_1('0123456789+\xD7?!/', c_0);
-      var o = Glyphs_getInstance().bs_1[i] * em * 0.94;
-      this.tt(i, at + o / 2, y, h, rgb, alpha, edge);
+      var o = Glyphs_getInstance().ks_1[i] * em * 0.94;
+      this.du(i, at + o / 2, y, h, rgb, alpha, edge);
       at = at + o;
     }
   };
-  protoOf(Paint).xt = function (s, x, y, h, rgb, alpha, edge, $super) {
+  protoOf(Paint).hu = function (s, x, y, h, rgb, alpha, edge, $super) {
     alpha = alpha === VOID ? 1.0 : alpha;
     edge = edge === VOID ? 1.0 : edge;
     var tmp;
     if ($super === VOID) {
-      this.vt(s, x, y, h, rgb, alpha, edge);
+      this.fu(s, x, y, h, rgb, alpha, edge);
       tmp = Unit_instance;
     } else {
-      tmp = $super.vt.call(this, s, x, y, h, rgb, alpha, edge);
+      tmp = $super.fu.call(this, s, x, y, h, rgb, alpha, edge);
     }
     return tmp;
   };
@@ -11165,7 +11208,7 @@ if (typeof Math.hypot === 'undefined') {
   }
   var GROUND;
   function _get_p__7mlotd($this) {
-    var tmp = $this.of_1;
+    var tmp = $this.qf_1;
     if (!(tmp == null))
       return tmp;
     else {
@@ -11173,29 +11216,29 @@ if (typeof Math.hypot === 'undefined') {
     }
   }
   function lay($this) {
-    var tmp0_safe_receiver = $this.pf_1;
+    var tmp0_safe_receiver = $this.rf_1;
     if (tmp0_safe_receiver == null)
       null;
     else {
-      tmp0_safe_receiver.yt($this.eg_1, $this.fg_1, $this.gg_1, $this.hg_1);
+      tmp0_safe_receiver.iu($this.gg_1, $this.hg_1, $this.ig_1, $this.jg_1);
     }
   }
   function Bit(x, y, vx, vy, size, rgb, life, star, age) {
     age = age === VOID ? 0.0 : age;
-    this.zt_1 = x;
-    this.au_1 = y;
-    this.bu_1 = vx;
-    this.cu_1 = vy;
-    this.du_1 = size;
-    this.eu_1 = rgb;
-    this.fu_1 = life;
-    this.gu_1 = star;
-    this.hu_1 = age;
+    this.ju_1 = x;
+    this.ku_1 = y;
+    this.lu_1 = vx;
+    this.mu_1 = vy;
+    this.nu_1 = size;
+    this.ou_1 = rgb;
+    this.pu_1 = life;
+    this.qu_1 = star;
+    this.ru_1 = age;
   }
   function burst($this, x, y, n, rgb, power, star) {
-    var tmp0 = $this.qf_1;
+    var tmp0 = $this.sf_1;
     // Inline function 'kotlin.math.min' call
-    var b = $this.rf_1;
+    var b = $this.tf_1;
     var u = Math.min(tmp0, b) * 0.01;
     // Inline function 'kotlin.repeat' call
     var inductionVariable = 0;
@@ -11203,62 +11246,62 @@ if (typeof Math.hypot === 'undefined') {
       do {
         var index = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
-        if ($this.lg_1.k() > 260)
+        if ($this.ng_1.k() > 260)
           return Unit_instance;
-        var a = $this.mg_1.q8() * 6.283;
-        var v = (0.4 + $this.mg_1.q8()) * power * u * 34;
-        var tmp0_0 = $this.lg_1;
+        var a = $this.og_1.q8() * 6.283;
+        var v = (0.4 + $this.og_1.q8()) * power * u * 34;
+        var tmp0_0 = $this.ng_1;
         // Inline function 'kotlin.math.cos' call
         var tmp = Math.cos(a) * v;
         // Inline function 'kotlin.math.sin' call
         var tmp$ret$4 = Math.sin(a);
         // Inline function 'kotlin.collections.plusAssign' call
-        var element = new Bit(x, y, tmp, tmp$ret$4 * v - power * u * 10, u * (star ? 1.5 : 0.8) * (0.6 + $this.mg_1.q8()), rgb, 0.35 + $this.mg_1.q8() * 0.45, star);
+        var element = new Bit(x, y, tmp, tmp$ret$4 * v - power * u * 10, u * (star ? 1.5 : 0.8) * (0.6 + $this.og_1.q8()), rgb, 0.35 + $this.og_1.q8() * 0.45, star);
         tmp0_0.f(element);
       }
        while (inductionVariable < n);
   }
   function sparkle($this, s) {
-    var c = s.bf_1;
+    var c = s.df_1;
     var inductionVariable = 0;
-    var last = c.yk_1;
+    var last = c.fl_1;
     if (inductionVariable < last)
       do {
         var i = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
         var tmp;
         var containsUpper = get_PALETTE().length - 1 | 0;
-        var containsArg = c.wk_1[i];
+        var containsArg = c.dl_1[i];
         if (0 <= containsArg ? containsArg <= containsUpper : false) {
-          tmp = get_PALETTE()[c.wk_1[i]];
+          tmp = get_PALETTE()[c.dl_1[i]];
         } else {
           tmp = 16777215;
         }
         var rgb = tmp;
-        switch (c.tk_1[i].v1_1) {
+        switch (c.al_1[i].v1_1) {
           case 2:
-            burst($this, c.uk_1[i], c.vk_1[i], 1, rgb, 0.3, false);
+            burst($this, c.bl_1[i], c.cl_1[i], 1, rgb, 0.3, false);
             break;
           case 3:
-            burst($this, c.uk_1[i], c.vk_1[i], 9, rgb, 0.8, false);
-            burst($this, c.uk_1[i], c.vk_1[i], 5, 16769658, 0.9, true);
+            burst($this, c.bl_1[i], c.cl_1[i], 9, rgb, 0.8, false);
+            burst($this, c.bl_1[i], c.cl_1[i], 5, 16769658, 0.9, true);
             break;
           case 4:
-            burst($this, c.uk_1[i], c.vk_1[i], 9, 16777215, 0.9, true);
+            burst($this, c.bl_1[i], c.cl_1[i], 9, 16777215, 0.9, true);
             break;
           case 7:
           case 9:
-            burst($this, c.uk_1[i], c.vk_1[i], 12, rgb, 1.0, false);
-            burst($this, c.uk_1[i], c.vk_1[i], 9, 16769658, 1.1, true);
+            burst($this, c.bl_1[i], c.cl_1[i], 12, rgb, 1.0, false);
+            burst($this, c.bl_1[i], c.cl_1[i], 9, 16769658, 1.1, true);
             break;
           case 13:
-            burst($this, c.uk_1[i], c.vk_1[i], 12, 14021119, 0.8, false);
+            burst($this, c.bl_1[i], c.cl_1[i], 12, 14021119, 0.8, false);
             break;
           case 14:
-            burst($this, c.uk_1[i], c.vk_1[i], 5, 16777215, 0.5, true);
+            burst($this, c.bl_1[i], c.cl_1[i], 5, 16777215, 0.5, true);
             break;
           case 6:
-            burst($this, c.uk_1[i], c.vk_1[i], 4, rgb, 0.5, false);
+            burst($this, c.bl_1[i], c.cl_1[i], 4, rgb, 0.5, false);
             break;
           default:
             break;
@@ -11267,32 +11310,32 @@ if (typeof Math.hypot === 'undefined') {
        while (inductionVariable < last);
   }
   function ground($this) {
-    var a = $this.bg_1 > 0 ? coerceIn_0(($this.sf_1 - $this.dg_1) / 0.3, 0.0, 1.0) : 0.0;
+    var a = $this.dg_1 > 0 ? coerceIn_0(($this.uf_1 - $this.fg_1) / 0.3, 0.0, 1.0) : 0.0;
     if (a < 1.0) {
       var tmp = _get_p__7mlotd($this);
-      var tmp_0 = $this.qf_1 / 2.0;
-      var tmp_1 = $this.rf_1 / 2.0;
-      var tmp_2 = $this.qf_1 / 2.0 + 40;
-      var tmp_3 = $this.rf_1 / 2.0 + 40;
-      var tmp0 = $this.qf_1;
+      var tmp_0 = $this.sf_1 / 2.0;
+      var tmp_1 = $this.tf_1 / 2.0;
+      var tmp_2 = $this.sf_1 / 2.0 + 40;
+      var tmp_3 = $this.tf_1 / 2.0 + 40;
+      var tmp0 = $this.sf_1;
       // Inline function 'kotlin.math.min' call
-      var b = $this.rf_1;
+      var b = $this.tf_1;
       var tmp$ret$0 = Math.min(tmp0, b);
-      tmp.qt(tmp_0, tmp_1, tmp_2, tmp_3, 1.0, tmp$ret$0 * 0.05, get_GROUND()[$this.yf_1]);
+      tmp.au(tmp_0, tmp_1, tmp_2, tmp_3, 1.0, tmp$ret$0 * 0.05, get_GROUND()[$this.ag_1]);
     }
     if (a > 0.0) {
-      var tmp0_0 = $this.qf_1 / $this.bg_1;
+      var tmp0_0 = $this.sf_1 / $this.dg_1;
       // Inline function 'kotlin.math.max' call
-      var b_0 = $this.rf_1 / $this.cg_1;
+      var b_0 = $this.tf_1 / $this.eg_1;
       var k = Math.max(tmp0_0, b_0);
-      var u = $this.qf_1 / ($this.bg_1 * k);
-      var v = $this.rf_1 / ($this.cg_1 * k);
-      _get_p__7mlotd($this).rt($this.qf_1 / 2.0, $this.rf_1 / 2.0, $this.qf_1 / 2.0, $this.rf_1 / 2.0, (1 - u) / 2, (1 - v) / 2, u, v, 1.0, a);
+      var u = $this.sf_1 / ($this.dg_1 * k);
+      var v = $this.tf_1 / ($this.eg_1 * k);
+      _get_p__7mlotd($this).bu($this.sf_1 / 2.0, $this.tf_1 / 2.0, $this.sf_1 / 2.0, $this.tf_1 / 2.0, (1 - u) / 2, (1 - v) / 2, u, v, 1.0, a);
     }
   }
   function scarf($this) {
-    var ww = $this.gg_1 - $this.eg_1;
-    var hh = $this.hg_1 - $this.fg_1;
+    var ww = $this.ig_1 - $this.gg_1;
+    var hh = $this.jg_1 - $this.hg_1;
     if (ww < 9 || hh < 9)
       return Unit_instance;
     var tmp0 = ww * 0.66;
@@ -11300,89 +11343,93 @@ if (typeof Math.hypot === 'undefined') {
     var b = hh * 1.05;
     var cw = Math.min(tmp0, b) / 24;
     var ch = cw * 0.92;
-    var cx = ($this.eg_1 + $this.gg_1) / 2;
-    var y0 = $this.fg_1 + cw * 1.7;
+    var cx = ($this.gg_1 + $this.ig_1) / 2;
+    var y0 = $this.hg_1 + cw * 1.7;
     var fit = coerceAtLeast(numberToInt((hh - cw * 3.4) / (ch * 2)), 1);
     // Inline function 'kotlin.math.max' call
-    var a = $this.ig_1.k();
+    var a = $this.kg_1.k();
     // Inline function 'kotlin.math.min' call
     var b_0 = Math.max(a, 1);
     var n = Math.min(fit, b_0);
-    var whole = $this.ig_1.k() <= fit;
-    var grow = ease(($this.sf_1 - $this.kg_1) / 0.5);
-    _get_p__7mlotd($this).ct(cx + cw * 0.4, y0 + n * ch + cw * 0.5, cw * 24 / 2, n * ch, cw, cw, 0.3);
-    var inductionVariable = 0;
-    if (inductionVariable < n)
+    var whole = $this.kg_1.k() <= fit;
+    var grow = ease(($this.uf_1 - $this.mg_1) / 0.5);
+    _get_p__7mlotd($this).mt(cx + cw * 0.4, y0 + n * ch + cw * 0.5, cw * 24 / 2, n * ch, cw, cw, 0.3);
+    var tmp;
+    if (whole) {
+      // Inline function 'kotlin.math.min' call
+      // Inline function 'kotlin.math.max' call
+      var b_1 = Math.min(fit, 8);
+      tmp = Math.max(n, b_1);
+    } else {
+      tmp = n;
+    }
+    var goal = tmp;
+    var inductionVariable = goal - 1 | 0;
+    if (n <= inductionVariable)
       do {
         var i = inductionVariable;
-        inductionVariable = inductionVariable + 1 | 0;
-        var row = getOrNull_1($this.ig_1, ($this.ig_1.k() - 1 | 0) - i | 0);
-        var inductionVariable_0 = 0;
-        if (inductionVariable_0 <= 1)
+        inductionVariable = inductionVariable + -1 | 0;
+        var a_0 = 0.42 * (1 - ((i - n | 0) + 0.5) / ((goal - n | 0) + 1.5));
+        var rgb = get_PALETTE()[Companion_getInstance_17().tu_1[i % Companion_getInstance_17().tu_1.length | 0]];
+        var inductionVariable_0 = 1;
+        if (0 <= inductionVariable_0)
           do {
             var q = inductionVariable_0;
-            inductionVariable_0 = inductionVariable_0 + 1 | 0;
-            var y = y0 + ((imul(i, 2) + q | 0) + 0.5) * ch * (i === 0 ? grow : 1.0 + (grow - 1) / (i + 1 | 0));
+            inductionVariable_0 = inductionVariable_0 + -1 | 0;
+            var y = y0 + ((imul(i, 2) + q | 0) + 0.5) * ch;
             var dx = scarf$sway($this, hh, cw, y0, y);
             var inductionVariable_1 = 0;
             if (inductionVariable_1 < 24)
               do {
                 var c = inductionVariable_1;
                 inductionVariable_1 = inductionVariable_1 + 1 | 0;
-                var tmp;
-                // Inline function 'kotlin.text.isNullOrEmpty' call
-                if (row == null || charSequenceLength(row) === 0) {
-                  tmp = 9;
-                } else {
-                  tmp = Char__minus_impl_a2frrh(charCodeAt(row, imul(c, row.length) / 24 | 0), _Char___init__impl__6a9atx(97));
-                }
-                var k = tmp;
-                _get_p__7mlotd($this).et(cx + ((c - 12 | 0) + 0.5) * cw + dx, y, cw / 2 + 0.3, ch / 2 + 0.3, get_PALETTE()[coerceIn(k, 0, 11)]);
+                _get_p__7mlotd($this).ot(cx + ((c - 12 | 0) + 0.5) * cw + dx, y, cw / 2, ch / 2, rgb, 1.1, a_0, VOID, imul(c, 7) + imul(q, 3) | 0);
               }
                while (inductionVariable_1 < 24);
           }
-           while (inductionVariable_0 <= 1);
+           while (0 <= inductionVariable_0);
       }
-       while (inductionVariable < n);
-    var tmp_0;
-    if (whole) {
-      // Inline function 'kotlin.math.min' call
-      // Inline function 'kotlin.math.max' call
-      var b_1 = Math.min(fit, 8);
-      tmp_0 = Math.max(n, b_1);
-    } else {
-      tmp_0 = n;
+       while (!(i === n));
+    var _iterator__ex2g4s = listOf_0([true, false]).g();
+    while (_iterator__ex2g4s.h()) {
+      var back = _iterator__ex2g4s.i();
+      var inductionVariable_2 = n - 1 | 0;
+      if (0 <= inductionVariable_2)
+        do {
+          var i_0 = inductionVariable_2;
+          inductionVariable_2 = inductionVariable_2 + -1 | 0;
+          var row = getOrNull_1($this.kg_1, ($this.kg_1.k() - 1 | 0) - i_0 | 0);
+          var inductionVariable_3 = 1;
+          if (0 <= inductionVariable_3)
+            do {
+              var q_0 = inductionVariable_3;
+              inductionVariable_3 = inductionVariable_3 + -1 | 0;
+              var y_0 = y0 + ((imul(i_0, 2) + q_0 | 0) + 0.5) * ch * (i_0 === 0 ? grow : 1.0 + (grow - 1) / (i_0 + 1 | 0));
+              var dx_0 = scarf$sway($this, hh, cw, y0, y_0);
+              var inductionVariable_4 = 0;
+              if (inductionVariable_4 < 24)
+                do {
+                  var c_0 = inductionVariable_4;
+                  inductionVariable_4 = inductionVariable_4 + 1 | 0;
+                  var tmp_0;
+                  // Inline function 'kotlin.text.isNullOrEmpty' call
+                  if (row == null || charSequenceLength(row) === 0) {
+                    tmp_0 = 9;
+                  } else {
+                    tmp_0 = Char__minus_impl_a2frrh(charCodeAt(row, imul(c_0, row.length) / 24 | 0), _Char___init__impl__6a9atx(97));
+                  }
+                  var k = tmp_0;
+                  _get_p__7mlotd($this).ot(cx + ((c_0 - 12 | 0) + 0.5) * cw + dx_0, y_0, cw / 2, ch / 2, get_PALETTE()[coerceIn(k, 0, 11)], VOID, VOID, back, (imul(c_0, 7) + imul(i_0, 5) | 0) + imul(q_0, 3) | 0);
+                }
+                 while (inductionVariable_4 < 24);
+            }
+             while (0 <= inductionVariable_3);
+        }
+         while (0 <= inductionVariable_2);
     }
-    var goal = tmp_0;
-    var inductionVariable_2 = n;
-    if (inductionVariable_2 < goal)
-      do {
-        var i_0 = inductionVariable_2;
-        inductionVariable_2 = inductionVariable_2 + 1 | 0;
-        var a_0 = 0.42 * (1 - ((i_0 - n | 0) + 0.5) / ((goal - n | 0) + 1.5));
-        var rgb = get_PALETTE()[Companion_getInstance_17().ju_1[i_0 % Companion_getInstance_17().ju_1.length | 0]];
-        var inductionVariable_3 = 0;
-        if (inductionVariable_3 <= 1)
-          do {
-            var q_0 = inductionVariable_3;
-            inductionVariable_3 = inductionVariable_3 + 1 | 0;
-            var y_0 = y0 + ((imul(i_0, 2) + q_0 | 0) + 0.5) * ch;
-            var dx_0 = scarf$sway($this, hh, cw, y0, y_0);
-            var inductionVariable_4 = 0;
-            if (inductionVariable_4 < 24)
-              do {
-                var c_0 = inductionVariable_4;
-                inductionVariable_4 = inductionVariable_4 + 1 | 0;
-                _get_p__7mlotd($this).et(cx + ((c_0 - 12 | 0) + 0.5) * cw + dx_0, y_0, cw / 2 + 0.3, ch / 2 + 0.3, rgb, 1.1, a_0);
-              }
-               while (inductionVariable_4 < 24);
-          }
-           while (inductionVariable_3 <= 1);
-      }
-       while (inductionVariable_2 < goal);
     var end = y0 + imul(n, 2) * ch;
     if (whole && goal === n) {
-      var row_0 = firstOrNull_0($this.ig_1);
+      var row_0 = firstOrNull_0($this.kg_1);
       var inductionVariable_5 = 0;
       if (inductionVariable_5 < 24)
         do {
@@ -11399,14 +11446,14 @@ if (typeof Math.hypot === 'undefined') {
           var x = cx + ((c_1 - 12 | 0) + 0.5) * cw + scarf$sway($this, hh, cw, y0, end);
           var tmp_2 = _get_p__7mlotd($this);
           // Inline function 'kotlin.math.sin' call
-          var x_0 = $this.sf_1 * 1.6 + c_1;
+          var x_0 = $this.uf_1 * 1.6 + c_1;
           var tmp$ret$7 = Math.sin(x_0);
-          tmp_2.it(x, end, x + tmp$ret$7 * cw * 0.16, end + cw * 1.15, cw * 0.24, 0.0, get_PALETTE()[coerceIn(k_0, 0, 11)]);
+          tmp_2.st(x, end, x + tmp$ret$7 * cw * 0.16, end + cw * 1.15, cw * 0.24, 0.0, get_PALETTE()[coerceIn(k_0, 0, 11)]);
         }
          while (inductionVariable_5 < 24);
     }
-    _get_p__7mlotd($this).ct(cx, y0 - cw * 0.1, cw * (12 + 1.6), cw * 0.22, cw * 0.2, cw * 0.3, 0.35);
-    _get_p__7mlotd($this).kt(cx, y0 - cw * 0.35, cw * (12 + 1.8), cw * 0.32, cw * 0.3, 14723176);
+    _get_p__7mlotd($this).mt(cx, y0 - cw * 0.1, cw * (12 + 1.6), cw * 0.22, cw * 0.2, cw * 0.3, 0.35);
+    _get_p__7mlotd($this).ut(cx, y0 - cw * 0.35, cw * (12 + 1.8), cw * 0.32, cw * 0.3, 14723176);
     // Inline function 'kotlin.intArrayOf' call
     var indexedObject = new Int32Array([-1, 1]);
     var inductionVariable_6 = 0;
@@ -11414,62 +11461,67 @@ if (typeof Math.hypot === 'undefined') {
     while (inductionVariable_6 < last) {
       var d = indexedObject[inductionVariable_6];
       inductionVariable_6 = inductionVariable_6 + 1 | 0;
-      _get_p__7mlotd($this).ct(cx + d * cw * (12 + 1.9), y0, cw * 0.5, cw * 0.4, cw * 0.5, cw * 0.3, 0.3);
-      _get_p__7mlotd($this).gt(cx + d * cw * (12 + 1.9), y0 - cw * 0.35, cw * 0.75, cw * 0.75, cw, cw * 0.22, 0.0, get_PALETTE()[d < 0 ? 0 : 4], VOID, VOID, VOID, VOID, 0.6);
+      _get_p__7mlotd($this).mt(cx + d * cw * (12 + 1.9), y0, cw * 0.5, cw * 0.4, cw * 0.5, cw * 0.3, 0.3);
+      _get_p__7mlotd($this).qt(cx + d * cw * (12 + 1.9), y0 - cw * 0.35, cw * 0.75, cw * 0.75, cw, cw * 0.22, 0.0, get_PALETTE()[d < 0 ? 0 : 4], VOID, VOID, VOID, VOID, 0.6);
     }
   }
   function prize($this, s) {
-    if (s.df_1.q())
+    if (s.ff_1.q())
       return Unit_instance;
-    var k = spring(($this.sf_1 - $this.jg_1) / 0.6);
-    var open = ease(($this.sf_1 - $this.jg_1 - 0.15) / 0.8);
-    _get_p__7mlotd($this).bt($this.qf_1 / 2.0, $this.rf_1 / 2.0, $this.qf_1 / 2.0, $this.rf_1 / 2.0, 0.0, 1970736, 0.35 * ease(($this.sf_1 - $this.jg_1) / 0.3));
-    var tall = $this.rf_1 > $this.qf_1;
-    var tmp0 = $this.qf_1 * 0.8;
+    var k = spring(($this.uf_1 - $this.lg_1) / 0.6);
+    var open = ease(($this.uf_1 - $this.lg_1 - 0.15) / 0.8);
+    _get_p__7mlotd($this).lt($this.sf_1 / 2.0, $this.tf_1 / 2.0, $this.sf_1 / 2.0, $this.tf_1 / 2.0, 0.0, 1970736, 0.35 * ease(($this.uf_1 - $this.lg_1) / 0.3));
+    var tall = $this.tf_1 > $this.sf_1;
+    var tmp0 = $this.sf_1 * 0.8;
     // Inline function 'kotlin.math.min' call
-    var b = $this.rf_1 * 0.95;
+    var b = $this.tf_1 * 0.95;
     var ww = Math.min(tmp0, b);
-    var n = s.df_1.k();
+    var n = s.ff_1.k();
     // Inline function 'kotlin.math.max' call
     var b_0 = imul(28 / n | 0, n);
     var cols = Math.max(n, b_0);
     var cw = ww / cols;
     var ch = cw * 0.92;
-    var tmp0_0 = $this.qf_1;
+    var tmp0_0 = $this.sf_1;
     // Inline function 'kotlin.math.min' call
-    var b_1 = $this.rf_1;
+    var b_1 = $this.tf_1;
     // Inline function 'kotlin.math.roundToInt' call
     var this_0 = Math.min(tmp0_0, b_1) * 0.13 / ch;
     // Inline function 'kotlin.math.max' call
     var b_2 = roundToInt(this_0);
     var rows = Math.max(4, b_2);
-    var y0 = $this.fg_1 + (tall ? $this.rf_1 * 0.035 : $this.rf_1 * 0.02) + (1 - k) * (-$this.rf_1 | 0) * 0.2;
+    var y0 = $this.hg_1 + (tall ? $this.tf_1 * 0.035 : $this.tf_1 * 0.02) + (1 - k) * (-$this.tf_1 | 0) * 0.2;
     var show = ww * open;
-    _get_p__7mlotd($this).ct($this.qf_1 / 2.0, y0 + rows * ch / 2 + cw * 0.4, show / 2, rows * ch / 2, cw, cw, 0.4);
-    var inductionVariable = 0;
-    if (inductionVariable < cols)
-      $l$loop: do {
-        var c = inductionVariable;
-        inductionVariable = inductionVariable + 1 | 0;
-        var x = $this.qf_1 / 2.0 - ww / 2 + (c + 0.5) * cw;
-        // Inline function 'kotlin.math.abs' call
-        var x_0 = x - $this.qf_1 / 2.0;
-        if (Math.abs(x_0) > show / 2)
-          continue $l$loop;
-        var rgb = get_PALETTE()[s.df_1.j(imul(c, n) / cols | 0)];
-        // Inline function 'kotlin.math.sin' call
-        var x_1 = $this.sf_1 * 2.1 + c * 0.23;
-        var dy = Math.sin(x_1) * ch * 0.35;
-        var inductionVariable_0 = 0;
-        if (inductionVariable_0 < rows)
-          do {
-            var q = inductionVariable_0;
-            inductionVariable_0 = inductionVariable_0 + 1 | 0;
-            _get_p__7mlotd($this).et(x, y0 + (q + 0.5) * ch + dy, cw / 2 + 0.3, ch / 2 + 0.3, rgb);
-          }
-           while (inductionVariable_0 < rows);
-      }
-       while (inductionVariable < cols);
+    _get_p__7mlotd($this).mt($this.sf_1 / 2.0, y0 + rows * ch / 2 + cw * 0.4, show / 2, rows * ch / 2, cw, cw, 0.4);
+    var _iterator__ex2g4s = listOf_0([true, false]).g();
+    while (_iterator__ex2g4s.h()) {
+      var back = _iterator__ex2g4s.i();
+      var inductionVariable = rows - 1 | 0;
+      if (0 <= inductionVariable)
+        do {
+          var q = inductionVariable;
+          inductionVariable = inductionVariable + -1 | 0;
+          var inductionVariable_0 = 0;
+          if (inductionVariable_0 < cols)
+            $l$loop: do {
+              var c = inductionVariable_0;
+              inductionVariable_0 = inductionVariable_0 + 1 | 0;
+              var x = $this.sf_1 / 2.0 - ww / 2 + (c + 0.5) * cw;
+              // Inline function 'kotlin.math.abs' call
+              var x_0 = x - $this.sf_1 / 2.0;
+              if (Math.abs(x_0) > show / 2)
+                continue $l$loop;
+              var tmp = _get_p__7mlotd($this);
+              var tmp_0 = y0 + (q + 0.5) * ch;
+              // Inline function 'kotlin.math.sin' call
+              var x_1 = $this.uf_1 * 2.1 + c * 0.23;
+              var tmp$ret$6 = Math.sin(x_1);
+              tmp.ot(x, tmp_0 + tmp$ret$6 * ch * 0.35, cw / 2, ch / 2, get_PALETTE()[s.ff_1.j(imul(c, n) / cols | 0)], VOID, VOID, back, imul(c, 7) + imul(q, 3) | 0);
+            }
+             while (inductionVariable_0 < cols);
+        }
+         while (0 <= inductionVariable);
+    }
     if (open > 0.97) {
       // Inline function 'kotlin.intArrayOf' call
       var indexedObject = new Int32Array([-1, 1]);
@@ -11483,18 +11535,18 @@ if (typeof Math.hypot === 'undefined') {
           do {
             var q_0 = inductionVariable_2;
             inductionVariable_2 = inductionVariable_2 + 1 | 0;
-            var x_2 = $this.qf_1 / 2.0 + d * ww / 2;
+            var x_2 = $this.sf_1 / 2.0 + d * ww / 2;
             // Inline function 'kotlin.math.sin' call
-            var x_3 = $this.sf_1 * 2.1 + (d < 0 ? 0 : cols) * 0.23;
-            var dy_0 = Math.sin(x_3) * ch * 0.35;
-            var tmp = _get_p__7mlotd($this);
-            var tmp_0 = y0 + (q_0 + 0.5) * ch + dy_0;
-            var tmp_1 = x_2 + d * cw * 1.6;
-            var tmp_2 = y0 + (q_0 + 0.5) * ch + dy_0;
+            var x_3 = $this.uf_1 * 2.1 + (d < 0 ? 0 : cols) * 0.23;
+            var dy = Math.sin(x_3) * ch * 0.35;
+            var tmp_1 = _get_p__7mlotd($this);
+            var tmp_2 = y0 + (q_0 + 0.5) * ch + dy;
+            var tmp_3 = x_2 + d * cw * 1.6;
+            var tmp_4 = y0 + (q_0 + 0.5) * ch + dy;
             // Inline function 'kotlin.math.sin' call
-            var x_4 = $this.sf_1 * 3 + q_0;
+            var x_4 = $this.uf_1 * 3 + q_0;
             var tmp$ret$9 = Math.sin(x_4);
-            tmp.it(x_2, tmp_0, tmp_1, tmp_2 + tmp$ret$9 * ch * 0.2, cw * 0.26, 0.0, get_PALETTE()[s.df_1.j(d < 0 ? 0 : n - 1 | 0)]);
+            tmp_1.st(x_2, tmp_2, tmp_3, tmp_4 + tmp$ret$9 * ch * 0.2, cw * 0.26, 0.0, get_PALETTE()[s.ff_1.j(d < 0 ? 0 : n - 1 | 0)]);
           }
            while (inductionVariable_2 < rows);
       }
@@ -11502,10 +11554,10 @@ if (typeof Math.hypot === 'undefined') {
   }
   function Companion_17() {
     Companion_instance_17 = this;
-    this.iu_1 = 24;
+    this.su_1 = 24;
     var tmp = this;
     // Inline function 'kotlin.intArrayOf' call
-    tmp.ju_1 = new Int32Array([4, 2, 7, 11, 6, 1, 5, 0]);
+    tmp.tu_1 = new Int32Array([4, 2, 7, 11, 6, 1, 5, 0]);
   }
   var Companion_instance_17;
   function Companion_getInstance_17() {
@@ -11515,236 +11567,236 @@ if (typeof Math.hypot === 'undefined') {
   }
   function scarf$sway(this$0, hh, cw, y0, y) {
     // Inline function 'kotlin.math.sin' call
-    var x = this$0.sf_1 * 1.1 + y / hh * 2.2;
+    var x = this$0.uf_1 * 1.1 + y / hh * 2.2;
     return Math.sin(x) * cw * 0.5 * coerceAtLeast_0((y - y0) / hh, 0.0);
   }
   function Scene(gpu, tick) {
     Companion_getInstance_17();
-    this.mf_1 = gpu;
-    this.nf_1 = tick;
-    this.pf_1 = null;
-    this.qf_1 = 1;
-    this.rf_1 = 1;
-    this.sf_1 = 0.0;
-    this.tf_1 = false;
-    this.uf_1 = true;
+    this.of_1 = gpu;
+    this.pf_1 = tick;
+    this.rf_1 = null;
+    this.sf_1 = 1;
+    this.tf_1 = 1;
+    this.uf_1 = 0.0;
     this.vf_1 = false;
-    this.wf_1 = false;
-    this.xf_1 = -1;
-    this.yf_1 = 0;
-    this.zf_1 = false;
-    this.ag_1 = null;
-    this.bg_1 = 0.0;
-    this.cg_1 = 0.0;
-    this.dg_1 = -9.0;
+    this.wf_1 = true;
+    this.xf_1 = false;
+    this.yf_1 = false;
+    this.zf_1 = -1;
+    this.ag_1 = 0;
+    this.bg_1 = false;
+    this.cg_1 = null;
+    this.dg_1 = 0.0;
     this.eg_1 = 0.0;
-    this.fg_1 = 0.0;
+    this.fg_1 = -9.0;
     this.gg_1 = 0.0;
     this.hg_1 = 0.0;
-    this.ig_1 = emptyList();
-    this.jg_1 = -9.0;
-    this.kg_1 = 0.0;
-    this.lg_1 = ArrayList_init_$Create$();
-    this.mg_1 = Random_0(5);
-    this.ng_1 = new Float32Array(4);
-    this.og_1 = null;
-    this.pg_1 = new Float32Array(300);
-    this.qg_1 = 0;
-    this.rg_1 = 0.0;
-    this.sg_1 = 1 / 60.0;
-    this.tg_1 = new Float32Array(3);
+    this.ig_1 = 0.0;
+    this.jg_1 = 0.0;
+    this.kg_1 = emptyList();
+    this.lg_1 = -9.0;
+    this.mg_1 = 0.0;
+    this.ng_1 = ArrayList_init_$Create$();
+    this.og_1 = Random_0(5);
+    this.pg_1 = new Float32Array(4);
+    this.qg_1 = null;
+    this.rg_1 = new Float32Array(300);
+    this.sg_1 = 0;
+    this.tg_1 = 0.0;
+    this.ug_1 = 1 / 60.0;
+    this.vg_1 = new Float32Array(3);
   }
-  protoOf(Scene).ll = function (v) {
-    this.tf_1 = v;
-    var tmp0_safe_receiver = this.pf_1;
+  protoOf(Scene).sl = function (v) {
+    this.vf_1 = v;
+    var tmp0_safe_receiver = this.rf_1;
     if (tmp0_safe_receiver == null)
       null;
     else {
-      tmp0_safe_receiver.ef_1 = v;
+      tmp0_safe_receiver.gf_1 = v;
     }
   };
-  protoOf(Scene).ku = function (v) {
-    this.uf_1 = v;
-    var tmp0_safe_receiver = this.pf_1;
+  protoOf(Scene).uu = function (v) {
+    this.wf_1 = v;
+    var tmp0_safe_receiver = this.rf_1;
     if (tmp0_safe_receiver == null)
       null;
     else {
-      tmp0_safe_receiver.ff_1 = v;
+      tmp0_safe_receiver.hf_1 = v;
     }
   };
-  protoOf(Scene).ml = function (v) {
+  protoOf(Scene).tl = function (v) {
     // Inline function 'kotlin.mod' call
     var r = v % 5 | 0;
     var x = r + (5 & ((r ^ 5) & (r | (-r | 0))) >> 31) | 0;
-    if (!(this.yf_1 === x) || !this.zf_1) {
-      this.yf_1 = x;
-      this.zf_1 = true;
-      var tmp0_safe_receiver = this.ag_1;
+    if (!(this.ag_1 === x) || !this.bg_1) {
+      this.ag_1 = x;
+      this.bg_1 = true;
+      var tmp0_safe_receiver = this.cg_1;
       if (tmp0_safe_receiver == null)
         null;
       else
         tmp0_safe_receiver(x);
     }
   };
-  protoOf(Scene).lu = function (width, height) {
-    this.bg_1 = width;
-    this.cg_1 = height;
-    this.dg_1 = this.sf_1;
+  protoOf(Scene).vu = function (width, height) {
+    this.dg_1 = width;
+    this.eg_1 = height;
+    this.fg_1 = this.uf_1;
   };
-  protoOf(Scene).mu = function () {
-    this.of_1 = new Paint(this.mf_1);
+  protoOf(Scene).wu = function () {
+    this.qf_1 = new Paint(this.of_1);
   };
-  protoOf(Scene).nu = function (width, height) {
-    this.qf_1 = width;
-    this.rf_1 = height;
-    if (this.gg_1 <= 1.0) {
-      this.gg_1 = this.qf_1;
-      this.hg_1 = this.rf_1;
+  protoOf(Scene).xu = function (width, height) {
+    this.sf_1 = width;
+    this.tf_1 = height;
+    if (this.ig_1 <= 1.0) {
+      this.ig_1 = this.sf_1;
+      this.jg_1 = this.tf_1;
     }
     lay(this);
   };
-  protoOf(Scene).ou = function (l, t, r, b) {
-    if (l === this.eg_1 && t === this.fg_1 && r === this.gg_1 && b === this.hg_1)
+  protoOf(Scene).yu = function (l, t, r, b) {
+    if (l === this.gg_1 && t === this.hg_1 && r === this.ig_1 && b === this.jg_1)
       return Unit_instance;
-    this.eg_1 = l;
-    this.fg_1 = t;
-    this.gg_1 = r;
-    this.hg_1 = b;
+    this.gg_1 = l;
+    this.hg_1 = t;
+    this.ig_1 = r;
+    this.jg_1 = b;
     lay(this);
   };
-  protoOf(Scene).kh = function (s, scenery, cut) {
-    this.pf_1 = s;
-    s.ef_1 = this.tf_1;
-    s.ff_1 = this.uf_1;
-    this.xf_1 = -1;
-    this.jg_1 = -9.0;
+  protoOf(Scene).mh = function (s, scenery, cut) {
+    this.rf_1 = s;
+    s.gf_1 = this.vf_1;
+    s.hf_1 = this.wf_1;
+    this.zf_1 = -1;
+    this.lg_1 = -9.0;
     if (cut) {
-      this.kg_1 = this.sf_1;
-      this.lg_1.v3();
+      this.mg_1 = this.uf_1;
+      this.ng_1.v3();
     }
-    this.ml(scenery);
+    this.tl(scenery);
     lay(this);
   };
-  protoOf(Scene).sl = function (rows, scenery) {
-    this.pf_1 = null;
-    this.ig_1 = rows;
-    this.xf_1 = -1;
-    this.jg_1 = -9.0;
-    this.kg_1 = this.sf_1;
-    this.lg_1.v3();
-    this.ml(scenery);
+  protoOf(Scene).zl = function (rows, scenery) {
+    this.rf_1 = null;
+    this.kg_1 = rows;
+    this.zf_1 = -1;
+    this.lg_1 = -9.0;
+    this.mg_1 = this.uf_1;
+    this.ng_1.v3();
+    this.tl(scenery);
   };
-  protoOf(Scene).gl = function () {
-    this.jg_1 = this.sf_1;
+  protoOf(Scene).nl = function () {
+    this.lg_1 = this.uf_1;
   };
-  protoOf(Scene).pu = function (raw) {
+  protoOf(Scene).zu = function (raw) {
     var began = Monotonic_instance.l7();
     var r = coerceIn_0(raw, 0.0, 0.1);
     var tmp = this;
     var tmp_0;
     // Inline function 'kotlin.math.abs' call
-    var x = r - this.sg_1;
-    if (Math.abs(x) < this.sg_1 * 0.6) {
-      tmp_0 = this.sg_1 + (r - this.sg_1) * 0.12;
+    var x = r - this.ug_1;
+    if (Math.abs(x) < this.ug_1 * 0.6) {
+      tmp_0 = this.ug_1 + (r - this.ug_1) * 0.12;
     } else {
       tmp_0 = r;
     }
-    tmp.sg_1 = tmp_0;
+    tmp.ug_1 = tmp_0;
     var tmp_1;
-    if (this.wf_1) {
+    if (this.yf_1) {
       tmp_1 = 0.0;
     } else {
       // Inline function 'kotlin.math.min' call
-      var a = this.sg_1;
+      var a = this.ug_1;
       tmp_1 = Math.min(a, 0.05);
     }
     var dt = tmp_1;
-    var _unary__edvuaz = this.qg_1;
-    this.qg_1 = _unary__edvuaz + 1 | 0;
-    this.pg_1[_unary__edvuaz] = raw * 1000;
-    if (this.qg_1 === this.pg_1.length) {
-      this.qg_1 = 0;
-      var s = sortedArray(this.pg_1);
+    var _unary__edvuaz = this.sg_1;
+    this.sg_1 = _unary__edvuaz + 1 | 0;
+    this.rg_1[_unary__edvuaz] = raw * 1000;
+    if (this.sg_1 === this.rg_1.length) {
+      this.sg_1 = 0;
+      var s = sortedArray(this.rg_1);
       var tmp_2 = this;
       // Inline function 'kotlin.floatArrayOf' call
-      tmp_2.ng_1 = new Float32Array([average(s), s[285], s[297], this.rg_1 / 300]);
-      this.rg_1 = 0.0;
-      var tmp0_safe_receiver = this.og_1;
+      tmp_2.pg_1 = new Float32Array([average(s), s[285], s[297], this.tg_1 / 300]);
+      this.tg_1 = 0.0;
+      var tmp0_safe_receiver = this.qg_1;
       if (tmp0_safe_receiver == null)
         null;
       else
-        tmp0_safe_receiver(this.ng_1);
+        tmp0_safe_receiver(this.pg_1);
     }
-    this.sf_1 = this.sf_1 + dt;
-    var s_0 = this.pf_1;
+    this.uf_1 = this.uf_1 + dt;
+    var s_0 = this.rf_1;
     if (!(s_0 == null)) {
-      s_0.bf_1.yk_1 = 0;
-      s_0.qu(dt);
-      this.nf_1(dt);
-      if (this.pf_1 === s_0) {
+      s_0.df_1.fl_1 = 0;
+      s_0.av(dt);
+      this.pf_1(dt);
+      if (this.rf_1 === s_0) {
         sparkle(this, s_0);
       }
     } else
-      this.nf_1(dt);
-    var tmp0 = this.qf_1;
+      this.pf_1(dt);
+    var tmp0 = this.sf_1;
     // Inline function 'kotlin.math.min' call
-    var b = this.rf_1;
+    var b = this.tf_1;
     var g = Math.min(tmp0, b) * 0.012 * 100;
     var gone = ArrayList_init_$Create$();
-    var _iterator__ex2g4s = this.lg_1.g();
+    var _iterator__ex2g4s = this.ng_1.g();
     while (_iterator__ex2g4s.h()) {
       var b_0 = _iterator__ex2g4s.i();
-      b_0.hu_1 = b_0.hu_1 + dt;
-      if (b_0.hu_1 > b_0.fu_1) {
+      b_0.ru_1 = b_0.ru_1 + dt;
+      if (b_0.ru_1 > b_0.pu_1) {
         // Inline function 'kotlin.collections.plusAssign' call
         gone.f(b_0);
       }
-      b_0.zt_1 = b_0.zt_1 + b_0.bu_1 * dt;
-      b_0.au_1 = b_0.au_1 + b_0.cu_1 * dt;
-      b_0.bu_1 = b_0.bu_1 * (1 - 2.4 * dt);
-      b_0.cu_1 = b_0.cu_1 * (1 - 2.4 * dt) + g * dt;
+      b_0.ju_1 = b_0.ju_1 + b_0.lu_1 * dt;
+      b_0.ku_1 = b_0.ku_1 + b_0.mu_1 * dt;
+      b_0.lu_1 = b_0.lu_1 * (1 - 2.4 * dt);
+      b_0.mu_1 = b_0.mu_1 * (1 - 2.4 * dt) + g * dt;
     }
     // Inline function 'kotlin.collections.isNotEmpty' call
     if (!gone.q()) {
-      this.lg_1.e3(toSet(gone));
+      this.ng_1.e3(toSet(gone));
     }
-    _get_p__7mlotd(this).qs();
+    _get_p__7mlotd(this).at();
     ground(this);
-    var q = this.pf_1;
+    var q = this.rf_1;
     if (q == null) {
       scarf(this);
     } else {
-      q.ru(_get_p__7mlotd(this));
-      if (this.xf_1 >= 0) {
-        q.su(this.xf_1, this.tg_1);
-        q.tu(_get_p__7mlotd(this), this.tg_1[0], this.tg_1[1], this.tg_1[2]);
+      q.bv(_get_p__7mlotd(this));
+      if (this.zf_1 >= 0) {
+        q.cv(this.zf_1, this.vg_1);
+        q.dv(_get_p__7mlotd(this), this.vg_1[0], this.vg_1[1], this.vg_1[2]);
       }
-      var _iterator__ex2g4s_0 = this.lg_1.g();
+      var _iterator__ex2g4s_0 = this.ng_1.g();
       while (_iterator__ex2g4s_0.h()) {
         var b_1 = _iterator__ex2g4s_0.i();
-        var k = 1 - b_1.hu_1 / b_1.fu_1;
-        if (b_1.gu_1) {
-          _get_p__7mlotd(this).ot(b_1.zt_1, b_1.au_1, b_1.du_1 * (0.5 + k), b_1.hu_1 * 3, b_1.eu_1, k);
+        var k = 1 - b_1.ru_1 / b_1.pu_1;
+        if (b_1.qu_1) {
+          _get_p__7mlotd(this).yt(b_1.ju_1, b_1.ku_1, b_1.nu_1 * (0.5 + k), b_1.ru_1 * 3, b_1.ou_1, k);
         } else {
-          _get_p__7mlotd(this).gt(b_1.zt_1, b_1.au_1, b_1.du_1 * k, b_1.du_1 * k, b_1.du_1, b_1.du_1 * 0.5, 0.0, b_1.eu_1, 1.05, k, VOID, VOID, b_1.hu_1 * 5);
+          _get_p__7mlotd(this).qt(b_1.ju_1, b_1.ku_1, b_1.nu_1 * k, b_1.nu_1 * k, b_1.nu_1, b_1.nu_1 * 0.5, 0.0, b_1.ou_1, 1.05, k, VOID, VOID, b_1.ru_1 * 5);
         }
       }
-      if (this.jg_1 >= 0) {
+      if (this.lg_1 >= 0) {
         prize(this, q);
       }
     }
-    if (this.vf_1) {
-      _get_p__7mlotd(this).bt(this.qf_1 / 2.0, this.rf_1 / 2.0, this.qf_1 / 2.0, this.rf_1 / 2.0, 0.0, 1970736, 0.25);
+    if (this.xf_1) {
+      _get_p__7mlotd(this).lt(this.sf_1 / 2.0, this.tf_1 / 2.0, this.sf_1 / 2.0, this.tf_1 / 2.0, 0.0, 1970736, 0.25);
     }
-    _get_p__7mlotd(this).rs(this.qf_1, this.rf_1, get_GROUND()[this.yf_1]);
+    _get_p__7mlotd(this).bt(this.sf_1, this.tf_1, get_GROUND()[this.ag_1]);
     var tmp_3 = this;
-    var tmp_4 = this.rg_1;
+    var tmp_4 = this.tg_1;
     // Inline function 'kotlin.Long.div' call
     var this_0 = _Duration___get_inWholeMicroseconds__impl__8oe8vv(ValueTimeMark__elapsedNow_impl_eonqvs(began));
-    tmp_3.rg_1 = tmp_4 + toNumber(this_0) / 1000.0;
+    tmp_3.tg_1 = tmp_4 + toNumber(this_0) / 1000.0;
   };
-  protoOf(Scene).uu = function () {
-    var tmp0_elvis_lhs = this.pf_1;
+  protoOf(Scene).ev = function () {
+    var tmp0_elvis_lhs = this.rf_1;
     var tmp;
     if (tmp0_elvis_lhs == null) {
       return null;
@@ -11752,10 +11804,10 @@ if (typeof Math.hypot === 'undefined') {
       tmp = tmp0_elvis_lhs;
     }
     var q = tmp;
-    if (this.xf_1 < 0)
+    if (this.zf_1 < 0)
       return null;
-    q.su(this.xf_1, this.tg_1);
-    return this.tg_1;
+    q.cv(this.zf_1, this.vg_1);
+    return this.vg_1;
   };
   var properties_initialized_Scene_kt_8ymtvo;
   function _init_properties_Scene_kt__amsuee() {
@@ -11785,156 +11837,209 @@ if (typeof Math.hypot === 'undefined') {
     Enum.call(this, name, ordinal);
   }
   function Reel($outer, id, spool) {
-    this.zv_1 = $outer;
-    this.vu_1 = id;
-    this.wu_1 = spool;
-    this.xu_1 = At_LANE_getInstance();
-    this.yu_1 = 0.0;
-    this.zu_1 = 0.0;
-    this.av_1 = 1.0;
-    this.bv_1 = this.wu_1.uc_1;
-    this.cv_1 = this.wu_1.vc_1;
-    this.dv_1 = this.wu_1.wc_1;
-    this.ev_1 = this.wu_1.xc_1;
-    this.fv_1 = this.wu_1.k();
-    this.gv_1 = 0.0;
-    this.hv_1 = 0.0;
+    this.sw_1 = $outer;
+    this.fv_1 = id;
+    this.gv_1 = spool;
+    this.hv_1 = At_LANE_getInstance();
     this.iv_1 = 0.0;
     this.jv_1 = 0.0;
-    this.kv_1 = -1;
-    this.lv_1 = 0.0;
-    this.mv_1 = 0.0;
-    this.nv_1 = !this.wu_1.yc_1;
-    this.ov_1 = false;
-    this.pv_1 = 0.0;
+    this.kv_1 = 1.0;
+    this.lv_1 = this.gv_1.uc_1;
+    this.mv_1 = this.gv_1.vc_1;
+    this.nv_1 = this.gv_1.wc_1;
+    this.ov_1 = this.gv_1.xc_1;
+    this.pv_1 = this.gv_1.k();
     this.qv_1 = 0.0;
     this.rv_1 = 0.0;
     this.sv_1 = 0.0;
-    this.tv_1 = -9.0;
-    this.uv_1 = 0.0;
+    this.tv_1 = 0.0;
+    this.uv_1 = -1;
     this.vv_1 = 0.0;
-    this.wv_1 = -1;
-    this.xv_1 = -1.0;
-    this.yv_1 = null;
+    this.wv_1 = 0.0;
+    this.xv_1 = !this.gv_1.yc_1;
+    this.yv_1 = false;
+    this.zv_1 = 0.0;
+    this.aw_1 = 0.0;
+    this.bw_1 = 0.0;
+    this.cw_1 = 0.0;
+    this.dw_1 = -9.0;
+    var tmp = this;
+    var tmp_0 = 0;
+    var tmp_1 = new Int32Array(16);
+    while (tmp_0 < 16) {
+      tmp_1[tmp_0] = -1;
+      tmp_0 = tmp_0 + 1 | 0;
+    }
+    tmp.ew_1 = tmp_1;
+    this.fw_1 = 0;
+    this.gw_1 = -9.0;
+    this.hw_1 = -1;
+    this.iw_1 = 1.0E9;
+    this.jw_1 = this.gv_1.uc_1;
+    this.kw_1 = this.gv_1.uc_1;
+    this.lw_1 = -9.0;
+    this.mw_1 = false;
+    this.nw_1 = 0.0;
+    this.ow_1 = 0.0;
+    this.pw_1 = -1;
+    this.qw_1 = -1.0;
+    this.rw_1 = null;
   }
-  protoOf(Reel).aw = function (slot, from, to) {
-    this.xu_1 = At_FLY_getInstance();
-    this.gv_1 = this.yu_1;
-    this.hv_1 = this.zu_1;
-    this.iv_1 = from;
-    this.jv_1 = to;
-    this.kv_1 = slot;
+  protoOf(Reel).tw = function (slot, from, to) {
+    this.hv_1 = At_FLY_getInstance();
+    this.qv_1 = this.iv_1;
+    this.rv_1 = this.jv_1;
+    this.sv_1 = from;
+    this.tv_1 = to;
+    this.uv_1 = slot;
   };
   function Act(at, kind, reel, b, c, land) {
-    this.bw_1 = at;
-    this.cw_1 = kind;
-    this.dw_1 = reel;
-    this.ew_1 = b;
-    this.fw_1 = c;
-    this.gw_1 = land;
+    this.uw_1 = at;
+    this.vw_1 = kind;
+    this.ww_1 = reel;
+    this.xw_1 = b;
+    this.yw_1 = c;
+    this.zw_1 = land;
   }
   function _get_cells__j1rckg($this) {
-    var tmp0 = $this.bi_1.ac_1 + 1 | 0;
+    var tmp0 = $this.di_1.ac_1 + 1 | 0;
     // Inline function 'kotlin.math.max' call
-    var b = $this.ai_1.fb_1 + ($this.ai_1.gb_1 ? 0 : 1) | 0;
+    var b = $this.ci_1.fb_1 + ($this.ci_1.gb_1 ? 0 : 1) | 0;
     return Math.max(tmp0, b);
   }
   function sx($this, i) {
-    return $this.ti_1 + i * $this.si_1;
+    return $this.vi_1 + i * $this.ui_1;
   }
   function lx($this, l) {
-    return $this.wi_1 + l * $this.vi_1;
+    return $this.yi_1 + l * $this.xi_1;
   }
   function ly($this, k) {
-    return $this.xi_1 + $this.yi_1 * 0.62 + k * $this.zi_1;
+    return $this.zi_1 + $this.aj_1 * 0.62 + k * $this.bj_1;
   }
   function cx($this, i) {
-    return $this.qi_1 + ((i % $this.di_1 | 0) + 0.5) * $this.pi_1;
+    return $this.si_1 + ((i % $this.fi_1 | 0) + 0.5) * $this.ri_1;
   }
   function cy($this, i) {
-    return $this.ri_1 - ((i / $this.di_1 | 0) + 0.5) * $this.pi_1;
+    return $this.ti_1 - ((i / $this.fi_1 | 0) + 0.5) * $this.ri_1;
+  }
+  function swing($this, i) {
+    var tmp;
+    if (!($this.ei_1 == null)) {
+      tmp = 0.0;
+    } else {
+      var low = ($this.gi_1 - (i / $this.fi_1 | 0) | 0) / $this.gi_1;
+      // Inline function 'kotlin.math.sin' call
+      var x = $this.ef_1 * 1.15 + low * 1.7;
+      var tmp_0 = Math.sin(x) * 0.16;
+      var tmp_1 = $this.ij_1;
+      // Inline function 'kotlin.math.sqrt' call
+      tmp = (tmp_0 + tmp_1 * Math.sqrt(low)) * low * $this.ri_1;
+    }
+    return tmp;
+  }
+  function foot($this, i, q) {
+    var x = cx($this, i) + swing($this, i);
+    var y = cy($this, i);
+    if ($this.ei_1 == null) {
+      $this.kj_1[0] = x;
+      $this.kj_1[1] = y + $this.ri_1 * 0.85;
+    } else {
+      var dx = q.iv_1 - x;
+      var dy = q.jv_1 - y;
+      var tmp = $this.ri_1 * 0.5;
+      var tmp0 = $this.ri_1 * 0.5;
+      // Inline function 'kotlin.math.hypot' call
+      // Inline function 'kotlin.math.max' call
+      var b = hypot(dx, dy);
+      var k = tmp / Math.max(tmp0, b);
+      $this.kj_1[0] = x + dx * k;
+      $this.kj_1[1] = y + dy * k;
+    }
+  }
+  function hung($this, i) {
+    return $this.ef_1 < $this.ii_1[i];
   }
   function where($this, id) {
     var inductionVariable = 0;
-    var last = $this.ai_1.cb_1.length - 1 | 0;
+    var last = $this.ci_1.cb_1.length - 1 | 0;
     if (inductionVariable <= last)
       do {
         var l = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
-        var i = indexOf_0($this.ai_1.cb_1[l], id);
+        var i = indexOf_0($this.ci_1.cb_1[l], id);
         if (i >= 0)
-          return to(l, i - $this.ai_1.bb_1[l] | 0);
+          return to(l, i - $this.ci_1.bb_1[l] | 0);
       }
        while (inductionVariable <= last);
     return to(-1, 0);
   }
   function _get_round__bsfapp($this) {
-    return 2.0 * ($this.di_1 + $this.ei_1 | 0) + 4 * 1.6;
+    return 2.0 * ($this.fi_1 + $this.gi_1 | 0) + 4 * 1.6;
   }
   function way_0($this, station) {
-    return station + 0.5 + 1.6 * (station < $this.di_1 ? 0 : station < ($this.di_1 + $this.ei_1 | 0) ? 1 : station < (imul(2, $this.di_1) + $this.ei_1 | 0) ? 2 : 3);
+    return station + 0.5 + 1.6 * (station < $this.fi_1 ? 0 : station < ($this.fi_1 + $this.gi_1 | 0) ? 1 : station < (imul(2, $this.fi_1) + $this.gi_1 | 0) ? 2 : 3);
   }
   function ride_0($this, u) {
     var x = u;
-    var left = $this.qi_1 - $this.bj_1;
-    var right = $this.qi_1 + $this.di_1 * $this.pi_1 + $this.bj_1;
-    var low = $this.ri_1 + $this.bj_1;
-    var high = $this.ri_1 - $this.ei_1 * $this.pi_1 - $this.bj_1;
-    var c = $this.bj_1;
-    if (x < $this.di_1) {
-      $this.gj_1[0] = $this.qi_1 + x * $this.pi_1;
-      $this.gj_1[1] = low;
+    var left = $this.si_1 - $this.dj_1;
+    var right = $this.si_1 + $this.fi_1 * $this.ri_1 + $this.dj_1;
+    var low = $this.ti_1 + $this.dj_1;
+    var high = $this.ti_1 - $this.gi_1 * $this.ri_1 - $this.dj_1;
+    var c = $this.dj_1;
+    if (x < $this.fi_1) {
+      $this.nj_1[0] = $this.si_1 + x * $this.ri_1;
+      $this.nj_1[1] = low;
       return Unit_instance;
     }
-    x = x - $this.di_1;
+    x = x - $this.fi_1;
     if (x < 1.6) {
       ride$turn($this, c, x / 1.6, right - c, low - c, 3.141592653589793 / 2);
       return Unit_instance;
     }
     x = x - 1.6;
-    if (x < $this.ei_1) {
-      $this.gj_1[0] = right;
-      $this.gj_1[1] = $this.ri_1 - x * $this.pi_1;
+    if (x < $this.gi_1) {
+      $this.nj_1[0] = right;
+      $this.nj_1[1] = $this.ti_1 - x * $this.ri_1;
       return Unit_instance;
     }
-    x = x - $this.ei_1;
+    x = x - $this.gi_1;
     if (x < 1.6) {
       ride$turn($this, c, x / 1.6, right - c, high + c, 0.0);
       return Unit_instance;
     }
     x = x - 1.6;
-    if (x < $this.di_1) {
-      $this.gj_1[0] = $this.qi_1 + ($this.di_1 - x) * $this.pi_1;
-      $this.gj_1[1] = high;
+    if (x < $this.fi_1) {
+      $this.nj_1[0] = $this.si_1 + ($this.fi_1 - x) * $this.ri_1;
+      $this.nj_1[1] = high;
       return Unit_instance;
     }
-    x = x - $this.di_1;
+    x = x - $this.fi_1;
     if (x < 1.6) {
       ride$turn($this, c, x / 1.6, left + c, high + c, -3.141592653589793 / 2);
       return Unit_instance;
     }
     x = x - 1.6;
-    if (x < $this.ei_1) {
-      $this.gj_1[0] = left;
-      $this.gj_1[1] = $this.ri_1 - $this.ei_1 * $this.pi_1 + x * $this.pi_1;
+    if (x < $this.gi_1) {
+      $this.nj_1[0] = left;
+      $this.nj_1[1] = $this.ti_1 - $this.gi_1 * $this.ri_1 + x * $this.ri_1;
       return Unit_instance;
     }
-    x = x - $this.ei_1;
+    x = x - $this.gi_1;
     ride$turn($this, c, coerceAtMost_0(x / 1.6, 1.0), left + c, low - c, 3.141592653589793);
   }
   function _get_speed__bb4a6u($this) {
     return 30.0 + _get_round__bsfapp($this) * 0.12;
   }
   function Lap(start, wants) {
-    this.hw_1 = start;
-    this.iw_1 = wants;
+    this.ax_1 = start;
+    this.bx_1 = wants;
   }
   function line($this, station, k) {
-    return station < $this.di_1 ? k < $this.ei_1 ? imul(k, $this.di_1) + station | 0 : -1 : station < ($this.di_1 + $this.ei_1 | 0) ? k < $this.di_1 ? ((imul(station - $this.di_1 | 0, $this.di_1) + $this.di_1 | 0) - 1 | 0) - k | 0 : -1 : station < (imul(2, $this.di_1) + $this.ei_1 | 0) ? k < $this.ei_1 ? (((imul(($this.ei_1 - 1 | 0) - k | 0, $this.di_1) + imul(2, $this.di_1) | 0) + $this.ei_1 | 0) - 1 | 0) - station | 0 : -1 : k < $this.di_1 ? imul((imul(2, $this.di_1 + $this.ei_1 | 0) - 1 | 0) - station | 0, $this.di_1) + k | 0 : -1;
+    return station < $this.fi_1 ? k < $this.gi_1 ? imul(k, $this.fi_1) + station | 0 : -1 : station < ($this.fi_1 + $this.gi_1 | 0) ? k < $this.fi_1 ? ((imul(station - $this.fi_1 | 0, $this.fi_1) + $this.fi_1 | 0) - 1 | 0) - k | 0 : -1 : station < (imul(2, $this.fi_1) + $this.gi_1 | 0) ? k < $this.gi_1 ? (((imul(($this.gi_1 - 1 | 0) - k | 0, $this.fi_1) + imul(2, $this.fi_1) | 0) + $this.gi_1 | 0) - 1 | 0) - station | 0 : -1 : k < $this.fi_1 ? imul((imul(2, $this.fi_1 + $this.gi_1 | 0) - 1 | 0) - station | 0, $this.fi_1) + k | 0 : -1;
   }
   function honest($this, q, tape, from, first) {
     var d = tape.ob_1;
-    var n = imul(2, $this.di_1 + $this.ei_1 | 0);
+    var n = imul(2, $this.fi_1 + $this.gi_1 | 0);
     var tmp = 0;
     var tmp_0 = new Int32Array(n);
     while (tmp < n) {
@@ -11943,29 +12048,29 @@ if (typeof Math.hypot === 'undefined') {
     }
     var wants = tmp_0;
     var tmp_1 = 0;
-    var tmp_2 = imul($this.di_1, $this.ei_1);
+    var tmp_2 = imul($this.fi_1, $this.gi_1);
     var tmp_3 = new Int32Array(tmp_2);
     while (tmp_1 < tmp_2) {
       tmp_3[tmp_1] = -1;
       tmp_1 = tmp_1 + 1 | 0;
     }
     var at = tmp_3;
-    var color = q.wu_1.uc_1;
+    var color = q.gv_1.uc_1;
     var next = 0;
     var i = from;
     var end = n;
     if (!(d[from] === 0)) {
       var k = from;
       $l$loop: while (k < tape.pb_1) {
-        if (d[k] === 1 && d[k + 1 | 0] === q.vu_1) {
-          color = $this.bi_1.yb_1[d[k + 2 | 0]];
+        if (d[k] === 1 && d[k + 1 | 0] === q.fv_1) {
+          color = $this.di_1.yb_1[d[k + 2 | 0]];
           break $l$loop;
         }
         k = k + 4 | 0;
       }
     }
     $l$loop_1: while (i < tape.pb_1) {
-      if (d[i + 1 | 0] === q.vu_1) {
+      if (d[i + 1 | 0] === q.fv_1) {
         switch (d[i]) {
           case 1:
             while (next < d[i + 3 | 0]) {
@@ -11978,7 +12083,7 @@ if (typeof Math.hypot === 'undefined') {
             at[d[i + 2 | 0]] = d[i + 3 | 0];
             break;
           case 2:
-            color = q.wu_1.wc_1;
+            color = q.gv_1.wc_1;
             break;
           case 3:
             end = next;
@@ -11996,7 +12101,7 @@ if (typeof Math.hypot === 'undefined') {
       next = _unary__edvuaz_0 + 1 | 0;
       wants[_unary__edvuaz_0] = color;
     }
-    removeAll($this.hj_1, Loom$honest$lambda($this));
+    removeAll($this.oj_1, Loom$honest$lambda($this));
     var start = first;
     var again = true;
     var tries = 0;
@@ -12027,10 +12132,10 @@ if (typeof Math.hypot === 'undefined') {
               var c = line($this, st, _unary__edvuaz_2);
               if (c < 0)
                 break $l$loop_4;
-              var gone = at[c] >= 0 ? start + way_0($this, at[c]) / _get_speed__bb4a6u($this) : $this.gi_1[c];
+              var gone = at[c] >= 0 ? start + way_0($this, at[c]) / _get_speed__bb4a6u($this) : $this.ii_1[c];
               if (gone <= t)
                 continue $l$loop_4;
-              if ($this.bi_1.yb_1[c] === wants[st] && at[c] < 0 && gone < 1.0E9) {
+              if ($this.di_1.yb_1[c] === wants[st] && at[c] < 0 && gone < 1.0E9) {
                 start = gone + 0.02 - way_0($this, st) / _get_speed__bb4a6u($this);
                 again = true;
               }
@@ -12039,7 +12144,7 @@ if (typeof Math.hypot === 'undefined') {
           }
         }
          while (inductionVariable < n);
-      var _iterator__ex2g4s = $this.hj_1.g();
+      var _iterator__ex2g4s = $this.oj_1.g();
       while (_iterator__ex2g4s.h()) {
         var lap = _iterator__ex2g4s.i();
         var inductionVariable_0 = 0;
@@ -12047,9 +12152,9 @@ if (typeof Math.hypot === 'undefined') {
           $l$loop_5: do {
             var st_0 = inductionVariable_0;
             inductionVariable_0 = inductionVariable_0 + 1 | 0;
-            if (lap.iw_1[st_0] >= 0) {
-              var t_0 = lap.hw_1 + way_0($this, st_0) / _get_speed__bb4a6u($this);
-              if (t_0 <= $this.cf_1)
+            if (lap.bx_1[st_0] >= 0) {
+              var t_0 = lap.ax_1 + way_0($this, st_0) / _get_speed__bb4a6u($this);
+              if (t_0 <= $this.ef_1)
                 continue $l$loop_5;
               var k_1 = 0;
               var least = 1.0E9;
@@ -12068,9 +12173,9 @@ if (typeof Math.hypot === 'undefined') {
                     least = Math.min(tmp0, b);
                     continue $l$loop_8;
                   }
-                } else if ($this.gi_1[c_0] <= t_0)
+                } else if ($this.ii_1[c_0] <= t_0)
                   continue $l$loop_8;
-                if ($this.bi_1.yb_1[c_0] === lap.iw_1[st_0] && least < 1.0E9) {
+                if ($this.di_1.yb_1[c_0] === lap.bx_1[st_0] && least < 1.0E9) {
                   var tmp0_0 = start;
                   // Inline function 'kotlin.math.max' call
                   var b_0 = least;
@@ -12084,7 +12189,7 @@ if (typeof Math.hypot === 'undefined') {
            while (inductionVariable_0 < n);
       }
     }
-    var tmp0_1 = $this.hj_1;
+    var tmp0_1 = $this.oj_1;
     // Inline function 'kotlin.collections.plusAssign' call
     var element = new Lap(start, wants);
     tmp0_1.f(element);
@@ -12094,33 +12199,33 @@ if (typeof Math.hypot === 'undefined') {
     b = b === VOID ? 0 : b;
     c = c === VOID ? 0 : c;
     land = land === VOID ? 0.0 : land;
-    var i = $this.ji_1.k();
-    while (i > 0 && $this.ji_1.j(i - 1 | 0).bw_1 > at) {
+    var i = $this.li_1.k();
+    while (i > 0 && $this.li_1.j(i - 1 | 0).uw_1 > at) {
       i = i - 1 | 0;
     }
-    $this.ji_1.b3(i, new Act(at, kind, reel, b, c, land));
+    $this.li_1.b3(i, new Act(at, kind, reel, b, c, land));
   }
   function slotOf($this, q) {
-    if (q.kv_1 >= 0)
-      return q.kv_1;
-    var _iterator__ex2g4s = $this.ji_1.g();
+    if (q.uv_1 >= 0)
+      return q.uv_1;
+    var _iterator__ex2g4s = $this.li_1.g();
     while (_iterator__ex2g4s.h()) {
       var a = _iterator__ex2g4s.i();
-      if (a.dw_1 === q && a.cw_1 === 5)
-        return a.ew_1;
+      if (a.ww_1 === q && a.vw_1 === 5)
+        return a.xw_1;
     }
     return -1;
   }
   function stripe($this, k) {
     // Inline function 'kotlin.collections.plusAssign' call
-    $this.df_1.f(k);
+    $this.ff_1.f(k);
   }
   function cord($this, p, a, b, alpha) {
-    var y = (a.zu_1 + b.zu_1) / 2 + $this.yi_1 * 0.16;
-    var mx = (a.yu_1 + b.yu_1) / 2;
-    var r = $this.yi_1 * 0.055;
-    p.it(a.yu_1 + $this.yi_1 * 0.3, a.zu_1 + $this.yi_1 * 0.05, mx, y, r, 0.0, 16180160, 1.0, alpha);
-    p.it(mx, y, b.yu_1 - $this.yi_1 * 0.3, b.zu_1 + $this.yi_1 * 0.05, r, $this.yi_1 * 0.4, 16180160, 1.0, alpha);
+    var y = (a.jv_1 + b.jv_1) / 2 + $this.aj_1 * 0.16;
+    var mx = (a.iv_1 + b.iv_1) / 2;
+    var r = $this.aj_1 * 0.055;
+    p.st(a.iv_1 + $this.aj_1 * 0.3, a.jv_1 + $this.aj_1 * 0.05, mx, y, r, 0.0, 16180160, 1.0, alpha);
+    p.st(mx, y, b.iv_1 - $this.aj_1 * 0.3, b.jv_1 + $this.aj_1 * 0.05, r, $this.aj_1 * 0.4, 16180160, 1.0, alpha);
     // Inline function 'kotlin.intArrayOf' call
     var indexedObject = new Int32Array([-1, 1]);
     var inductionVariable = 0;
@@ -12128,88 +12233,369 @@ if (typeof Math.hypot === 'undefined') {
     while (inductionVariable < last) {
       var d = indexedObject[inductionVariable];
       inductionVariable = inductionVariable + 1 | 0;
-      p.it(mx, y, mx + d * $this.yi_1 * 0.14, y - $this.yi_1 * 0.1, r * 1.2, 0.0, 14826054, 1.0, alpha);
+      p.st(mx, y, mx + d * $this.aj_1 * 0.14, y - $this.aj_1 * 0.1, r * 1.2, 0.0, 14826054, 1.0, alpha);
     }
-    p.bt(mx, y, r * 1.5, r * 1.5, r, 12593720, alpha);
+    p.lt(mx, y, r * 1.5, r * 1.5, r, 12593720, alpha);
   }
-  function thread($this, p, q) {
-    var ax = q.rv_1;
-    var ay = q.sv_1;
-    var bx = q.yu_1;
-    var by = q.zu_1 - (q.xu_1.equals(At_RIDE_getInstance()) ? 0.0 : $this.yi_1 * 0.3);
-    var tmp0 = bx - ax;
-    // Inline function 'kotlin.math.hypot' call
-    var y = by - ay;
-    var d = hypot(tmp0, y);
-    var tmp = (ax + bx) / 2;
-    // Inline function 'kotlin.math.sin' call
-    var x = $this.cf_1 * 22;
-    var mx = tmp + Math.sin(x) * d * 0.03;
-    var my = (ay + by) / 2 + d * 0.06;
-    var x_0 = ax;
-    var y_0 = ay;
-    // Inline function 'kotlin.math.max' call
-    var b = $this.pi_1 * 0.11;
-    var r = Math.max(1.6, b);
-    var a = coerceIn_0((q.tv_1 - $this.cf_1) / 0.1, 0.0, 1.0);
-    var inductionVariable = 1;
-    if (inductionVariable <= 8)
+  function shift($this) {
+    var inductionVariable = 0;
+    var last = $this.ii_1.length - 1 | 0;
+    if (inductionVariable <= last)
       do {
         var i = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
-        var t = i / 8.0;
-        var nx = (1 - t) * (1 - t) * ax + 2 * t * (1 - t) * mx + t * t * bx;
-        var ny = (1 - t) * (1 - t) * ay + 2 * t * (1 - t) * my + t * t * by;
-        p.ht(x_0, y_0, nx, ny, r * a, 0.0, get_PALETTE()[q.bv_1], 1.02, 1.0, true);
-        x_0 = nx;
-        y_0 = ny;
+        $this.lj_1[i] = swing($this, i);
+        $this.mj_1[i] = 0.0;
       }
-       while (inductionVariable <= 8);
+       while (inductionVariable <= last);
+    var _iterator__ex2g4s = $this.hi_1.s1().g();
+    while (_iterator__ex2g4s.h()) {
+      var q = _iterator__ex2g4s.i();
+      if ($this.ef_1 < q.gw_1 + 0.3) {
+        var inductionVariable_0 = 0;
+        var last_0 = q.ew_1.length - 1 | 0;
+        if (inductionVariable_0 <= last_0)
+          $l$loop: do {
+            var k = inductionVariable_0;
+            inductionVariable_0 = inductionVariable_0 + 1 | 0;
+            var j = q.ew_1[k];
+            if (j < 0)
+              continue $l$loop;
+            var a = $this.ef_1 - $this.ii_1[j];
+            if (a >= 0.0 && a < 0.3) {
+              var tmp = $this.ri_1 * 0.13;
+              // Inline function 'kotlin.math.exp' call
+              var x = -a * 15;
+              var tmp_0 = tmp * Math.exp(x);
+              // Inline function 'kotlin.math.cos' call
+              var x_0 = a * 34;
+              var tmp$ret$1 = Math.cos(x_0);
+              tug($this, j, tmp_0 * tmp$ret$1);
+            }
+          }
+           while (inductionVariable_0 <= last_0);
+      }
+      var a_0 = (q.iw_1 - $this.ef_1) / 0.04;
+      if (a_0 < 1.0 && q.hw_1 >= 0) {
+        var f = $this.ri_1 * 0.13 * (1 - a_0) * (1 - a_0);
+        tug($this, q.hw_1, f);
+        var i_0 = q.hw_1;
+        var dx = q.iv_1 - cx($this, i_0);
+        var dy = q.jv_1 - cy($this, i_0);
+        // Inline function 'kotlin.math.hypot' call
+        // Inline function 'kotlin.math.max' call
+        var b = hypot(dx, dy);
+        var k_0 = f / Math.max(1.0, b);
+        var _array__4zh2yp = $this.lj_1;
+        _array__4zh2yp[i_0] = _array__4zh2yp[i_0] + dx * k_0;
+        var _array__4zh2yp_0 = $this.mj_1;
+        _array__4zh2yp_0[i_0] = _array__4zh2yp_0[i_0] + dy * k_0;
+      }
+    }
+  }
+  function tug($this, j, f) {
+    var c = j % $this.fi_1 | 0;
+    var r = j / $this.fi_1 | 0;
+    var inductionVariable = -1;
+    if (inductionVariable <= 1)
+      do {
+        var dr = inductionVariable;
+        inductionVariable = inductionVariable + 1 | 0;
+        var inductionVariable_0 = -1;
+        if (inductionVariable_0 <= 1)
+          $l$loop: do {
+            var dc = inductionVariable_0;
+            inductionVariable_0 = inductionVariable_0 + 1 | 0;
+            var x = c + dc | 0;
+            var y = r + dr | 0;
+            if (dr === 0 && dc === 0 || x < 0 || x >= $this.fi_1 || y < 0 || y >= $this.gi_1)
+              continue $l$loop;
+            var k = !(dr === 0) && !(dc === 0) ? f * 0.4 : f;
+            var _array__4zh2yp = $this.lj_1;
+            var _index_0__fvwizt = imul(y, $this.fi_1) + x | 0;
+            _array__4zh2yp[_index_0__fvwizt] = _array__4zh2yp[_index_0__fvwizt] - dc * k;
+            var _array__4zh2yp_0 = $this.mj_1;
+            var _index_0__fvwizt_0 = imul(y, $this.fi_1) + x | 0;
+            _array__4zh2yp_0[_index_0__fvwizt_0] = _array__4zh2yp_0[_index_0__fvwizt_0] + dr * k;
+          }
+           while (inductionVariable_0 <= 1);
+      }
+       while (inductionVariable <= 1);
+  }
+  function bend($this, ax, ay, mx, my, bx, by, tight, u) {
+    var v = 1 - u;
+    var a = v * v;
+    var b = 2 * u * v * tight;
+    var c = u * u;
+    var k = 1 / (a + b + c);
+    $this.kj_1[0] = (a * ax + b * mx + c * bx) * k;
+    $this.kj_1[1] = (a * ay + b * my + c * by) * k;
+  }
+  function far($this, s, l1, l2, tight) {
+    var f = s < l1 ? s / l1 : coerceAtLeast_0(1 - (s - l1) / l2, 0.0);
+    var u = f / (2 * tight - 2 * f * (tight - 1));
+    return s < l1 ? u : 1 - u;
+  }
+  function thread($this, p, q) {
+    var hot = $this.ef_1 < q.dw_1;
+    var ax = q.bw_1;
+    var ay = q.cw_1;
+    var bx = q.iv_1;
+    var by = q.jv_1 - (q.hv_1.equals(At_RIDE_getInstance()) ? 0.0 : $this.aj_1 * 0.3);
+    var tmp0 = bx - ax;
+    // Inline function 'kotlin.math.hypot' call
+    var y = by - ay;
+    // Inline function 'kotlin.math.max' call
+    var b = hypot(tmp0, y);
+    var d = Math.max(1.0, b);
+    var up = $this.ei_1 == null ? coerceIn_0((ay - by) / ($this.ri_1 * 3), 0.0, 1.0) : 0.0;
+    var tmp = (ax + bx) / 2;
+    var tmp_0;
+    if (bx > $this.si_1 + $this.fi_1 * $this.ri_1 / 2) {
+      // Inline function 'kotlin.math.min' call
+      var b_0 = $this.si_1 + $this.fi_1 * $this.ri_1 + $this.ri_1 * 1.4;
+      tmp_0 = Math.min(bx, b_0);
+    } else {
+      // Inline function 'kotlin.math.max' call
+      var b_1 = $this.si_1 - $this.ri_1 * 1.4;
+      tmp_0 = Math.max(bx, b_1);
+    }
+    var mx = mixed(tmp, tmp_0, up);
+    var my = mixed((ay + by) / 2 + d * 0.06, $this.ti_1 + $this.ri_1, up);
+    var tight = 1 + 4 * up;
+    var tmp0_0 = mx - ax;
+    // Inline function 'kotlin.math.hypot' call
+    var y_0 = my - ay;
+    // Inline function 'kotlin.math.max' call
+    var b_2 = hypot(tmp0_0, y_0);
+    var l1 = Math.max(1.0, b_2);
+    var tmp0_1 = bx - mx;
+    // Inline function 'kotlin.math.hypot' call
+    var y_1 = by - my;
+    // Inline function 'kotlin.math.max' call
+    var b_3 = hypot(tmp0_1, y_1);
+    var l2 = Math.max(1.0, b_3);
+    var side = mx < ax ? -1 : 1;
+    var nx = (ay - my) / l1 * side;
+    var ny = (mx - ax) / l1 * side;
+    var ox2 = (my - by) / l2 * side - nx;
+    var oy2 = (bx - mx) / l2 * side - ny;
+    var tmp_1;
+    if (!hot) {
+      tmp_1 = coerceIn_0((q.iw_1 - $this.ef_1) / 0.06, 0.0, 1.0);
+    } else if (q.iw_1 > q.dw_1) {
+      // Inline function 'kotlin.let' call
+      var it = coerceIn_0(($this.ef_1 - q.dw_1) / _get_slip__ddq1vv($this) + 1, 0.0, 1.0);
+      tmp_1 = it * it;
+    } else {
+      tmp_1 = 0.0;
+    }
+    var u0 = tmp_1;
+    // Inline function 'kotlin.math.max' call
+    var b_4 = $this.ri_1 * 0.18;
+    var r = Math.max(2.0, b_4);
+    // Inline function 'kotlin.math.sin' call
+    var x = u0 * 3.141592653589793;
+    var flick = Math.sin(x) * $this.ri_1 * 0.8 * (1 - u0);
+    var soft = (l1 + l2) / ($this.ri_1 * 1.5);
+    var u = u0;
+    var way = q.vv_1 * r * -2.0;
+    var x_0 = 0.0;
+    var y_2 = 0.0;
+    var hx = 0.0;
+    var hy = 0.0;
+    var first = true;
+    var next = q.iw_1 - $this.ef_1 < 0.15 ? q.hw_1 : -1;
+    var since = -1.0;
+    if (hot) {
+      var inductionVariable = 0;
+      if (inductionVariable < 6)
+        $l$loop_0: do {
+          var m = inductionVariable;
+          inductionVariable = inductionVariable + 1 | 0;
+          var j = q.ew_1[((q.fw_1 - 1 | 0) - m | 0) & 15];
+          if (j < 0)
+            break $l$loop_0;
+          var a = $this.ef_1 - $this.ii_1[j];
+          if (a >= _get_hold__d7qa98($this))
+            break $l$loop_0;
+          // Inline function 'kotlin.math.exp' call
+          var x_1 = -a / 0.035;
+          var k = 1 - Math.exp(x_1);
+          var dc = next >= 0 ? (next % $this.fi_1 | 0) - (j % $this.fi_1 | 0) | 0 : 9;
+          var tmp_2;
+          if (abs_0(dc) > 1 || abs_0((next / $this.fi_1 | 0) - (j / $this.fi_1 | 0) | 0) > 1) {
+            tmp_2 = k;
+          } else if (since < 0.0) {
+            tmp_2 = 0.0;
+          } else {
+            // Inline function 'kotlin.math.exp' call
+            var x_2 = -since / 0.035;
+            tmp_2 = 1 - Math.exp(x_2);
+          }
+          var k0 = tmp_2;
+          var to = dc === 0 || abs_0(dc) > 1 ? -side | 0 : dc;
+          next = j;
+          since = a;
+          var tmp0_2 = cx($this, j) + $this.lj_1[j] - ax;
+          // Inline function 'kotlin.math.hypot' call
+          var y_3 = cy($this, j) + $this.ri_1 * 0.85 - ay;
+          var tmp$ret$14 = hypot(tmp0_2, y_3);
+          var loose = 1 - coerceIn_0(1.5 - tmp$ret$14 / ($this.ri_1 * 2), 0.0, 1.0);
+          var tmp_3 = $this.ri_1 * 0.35;
+          // Inline function 'kotlin.math.exp' call
+          var x_3 = -a * 7;
+          var high = tmp_3 * Math.exp(x_3) * (1 - a / _get_hold__d7qa98($this));
+          var z = mixed($this.ri_1 * 0.25, r, k);
+          var rgb = get_PALETTE()[$this.di_1.yb_1[j]];
+          var inductionVariable_0 = -1;
+          if (inductionVariable_0 <= 1)
+            do {
+              var i = inductionVariable_0;
+              inductionVariable_0 = inductionVariable_0 + 1 | 0;
+              var tmp0_3 = u;
+              // Inline function 'kotlin.math.min' call
+              var a_0 = far($this, $this.ri_1 * (0.6 + a * 14 + i * 0.3), l1, l2, tight);
+              // Inline function 'kotlin.math.max' call
+              var b_5 = Math.min(a_0, 0.96);
+              u = Math.max(tmp0_3, b_5);
+              bend($this, ax, ay, mx, my, bx, by, tight, u);
+              var o = high * (i === 0 ? 1.0 : -0.5);
+              // Inline function 'kotlin.math.exp' call
+              var x_4 = (u0 - u) * soft;
+              var f = flick * Math.exp(x_4);
+              // Inline function 'kotlin.let' call
+              var it_0 = i < 0 ? k0 : k;
+              var e = it_0 + (1 - it_0) * loose;
+              var x1 = mixed(cx($this, j) + $this.lj_1[j] - imul(i, to) * $this.ri_1 * 0.3, $this.kj_1[0] + nx * o + (nx + ox2 * u) * f, e);
+              var y1 = mixed(cy($this, j) + $this.mj_1[j] + $this.ri_1 * (i === 0 ? 0.75 : -0.5), $this.kj_1[1] + ny * o + (ny + oy2 * u) * f, e);
+              if (first) {
+                x_0 = x1;
+                y_2 = y1;
+              } else {
+                var dx = (x1 - hx) / 4;
+                var dy = (y1 - hy) / 4;
+                way = piece($this, p, x_0, y_2, hx + dx, hy + dy, z, way, rgb);
+                way = piece($this, p, hx + dx, hy + dy, x1 - dx, y1 - dy, z, way, rgb);
+                x_0 = x1 - dx;
+                y_2 = y1 - dy;
+              }
+              hx = x1;
+              hy = y1;
+              first = false;
+            }
+             while (inductionVariable_0 <= 1);
+        }
+         while (inductionVariable < 6);
+    }
+    var rgb_0 = get_PALETTE()[hot || q.hw_1 < 0 ? q.jw_1 : $this.di_1.yb_1[q.hw_1]];
+    var was = get_PALETTE()[q.kw_1];
+    var old = $this.ef_1 - q.lw_1;
+    var tmp_4;
+    if (hot) {
+      var tmp_5 = $this.ri_1 * (1.0 + old * 14);
+      var tmp_6 = l1 + l2;
+      // Inline function 'kotlin.math.max' call
+      var b_6 = old - _get_hold__d7qa98($this);
+      var tmp$ret$21 = Math.max(0.0, b_6);
+      tmp_4 = far($this, tmp_5 + tmp_6 * tmp$ret$21 * 8, l1, l2, tight);
+    } else {
+      tmp_4 = 2.0;
+    }
+    var seam = tmp_4;
+    if (first) {
+      bend($this, ax, ay, mx, my, bx, by, tight, u);
+      x_0 = $this.kj_1[0] + (nx + ox2 * u) * flick;
+      y_2 = $this.kj_1[1] + (ny + oy2 * u) * flick;
+    } else {
+      way = piece($this, p, x_0, y_2, hx, hy, r, way, u < seam ? rgb_0 : was);
+      x_0 = hx;
+      y_2 = hy;
+    }
+    var from = u;
+    var inductionVariable_1 = 1;
+    if (inductionVariable_1 <= 10)
+      do {
+        var i_0 = inductionVariable_1;
+        inductionVariable_1 = inductionVariable_1 + 1 | 0;
+        var t = from + (1 - from) * i_0 / 10;
+        bend($this, ax, ay, mx, my, bx, by, tight, t);
+        // Inline function 'kotlin.math.exp' call
+        var x_5 = (u0 - t) * soft;
+        var o_0 = flick * Math.exp(x_5);
+        var x1_0 = $this.kj_1[0] + (nx + ox2 * t) * o_0;
+        var y1_0 = $this.kj_1[1] + (ny + oy2 * t) * o_0;
+        way = piece($this, p, x_0, y_2, x1_0, y1_0, r, way, (u + t) / 2 < seam ? rgb_0 : was);
+        x_0 = x1_0;
+        y_2 = y1_0;
+        u = t;
+      }
+       while (inductionVariable_1 <= 10);
+  }
+  function piece($this, p, x0, y0, x1, y1, r, way, rgb) {
+    var tmp0 = x1 - x0;
+    // Inline function 'kotlin.math.hypot' call
+    var y = y1 - y0;
+    var len = hypot(tmp0, y);
+    if (len > 0.5) {
+      p.st(x0, y0, x1, y1, r, way, rgb, ((imul(rgb >> 16 & 255, 3) + imul(rgb >> 8 & 255, 6) | 0) + (rgb & 255) | 0) > 2170 ? 0.86 : 1.0);
+    }
+    return way + len;
   }
   function reel($this, p, q, x, y, z, light, alpha, frozen) {
-    var hide = !q.nv_1;
-    var c = hide ? 10130344 : get_PALETTE()[q.bv_1];
-    var two = q.dv_1 >= 0 && !hide;
-    var c2 = two ? get_PALETTE()[q.dv_1] : c;
-    var left = (q.cv_1 + q.ev_1 | 0) / q.fv_1;
+    var hide = !q.xv_1;
+    var c = hide ? 10130344 : get_PALETTE()[q.lv_1];
+    var two = q.nv_1 >= 0 && !hide;
+    var c2 = two ? get_PALETTE()[q.nv_1] : c;
+    var left = (q.mv_1 + q.ov_1 | 0) / q.pv_1;
     var thick = z * (0.27 + 0.13 * (1 - left));
     var cap = z * 0.44;
     var ch = z * 0.1;
     var top = y - z * 0.36;
     var low = y + z * 0.36;
-    p.ct(x, y + z * 0.16, z * 0.4, z * 0.34, z * 0.14, z * 0.12, 0.34 * alpha);
-    p.gt(x, y, thick, z * 0.33, z * 0.1, z * 0.085, q.lv_1, c, light, alpha, c2, two ? 0.5 : 0.0);
+    p.mt(x, y + z * 0.16, z * 0.4, z * 0.34, z * 0.14, z * 0.12, 0.34 * alpha);
+    p.qt(x, y, thick, z * 0.33, z * 0.1, z * 0.085, q.vv_1, c, light, alpha, c2, two ? 0.5 : 0.0);
     var _iterator__ex2g4s = listOf_0([to(low, c2), to(top, c)]).g();
     while (_iterator__ex2g4s.h()) {
       var _destruct__k2r9zo = _iterator__ex2g4s.i();
       var yy = _destruct__k2r9zo.t9();
       var k = _destruct__k2r9zo.u9();
-      p.bt(x, yy + ch * 0.35, cap, ch, ch, shade(k, 0.62 * light), alpha);
-      p.bt(x, yy, cap, ch, ch, shade(blend(k, 16777215, 0.14), light), alpha, VOID, VOID, 0.16);
-      p.bt(x, yy - ch * 0.3, cap * 0.72, ch * 0.26, ch * 0.26, 16777215, 0.22 * alpha);
+      p.lt(x, yy + ch * 0.35, cap, ch, ch, shade(k, 0.62 * light), alpha);
+      p.lt(x, yy, cap, ch, ch, shade(blend(k, 16777215, 0.14), light), alpha, VOID, VOID, 0.16);
+      p.lt(x, yy - ch * 0.3, cap * 0.72, ch * 0.26, ch * 0.26, 16777215, 0.22 * alpha);
     }
     if (hide) {
-      p.tt(12, x, y, z * 0.36, 16777215, alpha);
+      p.du(12, x, y, z * 0.36, 16777215, alpha);
     } else if (frozen <= 0)
       if (two) {
-        p.wt(q.cv_1, x, y - z * 0.15, z * 0.2, 16777215, alpha);
-        p.wt(q.ev_1, x, y + z * 0.15, z * 0.2, 16777215, alpha);
-      } else if (q.cv_1 > 0) {
-        p.wt(q.cv_1, x, y, z * 0.27, 16777215, alpha);
+        p.gu(q.mv_1, x, y - z * 0.15, z * 0.2, 16777215, alpha);
+        p.gu(q.ov_1, x, y + z * 0.15, z * 0.2, 16777215, alpha);
+      } else if (q.mv_1 > 0) {
+        p.gu(q.mv_1, x, y, z * 0.27, 16777215, alpha);
       }
-    if ($this.ef_1 && !hide) {
-      p.tt(15 + q.bv_1 | 0, x + z * 0.33, y - z * 0.34, z * 0.2, 16777215, alpha);
+    if ($this.gf_1 && !hide) {
+      p.du(15 + q.lv_1 | 0, x + z * 0.33, y - z * 0.34, z * 0.2, 16777215, alpha);
     }
     if (frozen > 0) {
-      p.nt(x, y, z * 0.47, z * 0.5, z * 0.14, 0.92 * alpha);
-      p.tt(29, x, y - z * 0.2, z * 0.25, 16777215, alpha, 0.8);
-      p.wt(frozen, x, y + z * 0.17, z * 0.3, 16777215, alpha);
+      p.xt(x, y, z * 0.47, z * 0.5, z * 0.14, 0.92 * alpha);
+      p.du(29, x, y - z * 0.2, z * 0.25, 16777215, alpha, 0.8);
+      p.gu(frozen, x, y + z * 0.17, z * 0.3, 16777215, alpha);
     }
   }
+  function _get_hold__d7qa98($this) {
+    return $this.ei_1 == null ? 0.17 : 0.11;
+  }
+  function _get_slip__ddq1vv($this) {
+    return $this.ei_1 == null ? 0.11 : 0.06;
+  }
   function Companion_18() {
-    this.jw_1 = 1.0E9;
-    this.kw_1 = 0.05;
-    this.lw_1 = 1.6;
+    this.cx_1 = 1.0E9;
+    this.dx_1 = 0.05;
+    this.ex_1 = 1.6;
+    this.fx_1 = 0.06;
+    this.gx_1 = 0.04;
+    this.hx_1 = 0.3;
+    this.ix_1 = 0.3;
   }
   var Companion_instance_18;
   function Companion_getInstance_18() {
@@ -12219,32 +12605,32 @@ if (typeof Math.hypot === 'undefined') {
     var a = from - k * 3.141592653589793 / 2;
     // Inline function 'kotlin.math.cos' call
     var tmp$ret$0 = Math.cos(a);
-    this$0.gj_1[0] = cx + tmp$ret$0 * c;
+    this$0.nj_1[0] = cx + tmp$ret$0 * c;
     // Inline function 'kotlin.math.sin' call
     var tmp$ret$1 = Math.sin(a);
-    this$0.gj_1[1] = cy + tmp$ret$1 * c;
+    this$0.nj_1[1] = cy + tmp$ret$1 * c;
   }
   function Loom$honest$lambda(this$0) {
     return function (it) {
-      return it.hw_1 + _get_round__bsfapp(this$0) / _get_speed__bb4a6u(this$0) < this$0.cf_1;
+      return it.ax_1 + _get_round__bsfapp(this$0) / _get_speed__bb4a6u(this$0) < this$0.ef_1;
     };
   }
   function play$go(started, this$0, $tape, q, from) {
     // Inline function 'kotlin.collections.plusAssign' call
-    var element = q.vu_1;
+    var element = q.fv_1;
     started.f(element);
-    var tmp0 = this$0.cf_1 + 0.2;
+    var tmp0 = this$0.ef_1 + 0.2;
     // Inline function 'kotlin.math.max' call
-    var b = this$0.ki_1 + this$0.cj_1 * 1.1 / this$0.pi_1 / _get_speed__bb4a6u(this$0);
+    var b = this$0.mi_1 + this$0.ej_1 * 1.1 / this$0.ri_1 / _get_speed__bb4a6u(this$0);
     var start = Math.max(tmp0, b);
-    var tmp0_0 = this$0.ji_1;
+    var tmp0_0 = this$0.li_1;
     var tmp$ret$2;
     $l$block: {
       // Inline function 'kotlin.collections.firstOrNull' call
       var _iterator__ex2g4s = tmp0_0.g();
       while (_iterator__ex2g4s.h()) {
         var element_0 = _iterator__ex2g4s.i();
-        if (element_0.dw_1 === q && element_0.cw_1 === 5) {
+        if (element_0.ww_1 === q && element_0.vw_1 === 5) {
           tmp$ret$2 = element_0;
           break $l$block;
         }
@@ -12256,65 +12642,65 @@ if (typeof Math.hypot === 'undefined') {
       null;
     else {
       // Inline function 'kotlin.let' call
-      this$0.ji_1.u3(tmp0_safe_receiver);
-      this$0.hi_1[tmp0_safe_receiver.ew_1] = tmp0_safe_receiver.bw_1 + 0.1;
+      this$0.li_1.u3(tmp0_safe_receiver);
+      this$0.ji_1[tmp0_safe_receiver.xw_1] = tmp0_safe_receiver.uw_1 + 0.1;
       var tmp0_1 = start;
       // Inline function 'kotlin.math.max' call
-      var b_0 = tmp0_safe_receiver.bw_1 + 0.05;
+      var b_0 = tmp0_safe_receiver.uw_1 + 0.05;
       start = Math.max(tmp0_1, b_0);
     }
     var i = from;
     while (i < $tape.pb_1) {
-      if ($tape.ob_1[i] === 1 && $tape.ob_1[i + 1 | 0] === q.vu_1) {
+      if ($tape.ob_1[i] === 1 && $tape.ob_1[i + 1 | 0] === q.fv_1) {
         var u = way_0(this$0, $tape.ob_1[i + 3 | 0]) / _get_speed__bb4a6u(this$0);
         var tmp2 = $tape.ob_1[i + 2 | 0];
         // Inline function 'com.thanhdesign.yarnsortscarf.game.Loom.outer' call
         var station = $tape.ob_1[i + 3 | 0];
-        var c = tmp2 % this$0.di_1 | 0;
-        var r = tmp2 / this$0.di_1 | 0;
-        if (station < this$0.di_1) {
+        var c = tmp2 % this$0.fi_1 | 0;
+        var r = tmp2 / this$0.fi_1 | 0;
+        if (station < this$0.fi_1) {
           var inductionVariable = 0;
           if (inductionVariable < r)
             do {
               var k = inductionVariable;
               inductionVariable = inductionVariable + 1 | 0;
-              var it = imul(k, this$0.di_1) + c | 0;
-              if (this$0.gi_1[it] < 1.0E9) {
+              var it = imul(k, this$0.fi_1) + c | 0;
+              if (this$0.ii_1[it] < 1.0E9) {
                 var tmp0_2 = start;
                 // Inline function 'kotlin.math.max' call
-                var b_1 = this$0.gi_1[it] + 0.02 - u;
+                var b_1 = this$0.ii_1[it] + 0.02 - u;
                 start = Math.max(tmp0_2, b_1);
               }
             }
              while (inductionVariable < r);
-        } else if (station < (this$0.di_1 + this$0.ei_1 | 0)) {
+        } else if (station < (this$0.fi_1 + this$0.gi_1 | 0)) {
           var inductionVariable_0 = c + 1 | 0;
-          var last = this$0.di_1;
+          var last = this$0.fi_1;
           if (inductionVariable_0 < last)
             do {
               var k_0 = inductionVariable_0;
               inductionVariable_0 = inductionVariable_0 + 1 | 0;
-              var it_0 = imul(r, this$0.di_1) + k_0 | 0;
-              if (this$0.gi_1[it_0] < 1.0E9) {
+              var it_0 = imul(r, this$0.fi_1) + k_0 | 0;
+              if (this$0.ii_1[it_0] < 1.0E9) {
                 var tmp0_3 = start;
                 // Inline function 'kotlin.math.max' call
-                var b_2 = this$0.gi_1[it_0] + 0.02 - u;
+                var b_2 = this$0.ii_1[it_0] + 0.02 - u;
                 start = Math.max(tmp0_3, b_2);
               }
             }
              while (inductionVariable_0 < last);
-        } else if (station < (imul(2, this$0.di_1) + this$0.ei_1 | 0)) {
+        } else if (station < (imul(2, this$0.fi_1) + this$0.gi_1 | 0)) {
           var inductionVariable_1 = r + 1 | 0;
-          var last_0 = this$0.ei_1;
+          var last_0 = this$0.gi_1;
           if (inductionVariable_1 < last_0)
             do {
               var k_1 = inductionVariable_1;
               inductionVariable_1 = inductionVariable_1 + 1 | 0;
-              var it_1 = imul(k_1, this$0.di_1) + c | 0;
-              if (this$0.gi_1[it_1] < 1.0E9) {
+              var it_1 = imul(k_1, this$0.fi_1) + c | 0;
+              if (this$0.ii_1[it_1] < 1.0E9) {
                 var tmp0_4 = start;
                 // Inline function 'kotlin.math.max' call
-                var b_3 = this$0.gi_1[it_1] + 0.02 - u;
+                var b_3 = this$0.ii_1[it_1] + 0.02 - u;
                 start = Math.max(tmp0_4, b_3);
               }
             }
@@ -12325,11 +12711,11 @@ if (typeof Math.hypot === 'undefined') {
             do {
               var k_2 = inductionVariable_2;
               inductionVariable_2 = inductionVariable_2 + 1 | 0;
-              var it_2 = imul(r, this$0.di_1) + k_2 | 0;
-              if (this$0.gi_1[it_2] < 1.0E9) {
+              var it_2 = imul(r, this$0.fi_1) + k_2 | 0;
+              if (this$0.ii_1[it_2] < 1.0E9) {
                 var tmp0_5 = start;
                 // Inline function 'kotlin.math.max' call
-                var b_4 = this$0.gi_1[it_2] + 0.02 - u;
+                var b_4 = this$0.ii_1[it_2] + 0.02 - u;
                 start = Math.max(tmp0_5, b_4);
               }
             }
@@ -12339,20 +12725,20 @@ if (typeof Math.hypot === 'undefined') {
       i = i + 4 | 0;
     }
     start = honest(this$0, q, $tape, from, start);
-    this$0.ki_1 = start;
-    q.vv_1 = start;
-    q.xu_1 = At_FLY_getInstance();
-    q.gv_1 = q.yu_1;
-    q.hv_1 = q.zu_1;
-    q.iv_1 = this$0.cf_1;
-    q.jv_1 = start;
-    if (q.kv_1 >= 0) {
-      this$0.hi_1[q.kv_1] = this$0.cf_1 + 0.1;
-      q.kv_1 = -1;
+    this$0.mi_1 = start;
+    q.ow_1 = start;
+    q.hv_1 = At_FLY_getInstance();
+    q.qv_1 = q.iv_1;
+    q.rv_1 = q.jv_1;
+    q.sv_1 = this$0.ef_1;
+    q.tv_1 = start;
+    if (q.uv_1 >= 0) {
+      this$0.ji_1[q.uv_1] = this$0.ef_1 + 0.1;
+      q.uv_1 = -1;
     }
-    q.wv_1 = -1;
-    q.xv_1 = -1.0;
-    this$0.bf_1.mw(Cue_SEND_getInstance(), q.yu_1, q.zu_1, q.bv_1);
+    q.pw_1 = -1;
+    q.qw_1 = -1.0;
+    this$0.df_1.jx(Cue_SEND_getInstance(), q.iv_1, q.jv_1, q.lv_1);
     return start;
   }
   function At_LANE_getInstance() {
@@ -12377,16 +12763,16 @@ if (typeof Math.hypot === 'undefined') {
   }
   function Loom(s, stripes) {
     Show.call(this, s, stripes);
-    this.ai_1 = s;
-    this.bi_1 = this.ai_1.ab_1;
+    this.ci_1 = s;
+    this.di_1 = this.ci_1.ab_1;
     var tmp = this;
-    var tmp_0 = this.ai_1;
-    tmp.ci_1 = tmp_0 instanceof Belt ? tmp_0 : null;
-    this.di_1 = this.bi_1.wb_1;
-    this.ei_1 = this.bi_1.xb_1;
+    var tmp_0 = this.ci_1;
+    tmp.ei_1 = tmp_0 instanceof Belt ? tmp_0 : null;
+    this.fi_1 = this.di_1.wb_1;
+    this.gi_1 = this.di_1.xb_1;
     var tmp_1 = this;
     // Inline function 'kotlin.collections.mapIndexed' call
-    var this_0 = this.bi_1.zb_1;
+    var this_0 = this.di_1.zb_1;
     // Inline function 'kotlin.collections.mapIndexedTo' call
     var destination = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_0, 10));
     var index = 0;
@@ -12419,40 +12805,40 @@ if (typeof Math.hypot === 'undefined') {
     var _iterator__ex2g4s_1 = this_1.g();
     while (_iterator__ex2g4s_1.h()) {
       var element = _iterator__ex2g4s_1.i();
-      var tmp$ret$8 = element.vu_1;
+      var tmp$ret$8 = element.fv_1;
       destination_1.n3(tmp$ret$8, element);
     }
-    tmp_1.fi_1 = destination_1;
+    tmp_1.hi_1 = destination_1;
     var tmp_2 = this;
     var tmp_3 = 0;
-    var tmp_4 = imul(this.di_1, this.ei_1);
+    var tmp_4 = imul(this.fi_1, this.gi_1);
     var tmp_5 = new Float32Array(tmp_4);
     while (tmp_3 < tmp_4) {
       var tmp_6 = tmp_3;
-      tmp_5[tmp_6] = this.ai_1.cc(tmp_6) ? 1.0E9 : -9.0;
+      tmp_5[tmp_6] = this.ci_1.cc(tmp_6) ? 1.0E9 : -9.0;
       tmp_3 = tmp_3 + 1 | 0;
     }
-    tmp_2.gi_1 = tmp_5;
-    this.hi_1 = new Float32Array(9);
+    tmp_2.ii_1 = tmp_5;
+    this.ji_1 = new Float32Array(9);
     var tmp_7 = this;
     var tmp_8 = 0;
-    var tmp_9 = this.bi_1.zb_1.k();
+    var tmp_9 = this.di_1.zb_1.k();
     var tmp_10 = new Float32Array(tmp_9);
     while (tmp_8 < tmp_9) {
       var tmp_11 = tmp_8;
-      tmp_10[tmp_11] = this.ai_1.bb_1[tmp_11];
+      tmp_10[tmp_11] = this.ci_1.bb_1[tmp_11];
       tmp_8 = tmp_8 + 1 | 0;
     }
-    tmp_7.ii_1 = tmp_10;
-    this.ji_1 = ArrayList_init_$Create$();
-    this.ki_1 = -9.0;
-    this.li_1 = this.ai_1.nb_1;
+    tmp_7.ki_1 = tmp_10;
+    this.li_1 = ArrayList_init_$Create$();
     this.mi_1 = -9.0;
-    this.ni_1 = -1;
+    this.ni_1 = this.ci_1.nb_1;
+    this.oi_1 = -9.0;
+    this.pi_1 = -1;
     var tmp_12 = this;
     // Inline function 'kotlin.collections.sumOf' call
     var sum = 0;
-    var _iterator__ex2g4s_2 = this.bi_1.zb_1.g();
+    var _iterator__ex2g4s_2 = this.di_1.zb_1.g();
     while (_iterator__ex2g4s_2.h()) {
       var element_0 = _iterator__ex2g4s_2.i();
       var tmp_13 = sum;
@@ -12466,170 +12852,175 @@ if (typeof Math.hypot === 'undefined') {
       }
       sum = tmp_13 + sum_0 | 0;
     }
-    tmp_12.oi_1 = sum;
-    this.pi_1 = 1.0;
-    this.qi_1 = 0.0;
-    this.ri_1 = 0.0;
-    this.si_1 = 1.0;
+    tmp_12.qi_1 = sum;
+    this.ri_1 = 1.0;
+    this.si_1 = 0.0;
     this.ti_1 = 0.0;
-    this.ui_1 = 0.0;
-    this.vi_1 = 1.0;
+    this.ui_1 = 1.0;
+    this.vi_1 = 0.0;
     this.wi_1 = 0.0;
-    this.xi_1 = 0.0;
-    this.yi_1 = 1.0;
-    this.zi_1 = 1.0;
-    this.aj_1 = 3;
-    this.bj_1 = 0.0;
-    this.cj_1 = 1.0;
+    this.xi_1 = 1.0;
+    this.yi_1 = 0.0;
+    this.zi_1 = 0.0;
+    this.aj_1 = 1.0;
+    this.bj_1 = 1.0;
+    this.cj_1 = 3;
     this.dj_1 = 0.0;
-    this.ej_1 = 0.0;
-    this.fj_1 = 0;
-    var _iterator__ex2g4s_4 = this.fi_1.s1().g();
+    this.ej_1 = 1.0;
+    this.fj_1 = 0.0;
+    this.gj_1 = 0.0;
+    this.hj_1 = 0;
+    this.ij_1 = 0.0;
+    this.jj_1 = 0.0;
+    this.kj_1 = new Float32Array(2);
+    this.lj_1 = new Float32Array(imul(this.fi_1, this.gi_1));
+    this.mj_1 = new Float32Array(imul(this.fi_1, this.gi_1));
+    var _iterator__ex2g4s_4 = this.hi_1.s1().g();
     while (_iterator__ex2g4s_4.h()) {
       var q = _iterator__ex2g4s_4.i();
-      var _destruct__k2r9zo = where(this, q.vu_1);
+      var _destruct__k2r9zo = where(this, q.fv_1);
       var l_0 = _destruct__k2r9zo.t9();
       var k = _destruct__k2r9zo.u9();
       if (k < 0 || l_0 < 0)
-        q.xu_1 = At_GONE_getInstance();
+        q.hv_1 = At_GONE_getInstance();
       if (k === 0) {
-        q.nv_1 = true;
+        q.xv_1 = true;
       }
-      q.ov_1 = true;
+      q.yv_1 = true;
     }
     var inductionVariable = 0;
-    var last = this.ai_1.fb_1;
+    var last = this.ci_1.fb_1;
     if (inductionVariable < last)
       do {
         var i_0 = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
-        if (this.ai_1.hb_1[i_0] >= 0) {
-          var q_0 = getValue(this.fi_1, this.ai_1.hb_1[i_0]);
-          q_0.xu_1 = At_SLOT_getInstance();
-          q_0.kv_1 = i_0;
-          q_0.nv_1 = true;
-          q_0.bv_1 = this.ai_1.ib_1[i_0];
-          q_0.cv_1 = this.ai_1.jb_1[i_0];
-          q_0.dv_1 = this.ai_1.kb_1[i_0];
-          q_0.ev_1 = this.ai_1.lb_1[i_0];
+        if (this.ci_1.hb_1[i_0] >= 0) {
+          var q_0 = getValue(this.hi_1, this.ci_1.hb_1[i_0]);
+          q_0.hv_1 = At_SLOT_getInstance();
+          q_0.uv_1 = i_0;
+          q_0.xv_1 = true;
+          q_0.lv_1 = this.ci_1.ib_1[i_0];
+          q_0.mv_1 = this.ci_1.jb_1[i_0];
+          q_0.nv_1 = this.ci_1.kb_1[i_0];
+          q_0.ov_1 = this.ci_1.lb_1[i_0];
           var tmp_15 = q_0;
-          var tmp0 = q_0.fv_1;
+          var tmp0 = q_0.pv_1;
           // Inline function 'kotlin.math.max' call
-          var b = q_0.cv_1 + q_0.ev_1 | 0;
-          tmp_15.fv_1 = Math.max(tmp0, b);
+          var b = q_0.mv_1 + q_0.ov_1 | 0;
+          tmp_15.pv_1 = Math.max(tmp0, b);
         }
       }
        while (inductionVariable < last);
-    this.gj_1 = new Float32Array(2);
-    this.hj_1 = ArrayList_init_$Create$();
+    this.nj_1 = new Float32Array(2);
+    this.oj_1 = ArrayList_init_$Create$();
   }
-  protoOf(Loom).nw = function () {
-    return this.oi_1;
+  protoOf(Loom).kx = function () {
+    return this.qi_1;
   };
-  protoOf(Loom).ow = function () {
-    var ww = this.kf_1 - this.if_1;
-    var hh = this.lf_1 - this.jf_1;
-    var lanes = this.bi_1.zb_1.k();
+  protoOf(Loom).lx = function () {
+    var ww = this.mf_1 - this.kf_1;
+    var hh = this.nf_1 - this.lf_1;
+    var lanes = this.di_1.zb_1.k();
     var spots = _get_cells__j1rckg(this);
-    this.fj_1 = spots;
-    var sideRoom = this.ci_1 == null ? 0.0 : 1.0;
-    var right = this.qw() ? this.if_1 + ww * this.pw() : this.kf_1;
+    this.hj_1 = spots;
+    var sideRoom = this.ei_1 == null ? 0.0 : 1.0;
+    var right = this.nx() ? this.kf_1 + ww * this.mx() : this.mf_1;
     // Inline function 'kotlin.math.min' call
     var gap = Math.min(ww, hh) * 0.02;
-    if (this.qw()) {
-      var rw = this.kf_1 - right;
+    if (this.nx()) {
+      var rw = this.mf_1 - right;
       var tmp = this;
       var tmp0 = rw * 0.97 / spots;
       // Inline function 'kotlin.math.min' call
       var b = hh * 0.2;
-      tmp.si_1 = Math.min(tmp0, b);
+      tmp.ui_1 = Math.min(tmp0, b);
       var tmp_0 = this;
       var tmp0_0 = rw * 0.97 / lanes;
       // Inline function 'kotlin.math.min' call
       var b_0 = hh * 0.24;
-      tmp_0.vi_1 = Math.min(tmp0_0, b_0);
+      tmp_0.xi_1 = Math.min(tmp0_0, b_0);
     } else {
       var tmp_1 = this;
       var tmp0_1 = ww * 0.97 / spots;
       // Inline function 'kotlin.math.min' call
       var b_1 = hh * 0.115;
-      tmp_1.si_1 = Math.min(tmp0_1, b_1);
+      tmp_1.ui_1 = Math.min(tmp0_1, b_1);
       var tmp_2 = this;
       var tmp0_2 = ww * 0.97 / lanes;
       // Inline function 'kotlin.math.min' call
       var b_2 = hh * 0.15;
-      tmp_2.vi_1 = Math.min(tmp0_2, b_2);
+      tmp_2.xi_1 = Math.min(tmp0_2, b_2);
     }
     var tmp_3 = this;
-    var tmp0_3 = this.vi_1 * 0.84;
+    var tmp0_3 = this.xi_1 * 0.84;
     // Inline function 'kotlin.math.min' call
-    var b_3 = this.si_1 * 1.02;
-    tmp_3.yi_1 = Math.min(tmp0_3, b_3);
-    this.zi_1 = this.yi_1 * 0.84;
-    this.cj_1 = this.yi_1 * (this.qw() ? 0.66 : 0.74);
-    var lanesH = this.qw() ? hh - this.si_1 * 1.45 - gap * 3 : hh * (this.ci_1 == null ? 0.285 : 0.25);
+    var b_3 = this.ui_1 * 1.02;
+    tmp_3.aj_1 = Math.min(tmp0_3, b_3);
+    this.bj_1 = this.aj_1 * 0.84;
+    this.ej_1 = this.aj_1 * (this.nx() ? 0.66 : 0.74);
+    var lanesH = this.nx() ? hh - this.ui_1 * 1.45 - gap * 3 : hh * (this.ei_1 == null ? 0.285 : 0.25);
     var tmp_4 = this;
     // Inline function 'kotlin.math.max' call
-    var b_4 = numberToInt((lanesH - this.yi_1 * 0.2) / this.zi_1);
+    var b_4 = numberToInt((lanesH - this.aj_1 * 0.2) / this.bj_1);
     var tmp$ret$6 = Math.max(1, b_4);
-    tmp_4.aj_1 = coerceAtMost(tmp$ret$6, 6);
-    var mid = this.qw() ? (right + this.kf_1) / 2 : (this.if_1 + this.kf_1) / 2;
+    tmp_4.cj_1 = coerceAtMost(tmp$ret$6, 6);
+    var mid = this.nx() ? (right + this.mf_1) / 2 : (this.kf_1 + this.mf_1) / 2;
     var top;
     var pw;
     var ph;
-    var rod = this.ci_1 == null ? 0.9 : 0.0;
-    if (this.qw()) {
-      this.ui_1 = this.jf_1 + gap + this.si_1 * 0.52;
-      this.xi_1 = this.ui_1 + this.si_1 * 0.95 + gap;
-      this.ej_1 = this.lf_1;
-      top = this.jf_1;
-      pw = right - this.if_1 - gap * 3;
+    var rod = this.ei_1 == null ? 0.9 : 0.0;
+    if (this.nx()) {
+      this.wi_1 = this.lf_1 + gap + this.ui_1 * 0.52;
+      this.zi_1 = this.wi_1 + this.ui_1 * 0.95 + gap;
+      this.gj_1 = this.nf_1;
+      top = this.lf_1;
+      pw = right - this.kf_1 - gap * 3;
       ph = hh;
     } else {
-      this.xi_1 = this.lf_1 - lanesH;
-      this.ej_1 = this.lf_1;
-      this.ui_1 = this.xi_1 - this.si_1 * 0.86;
-      top = this.jf_1;
+      this.zi_1 = this.nf_1 - lanesH;
+      this.gj_1 = this.nf_1;
+      this.wi_1 = this.zi_1 - this.ui_1 * 0.86;
+      top = this.lf_1;
       pw = ww;
-      ph = this.ui_1 - this.si_1 * 0.56 - this.jf_1 - gap;
+      ph = this.wi_1 - this.ui_1 * 0.56 - this.lf_1 - gap;
     }
-    this.dj_1 = this.ui_1 + this.si_1 * 0.64;
-    this.ti_1 = mid - (spots - 1 | 0) * this.si_1 / 2;
-    this.wi_1 = mid - (lanes - 1 | 0) * this.vi_1 / 2;
-    var edge = sideRoom * this.cj_1 * 2.1;
+    this.fj_1 = this.wi_1 + this.ui_1 * 0.64;
+    this.vi_1 = mid - (spots - 1 | 0) * this.ui_1 / 2;
+    this.yi_1 = mid - (lanes - 1 | 0) * this.xi_1 / 2;
+    var edge = sideRoom * this.ej_1 * 2.1;
     var tmp_5 = this;
-    var tmp0_4 = this.ci_1 == null ? pw / (this.di_1 + 3.7) : (pw * 0.96 - edge) / this.di_1;
+    var tmp0_4 = this.ei_1 == null ? pw / (this.fi_1 + 3.7) : (pw * 0.96 - edge) / this.fi_1;
     // Inline function 'kotlin.math.min' call
-    var b_5 = (ph * 0.97 - edge) / (this.ei_1 + rod + 0.3);
-    tmp_5.pi_1 = Math.min(tmp0_4, b_5);
-    this.bj_1 = this.cj_1 * 0.56 + this.pi_1 * 0.1;
-    var cx = this.qw() ? (this.if_1 + right) / 2 - gap : mid;
-    this.qi_1 = cx - this.di_1 * this.pi_1 / 2;
-    this.ri_1 = top + (ph - (this.ei_1 + rod) * this.pi_1) / 2 + rod * this.pi_1 + this.ei_1 * this.pi_1;
-    var _iterator__ex2g4s = this.fi_1.s1().g();
+    var b_5 = (ph * 0.97 - edge) / (this.gi_1 + rod + 0.3);
+    tmp_5.ri_1 = Math.min(tmp0_4, b_5);
+    this.dj_1 = this.ej_1 * 0.56 + this.ri_1 * 0.1;
+    var cx = this.nx() ? (this.kf_1 + right) / 2 - gap : mid;
+    this.si_1 = cx - this.fi_1 * this.ri_1 / 2;
+    this.ti_1 = top + (ph - (this.gi_1 + rod) * this.ri_1) / 2 + rod * this.ri_1 + this.gi_1 * this.ri_1;
+    var _iterator__ex2g4s = this.hi_1.s1().g();
     while (_iterator__ex2g4s.h()) {
       var q = _iterator__ex2g4s.i();
-      if (q.xu_1.equals(At_LANE_getInstance())) {
-        var _destruct__k2r9zo = where(this, q.vu_1);
+      if (q.hv_1.equals(At_LANE_getInstance())) {
+        var _destruct__k2r9zo = where(this, q.fv_1);
         var l = _destruct__k2r9zo.t9();
         var k = _destruct__k2r9zo.u9();
         if (l >= 0) {
-          q.yu_1 = lx(this, l);
-          q.zu_1 = ly(this, k);
+          q.iv_1 = lx(this, l);
+          q.jv_1 = ly(this, k);
         }
-      } else if (q.xu_1.equals(At_SLOT_getInstance())) {
-        q.yu_1 = sx(this, q.kv_1);
-        q.zu_1 = this.ui_1;
+      } else if (q.hv_1.equals(At_SLOT_getInstance())) {
+        q.iv_1 = sx(this, q.uv_1);
+        q.jv_1 = this.wi_1;
       }
     }
   };
-  protoOf(Loom).ij = function (tape) {
-    if (!(this.fj_1 === _get_cells__j1rckg(this))) {
-      this.ow();
+  protoOf(Loom).pj = function (tape) {
+    if (!(this.hj_1 === _get_cells__j1rckg(this))) {
+      this.lx();
     }
-    var tmp0_safe_receiver = lastOrNull_0(this.ji_1);
-    var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.bw_1;
-    var busy = (tmp1_elvis_lhs == null ? this.cf_1 : tmp1_elvis_lhs) - this.cf_1;
+    var tmp0_safe_receiver = lastOrNull_0(this.li_1);
+    var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.uw_1;
+    var busy = (tmp1_elvis_lhs == null ? this.ef_1 : tmp1_elvis_lhs) - this.ef_1;
     // Inline function 'kotlin.math.max' call
     var b = busy - 0.8;
     var pace = 0.05 / (1 + Math.max(0.0, b) * 0.7);
@@ -12637,42 +13028,42 @@ if (typeof Math.hypot === 'undefined') {
     var i = 0;
     while (i < tape.pb_1) {
       var d = tape.ob_1;
-      var q = d[i + 1 | 0] >= 0 ? this.fi_1.r1(d[i + 1 | 0]) : null;
+      var q = d[i + 1 | 0] >= 0 ? this.hi_1.r1(d[i + 1 | 0]) : null;
       var b_0 = d[i + 2 | 0];
       var c = d[i + 3 | 0];
       switch (d[i]) {
         case 0:
-          ensureNotNull(q).nv_1 = true;
-          if (!(this.ci_1 == null))
+          ensureNotNull(q).xv_1 = true;
+          if (!(this.ei_1 == null))
             play$go(started, this, tape, q, i);
           else {
-            var tmp0 = this.cf_1 + 0.24;
+            var tmp0 = this.ef_1 + 0.24;
             // Inline function 'kotlin.math.max' call
-            var b_1 = this.hi_1[b_0] + 0.05;
+            var b_1 = this.ji_1[b_0] + 0.05;
             var land = Math.max(tmp0, b_1);
-            q.aw(b_0, this.cf_1, land);
-            q.uv_1 = land;
-            this.hi_1[b_0] = 1.0E9;
-            this.bf_1.mw(Cue_SEND_getInstance(), q.yu_1, q.zu_1, q.bv_1);
+            q.tw(b_0, this.ef_1, land);
+            q.nw_1 = land;
+            this.ji_1[b_0] = 1.0E9;
+            this.df_1.jx(Cue_SEND_getInstance(), q.iv_1, q.jv_1, q.lv_1);
           }
 
           break;
         case 1:
-          if (!(this.ci_1 == null)) {
-            if (!started.l1(ensureNotNull(q).vu_1)) {
+          if (!(this.ei_1 == null)) {
+            if (!started.l1(ensureNotNull(q).fv_1)) {
               play$go(started, this, tape, q, i);
             }
-            var at = q.vv_1 + way_0(this, c) / _get_speed__bb4a6u(this);
-            this.gi_1[b_0] = at;
+            var at = q.ow_1 + way_0(this, c) / _get_speed__bb4a6u(this);
+            this.ii_1[b_0] = at;
             plan(this, at, 1, q, b_0);
-            q.uv_1 = at;
+            q.nw_1 = at;
           } else {
-            var under = b_0 - this.di_1 | 0;
-            var tmp0_0 = ensureNotNull(q).uv_1 + pace;
+            var under = b_0 - this.fi_1 | 0;
+            var tmp0_0 = ensureNotNull(q).nw_1 + pace;
             var tmp;
             if (under >= 0) {
               // Inline function 'kotlin.let' call
-              var it = this.gi_1[under];
+              var it = this.ii_1[under];
               tmp = it < 1.0E9 ? it + 0.03 : 0.0;
             } else {
               tmp = 0.0;
@@ -12680,57 +13071,57 @@ if (typeof Math.hypot === 'undefined') {
             // Inline function 'kotlin.math.max' call
             var b_2 = tmp;
             var at_0 = Math.max(tmp0_0, b_2);
-            this.gi_1[b_0] = at_0;
+            this.ii_1[b_0] = at_0;
             plan(this, at_0, 1, q, b_0);
-            q.uv_1 = at_0;
+            q.nw_1 = at_0;
           }
 
           break;
         case 2:
-          plan(this, ensureNotNull(q).uv_1 + 0.001, 2, q);
+          plan(this, ensureNotNull(q).nw_1 + 0.001, 2, q);
           break;
         case 3:
-          var at_1 = ensureNotNull(q).uv_1 + (this.ci_1 == null ? 0.1 : 0.03);
+          var at_1 = ensureNotNull(q).nw_1 + (this.ei_1 == null ? 0.1 : 0.03);
           plan(this, at_1, 3, q, 0, c);
-          if (this.ci_1 == null) {
-            this.hi_1[b_0] = at_1 + 0.12;
+          if (this.ei_1 == null) {
+            this.ji_1[b_0] = at_1 + 0.12;
           }
 
           break;
         case 5:
-          if (!started.l1(ensureNotNull(q).vu_1)) {
+          if (!started.l1(ensureNotNull(q).fv_1)) {
             play$go(started, this, tape, q, i);
           }
 
-          var at_2 = q.vv_1 + _get_round__bsfapp(this) / _get_speed__bb4a6u(this);
+          var at_2 = q.ow_1 + _get_round__bsfapp(this) / _get_speed__bb4a6u(this);
           var tmp_0 = q;
           var tmp0_1 = at_2 + 0.24;
           // Inline function 'kotlin.math.max' call
 
-          var b_3 = this.hi_1[b_0] + 0.05;
-          tmp_0.uv_1 = Math.max(tmp0_1, b_3);
-          plan(this, at_2, 5, q, b_0, VOID, q.uv_1);
-          this.hi_1[b_0] = 1.0E9;
+          var b_3 = this.ji_1[b_0] + 0.05;
+          tmp_0.nw_1 = Math.max(tmp0_1, b_3);
+          plan(this, at_2, 5, q, b_0, VOID, q.nw_1);
+          this.ji_1[b_0] = 1.0E9;
           break;
         case 4:
-          var x = getValue(this.fi_1, b_0);
-          var y = getValue(this.fi_1, c);
-          var tmp0_2 = ensureNotNull(q).uv_1;
-          var tmp0_3 = x.uv_1;
+          var x = getValue(this.hi_1, b_0);
+          var y = getValue(this.hi_1, c);
+          var tmp0_2 = ensureNotNull(q).nw_1;
+          var tmp0_3 = x.nw_1;
           // Inline function 'kotlin.math.max' call
 
-          var b_4 = y.uv_1;
+          var b_4 = y.nw_1;
           // Inline function 'kotlin.math.max' call
 
           var b_5 = Math.max(tmp0_3, b_4);
           var at_3 = Math.max(tmp0_2, b_5) + 0.06;
           plan(this, at_3, 4, q, b_0, c);
-          q.uv_1 = at_3 + 0.3;
+          q.nw_1 = at_3 + 0.3;
           var _iterator__ex2g4s = listOf_0([x, y]).g();
           while (_iterator__ex2g4s.h()) {
             var z = _iterator__ex2g4s.i();
             if (slotOf(this, z) >= 0) {
-              this.hi_1[slotOf(this, z)] = at_3 + 0.16;
+              this.ji_1[slotOf(this, z)] = at_3 + 0.16;
             }
           }
 
@@ -12738,29 +13129,29 @@ if (typeof Math.hypot === 'undefined') {
       }
       i = i + 4 | 0;
     }
-    if (!(this.ai_1.nb_1 === this.li_1)) {
-      this.li_1 = this.ai_1.nb_1;
+    if (!(this.ci_1.nb_1 === this.ni_1)) {
+      this.ni_1 = this.ci_1.nb_1;
       var inductionVariable = 0;
-      var last = this.ai_1.cb_1.length - 1 | 0;
+      var last = this.ci_1.cb_1.length - 1 | 0;
       if (inductionVariable <= last)
         do {
           var l = inductionVariable;
           inductionVariable = inductionVariable + 1 | 0;
-          var inductionVariable_0 = this.ai_1.bb_1[l];
-          var last_0 = this.ai_1.cb_1[l].length;
+          var inductionVariable_0 = this.ci_1.bb_1[l];
+          var last_0 = this.ci_1.cb_1[l].length;
           if (inductionVariable_0 < last_0)
             do {
               var k = inductionVariable_0;
               inductionVariable_0 = inductionVariable_0 + 1 | 0;
-              var id = this.ai_1.cb_1[l][k];
-              var q_0 = getValue(this.fi_1, id);
-              var x_0 = q_0.wu_1.zc_1;
-              if (x_0 > 0 && (k - this.ai_1.bb_1[l] | 0) < this.aj_1) {
-                if (x_0 === this.ai_1.nb_1) {
-                  q_0.mv_1 = 1.0;
-                  this.bf_1.mw(Cue_THAW_getInstance(), q_0.yu_1, q_0.zu_1);
-                } else if (x_0 > this.ai_1.nb_1) {
-                  this.bf_1.mw(Cue_ICE_STEP_getInstance(), q_0.yu_1, q_0.zu_1);
+              var id = this.ci_1.cb_1[l][k];
+              var q_0 = getValue(this.hi_1, id);
+              var x_0 = q_0.gv_1.zc_1;
+              if (x_0 > 0 && (k - this.ci_1.bb_1[l] | 0) < this.cj_1) {
+                if (x_0 === this.ci_1.nb_1) {
+                  q_0.wv_1 = 1.0;
+                  this.df_1.jx(Cue_THAW_getInstance(), q_0.iv_1, q_0.jv_1);
+                } else if (x_0 > this.ci_1.nb_1) {
+                  this.df_1.jx(Cue_ICE_STEP_getInstance(), q_0.iv_1, q_0.jv_1);
                 }
               }
             }
@@ -12769,10 +13160,10 @@ if (typeof Math.hypot === 'undefined') {
          while (inductionVariable <= last);
     }
   };
-  protoOf(Loom).zk = function () {
+  protoOf(Loom).gl = function () {
     var tmp;
-    if (this.ji_1.q()) {
-      var tmp0 = this.fi_1.s1();
+    if (this.li_1.q()) {
+      var tmp0 = this.hi_1.s1();
       var tmp$ret$0;
       $l$block_0: {
         // Inline function 'kotlin.collections.none' call
@@ -12789,7 +13180,7 @@ if (typeof Math.hypot === 'undefined') {
         var _iterator__ex2g4s = tmp0.g();
         while (_iterator__ex2g4s.h()) {
           var element = _iterator__ex2g4s.i();
-          if (element.xu_1.equals(At_FLY_getInstance()) || element.xu_1.equals(At_RIDE_getInstance())) {
+          if (element.hv_1.equals(At_FLY_getInstance()) || element.hv_1.equals(At_RIDE_getInstance())) {
             tmp$ret$0 = false;
             break $l$block_0;
           }
@@ -12802,71 +13193,71 @@ if (typeof Math.hypot === 'undefined') {
     }
     return tmp;
   };
-  protoOf(Loom).lj = function (id) {
+  protoOf(Loom).sj = function (id) {
     // Inline function 'kotlin.let' call
     var destruct = where(this, id);
     var l = destruct.t9();
     var k = destruct.u9();
-    return l >= 0 && (0 <= k ? k < this.aj_1 : false);
+    return l >= 0 && (0 <= k ? k < this.cj_1 : false);
   };
-  protoOf(Loom).jm = function () {
-    if (!(this.fj_1 === _get_cells__j1rckg(this))) {
-      this.ow();
+  protoOf(Loom).rm = function () {
+    if (!(this.hj_1 === _get_cells__j1rckg(this))) {
+      this.lx();
     }
-    var _iterator__ex2g4s = this.fi_1.s1().g();
+    var _iterator__ex2g4s = this.hi_1.s1().g();
     while (_iterator__ex2g4s.h()) {
       var q = _iterator__ex2g4s.i();
-      if (q.xu_1.equals(At_LANE_getInstance()))
-        q.mv_1 = 1.0;
+      if (q.hv_1.equals(At_LANE_getInstance()))
+        q.wv_1 = 1.0;
     }
   };
-  protoOf(Loom).rw = function (dt) {
+  protoOf(Loom).ox = function (dt) {
     var inductionVariable = 0;
-    var last = this.ii_1.length - 1 | 0;
+    var last = this.ki_1.length - 1 | 0;
     if (inductionVariable <= last)
       do {
         var l = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
-        var tmp = this.ii_1[l];
-        var tmp_0 = this.ai_1.bb_1[l];
+        var tmp = this.ki_1[l];
+        var tmp_0 = this.ci_1.bb_1[l];
         // Inline function 'kotlin.math.exp' call
         var x = -dt * 15;
         var tmp$ret$0 = Math.exp(x);
-        this.ii_1[l] = mixed(tmp, tmp_0, 1 - tmp$ret$0);
+        this.ki_1[l] = mixed(tmp, tmp_0, 1 - tmp$ret$0);
       }
        while (inductionVariable <= last);
     var inductionVariable_0 = 0;
-    var last_0 = this.ai_1.cb_1.length - 1 | 0;
+    var last_0 = this.ci_1.cb_1.length - 1 | 0;
     if (inductionVariable_0 <= last_0)
       do {
         var l_0 = inductionVariable_0;
         inductionVariable_0 = inductionVariable_0 + 1 | 0;
-        var inductionVariable_1 = this.ai_1.bb_1[l_0];
-        var last_1 = this.ai_1.cb_1[l_0].length;
+        var inductionVariable_1 = this.ci_1.bb_1[l_0];
+        var last_1 = this.ci_1.cb_1[l_0].length;
         if (inductionVariable_1 < last_1)
           $l$loop: do {
             var k = inductionVariable_1;
             inductionVariable_1 = inductionVariable_1 + 1 | 0;
-            var q = getValue(this.fi_1, this.ai_1.cb_1[l_0][k]);
-            if (!q.xu_1.equals(At_LANE_getInstance()))
+            var q = getValue(this.hi_1, this.ci_1.cb_1[l_0][k]);
+            if (!q.hv_1.equals(At_LANE_getInstance()))
               continue $l$loop;
             // Inline function 'kotlin.math.exp' call
             var x_0 = -dt * 15;
             var e = 1 - Math.exp(x_0);
-            q.yu_1 = mixed(q.yu_1, lx(this, l_0), e);
-            q.zu_1 = mixed(q.zu_1, ly(this, k - this.ai_1.bb_1[l_0] | 0), e);
+            q.iv_1 = mixed(q.iv_1, lx(this, l_0), e);
+            q.jv_1 = mixed(q.jv_1, ly(this, k - this.ci_1.bb_1[l_0] | 0), e);
             var tmp_1;
-            if (k === this.ai_1.bb_1[l_0] && !q.nv_1) {
+            if (k === this.ci_1.bb_1[l_0] && !q.xv_1) {
               // Inline function 'kotlin.math.abs' call
-              var x_1 = q.zu_1 - ly(this, 0.0);
-              tmp_1 = Math.abs(x_1) < this.yi_1 * 0.3;
+              var x_1 = q.jv_1 - ly(this, 0.0);
+              tmp_1 = Math.abs(x_1) < this.aj_1 * 0.3;
             } else {
               tmp_1 = false;
             }
             if (tmp_1) {
-              q.nv_1 = true;
-              q.mv_1 = 1.0;
-              this.bf_1.mw(Cue_REVEAL_getInstance(), q.yu_1, q.zu_1, q.bv_1);
+              q.xv_1 = true;
+              q.wv_1 = 1.0;
+              this.df_1.jx(Cue_REVEAL_getInstance(), q.iv_1, q.jv_1, q.lv_1);
             }
           }
            while (inductionVariable_1 < last_1);
@@ -12875,199 +13266,242 @@ if (typeof Math.hypot === 'undefined') {
     $l$loop_0: while (true) {
       var tmp_2;
       // Inline function 'kotlin.collections.isNotEmpty' call
-      if (!this.ji_1.q()) {
-        tmp_2 = this.ji_1.j(0).bw_1 <= this.cf_1;
+      if (!this.li_1.q()) {
+        tmp_2 = this.li_1.j(0).uw_1 <= this.ef_1;
       } else {
         tmp_2 = false;
       }
       if (!tmp_2) {
         break $l$loop_0;
       }
-      var a = this.ji_1.o2(0);
-      var q_0 = ensureNotNull(a.dw_1);
-      switch (a.cw_1) {
+      var a = this.li_1.o2(0);
+      var q_0 = ensureNotNull(a.ww_1);
+      switch (a.vw_1) {
         case 1:
-          q_0.cv_1 = q_0.cv_1 - 1 | 0;
+          q_0.mv_1 = q_0.mv_1 - 1 | 0;
           var tmp_3 = q_0;
           // Inline function 'kotlin.math.max' call
 
-          var a_0 = q_0.fv_1;
-          tmp_3.fv_1 = Math.max(a_0, 1);
-          if (this.cf_1 > q_0.tv_1 + 0.15) {
-            q_0.rv_1 = cx(this, a.ew_1);
-            q_0.sv_1 = cy(this, a.ew_1);
+          var a_0 = q_0.pv_1;
+          tmp_3.pv_1 = Math.max(a_0, 1);
+          var c = this.di_1.yb_1[a.xw_1];
+          if (this.ef_1 >= q_0.dw_1) {
+            q_0.jw_1 = c;
+            q_0.kw_1 = c;
+          } else if (!(c === q_0.jw_1)) {
+            q_0.kw_1 = q_0.jw_1;
+            q_0.jw_1 = c;
+            q_0.lw_1 = this.ef_1;
           }
 
-          q_0.pv_1 = cx(this, a.ew_1);
-          q_0.qv_1 = cy(this, a.ew_1);
-          q_0.tv_1 = this.cf_1 + 0.16;
-          this.bf_1.sw(Cue_PULL_getInstance(), q_0.pv_1, q_0.qv_1, q_0.bv_1, 1 - q_0.cv_1 / q_0.fv_1);
+          var _unary__edvuaz = q_0.fw_1;
+          q_0.fw_1 = _unary__edvuaz + 1 | 0;
+          q_0.ew_1[_unary__edvuaz & 15] = a.xw_1;
+          q_0.gw_1 = this.ef_1;
+          q_0.zv_1 = cx(this, a.xw_1) + swing(this, a.xw_1);
+          q_0.aw_1 = cy(this, a.xw_1);
+          q_0.dw_1 = this.ef_1 + _get_hold__d7qa98(this);
+          if (this.ei_1 == null)
+            this.jj_1 = this.jj_1 + coerceIn_0((q_0.iv_1 - q_0.zv_1) / (this.fi_1 * this.ri_1), -1.0, 1.0) * 0.3;
+          this.df_1.px(Cue_PULL_getInstance(), q_0.zv_1, q_0.aw_1, q_0.lv_1, 1 - q_0.mv_1 / q_0.pv_1);
           break;
         case 2:
-          stripe(this, q_0.bv_1);
-          q_0.bv_1 = q_0.dv_1;
-          q_0.cv_1 = q_0.ev_1;
-          q_0.dv_1 = -1;
-          q_0.ev_1 = 0;
-          q_0.mv_1 = 0.7;
+          stripe(this, q_0.lv_1);
+          q_0.lv_1 = q_0.nv_1;
+          q_0.mv_1 = q_0.ov_1;
+          q_0.nv_1 = -1;
+          q_0.ov_1 = 0;
+          q_0.wv_1 = 0.7;
           break;
         case 3:
-          stripe(this, a.fw_1);
-          q_0.xv_1 = this.cf_1;
-          q_0.mv_1 = 1.0;
-          q_0.cv_1 = 0;
-          this.bf_1.mw(Cue_DONE_getInstance(), q_0.yu_1, q_0.zu_1, a.fw_1);
+          stripe(this, a.yw_1);
+          q_0.qw_1 = this.ef_1;
+          q_0.wv_1 = 1.0;
+          q_0.mv_1 = 0;
+          this.df_1.jx(Cue_DONE_getInstance(), q_0.iv_1, q_0.jv_1, a.yw_1);
           break;
         case 5:
-          var tmp_4 = this.cf_1;
-          var tmp0 = this.cf_1 + 0.24;
+          var tmp_4 = this.ef_1;
+          var tmp0 = this.ef_1 + 0.24;
           // Inline function 'kotlin.math.max' call
 
-          var b = a.gw_1;
+          var b = a.zw_1;
           var tmp$ret$5 = Math.max(tmp0, b);
-          q_0.aw(a.ew_1, tmp_4, tmp$ret$5);
-          this.bf_1.mw(Cue_PARK_getInstance(), q_0.yu_1, q_0.zu_1, q_0.bv_1);
+          q_0.tw(a.xw_1, tmp_4, tmp$ret$5);
+          this.df_1.jx(Cue_PARK_getInstance(), q_0.iv_1, q_0.jv_1, q_0.lv_1);
           break;
         case 4:
-          var x_2 = getValue(this.fi_1, a.ew_1);
-          var y = getValue(this.fi_1, a.fw_1);
-          q_0.cv_1 = q_0.cv_1 + (x_2.cv_1 + y.cv_1 | 0) | 0;
-          q_0.fv_1 = q_0.fv_1 + (x_2.fv_1 + y.fv_1 | 0) | 0;
-          q_0.mv_1 = 1.0;
+          var x_2 = getValue(this.hi_1, a.xw_1);
+          var y = getValue(this.hi_1, a.yw_1);
+          q_0.mv_1 = q_0.mv_1 + (x_2.mv_1 + y.mv_1 | 0) | 0;
+          q_0.pv_1 = q_0.pv_1 + (x_2.pv_1 + y.pv_1 | 0) | 0;
+          q_0.wv_1 = 1.0;
           var _iterator__ex2g4s = listOf_0([x_2, y]).g();
           while (_iterator__ex2g4s.h()) {
             var z = _iterator__ex2g4s.i();
-            z.aw(z.kv_1, this.cf_1, this.cf_1 + 0.22);
-            z.yv_1 = q_0;
-            z.kv_1 = -1;
+            z.tw(z.uv_1, this.ef_1, this.ef_1 + 0.22);
+            z.rw_1 = q_0;
+            z.uv_1 = -1;
           }
 
-          this.bf_1.mw(Cue_TWIST_getInstance(), q_0.yu_1, q_0.zu_1, q_0.bv_1);
+          this.df_1.jx(Cue_TWIST_getInstance(), q_0.iv_1, q_0.jv_1, q_0.lv_1);
           break;
       }
     }
-    var _iterator__ex2g4s_0 = this.fi_1.s1().g();
+    if (this.ei_1 == null) {
+      this.jj_1 = this.jj_1 + (-60.0 * this.ij_1 - 6.0 * this.jj_1) * dt;
+      this.ij_1 = coerceIn_0(this.ij_1 + this.jj_1 * dt, -0.12, 0.12);
+    }
+    var _iterator__ex2g4s_0 = this.hi_1.s1().g();
     while (_iterator__ex2g4s_0.h()) {
       var q_1 = _iterator__ex2g4s_0.i();
-      var tmp_5 = q_1;
-      // Inline function 'kotlin.math.max' call
-      var b_0 = q_1.mv_1 - dt * 3.2;
-      tmp_5.mv_1 = Math.max(0.0, b_0);
-      var pull = this.cf_1 < q_1.tv_1;
-      if (pull) {
-        q_1.lv_1 = q_1.lv_1 + dt * 7;
-        var tmp_6 = q_1;
-        var tmp_7 = q_1.rv_1;
-        var tmp_8 = q_1.pv_1;
-        // Inline function 'kotlin.math.exp' call
-        var x_3 = -dt * 40;
-        var tmp$ret$7 = Math.exp(x_3);
-        tmp_6.rv_1 = mixed(tmp_7, tmp_8, 1 - tmp$ret$7);
-        var tmp_9 = q_1;
-        var tmp_10 = q_1.sv_1;
-        var tmp_11 = q_1.qv_1;
-        // Inline function 'kotlin.math.exp' call
-        var x_4 = -dt * 40;
-        var tmp$ret$8 = Math.exp(x_4);
-        tmp_9.sv_1 = mixed(tmp_10, tmp_11, 1 - tmp$ret$8);
+      q_1.iw_1 = 1.0E9;
+    }
+    var inductionVariable_2 = 0;
+    var last_2 = this.li_1.k() - 1 | 0;
+    if (inductionVariable_2 <= last_2)
+      do {
+        var k_0 = inductionVariable_2;
+        inductionVariable_2 = inductionVariable_2 + 1 | 0;
+        var a_1 = this.li_1.j(k_0);
+        var q_2 = a_1.ww_1;
+        if (a_1.vw_1 === 1 && !(q_2 == null) && q_2.iw_1 === 1.0E9) {
+          q_2.hw_1 = a_1.xw_1;
+          q_2.iw_1 = a_1.uw_1;
+        }
       }
-      switch (q_1.xu_1.v1_1) {
+       while (inductionVariable_2 <= last_2);
+    var _iterator__ex2g4s_1 = this.hi_1.s1().g();
+    while (_iterator__ex2g4s_1.h()) {
+      var q_3 = _iterator__ex2g4s_1.i();
+      if (this.ef_1 < q_3.dw_1 && q_3.iw_1 > q_3.dw_1 && q_3.iw_1 - q_3.dw_1 < 0.06)
+        q_3.dw_1 = q_3.iw_1 + 0.05;
+    }
+    var _iterator__ex2g4s_2 = this.hi_1.s1().g();
+    while (_iterator__ex2g4s_2.h()) {
+      var q_4 = _iterator__ex2g4s_2.i();
+      var tmp_5 = q_4;
+      // Inline function 'kotlin.math.max' call
+      var b_0 = q_4.wv_1 - dt * 3.2;
+      tmp_5.wv_1 = Math.max(0.0, b_0);
+      var pull = this.ef_1 < q_4.dw_1;
+      if (pull) {
+        q_4.vv_1 = q_4.vv_1 + dt * 7;
+      }
+      switch (q_4.hv_1.v1_1) {
         case 1:
-          var tmp_12 = this.cf_1 - q_1.iv_1;
+          var tmp_6 = this.ef_1 - q_4.sv_1;
           // Inline function 'kotlin.math.max' call
 
-          var b_1 = q_1.jv_1 - q_1.iv_1;
-          var tmp$ret$9 = Math.max(0.01, b_1);
-          var k_0 = coerceIn_0(tmp_12 / tmp$ret$9, 0.0, 1.0);
-          var e_0 = ease(k_0);
-          var into = q_1.yv_1;
+          var b_1 = q_4.tv_1 - q_4.sv_1;
+          var tmp$ret$7 = Math.max(0.01, b_1);
+          var k_1 = coerceIn_0(tmp_6 / tmp$ret$7, 0.0, 1.0);
+          var e_0 = ease(k_1);
+          var into = q_4.rw_1;
           var tx;
           var ty;
           if (!(into == null)) {
-            tx = into.yu_1;
-            ty = into.zu_1;
-          } else if (q_1.kv_1 >= 0) {
-            tx = sx(this, q_1.kv_1);
-            ty = this.ui_1;
+            tx = into.iv_1;
+            ty = into.jv_1;
+          } else if (q_4.uv_1 >= 0) {
+            tx = sx(this, q_4.uv_1);
+            ty = this.wi_1;
           } else {
             ride_0(this, 0.0);
-            tx = this.gj_1[0];
-            ty = this.gj_1[1];
+            tx = this.nj_1[0];
+            ty = this.nj_1[1];
           }
 
-          q_1.yu_1 = mixed(q_1.gv_1, tx, e_0);
-          var tmp_13 = q_1;
-          var tmp_14 = mixed(q_1.hv_1, ty, e_0);
+          q_4.iv_1 = mixed(q_4.qv_1, tx, e_0);
+          var tmp_7 = q_4;
+          var tmp_8 = mixed(q_4.rv_1, ty, e_0);
           // Inline function 'kotlin.math.sin' call
 
-          var x_5 = k_0 * 3.141592653589793;
-          tmp_13.zu_1 = tmp_14 - Math.sin(x_5) * this.yi_1 * 0.3;
-          if (k_0 >= 1.0) {
+          var x_3 = k_1 * 3.141592653589793;
+          tmp_7.jv_1 = tmp_8 - Math.sin(x_3) * this.aj_1 * 0.3;
+          if (k_1 >= 1.0) {
             if (!(into == null))
-              q_1.xu_1 = At_GONE_getInstance();
-            else if (q_1.kv_1 >= 0) {
-              q_1.xu_1 = At_SLOT_getInstance();
-              var tmp_15 = q_1;
+              q_4.hv_1 = At_GONE_getInstance();
+            else if (q_4.uv_1 >= 0) {
+              q_4.hv_1 = At_SLOT_getInstance();
+              var tmp_9 = q_4;
               // Inline function 'kotlin.math.max' call
-              var a_1 = q_1.mv_1;
-              tmp_15.mv_1 = Math.max(a_1, 0.5);
+              var a_2 = q_4.wv_1;
+              tmp_9.wv_1 = Math.max(a_2, 0.5);
             } else
-              q_1.xu_1 = At_RIDE_getInstance();
+              q_4.hv_1 = At_RIDE_getInstance();
           }
 
           break;
         case 3:
-          var u = (this.cf_1 - q_1.vv_1) * _get_speed__bb4a6u(this);
+          var u = (this.ef_1 - q_4.ow_1) * _get_speed__bb4a6u(this);
           ride_0(this, coerceAtMost_0(u, _get_round__bsfapp(this)));
-          q_1.yu_1 = this.gj_1[0];
-          q_1.zu_1 = this.gj_1[1];
-          q_1.lv_1 = q_1.lv_1 + dt * 0.6;
+          q_4.iv_1 = this.nj_1[0];
+          q_4.jv_1 = this.nj_1[1];
+          q_4.vv_1 = q_4.vv_1 + dt * 0.6;
           break;
         case 2:
-          q_1.yu_1 = sx(this, q_1.kv_1);
-          q_1.zu_1 = this.ui_1;
+          q_4.iv_1 = sx(this, q_4.uv_1);
+          q_4.jv_1 = this.wi_1;
           break;
         default:
           break;
       }
-      if (q_1.xv_1 >= 0 && this.cf_1 > q_1.xv_1 + 0.22)
-        q_1.xu_1 = At_GONE_getInstance();
+      if (q_4.qw_1 >= 0 && this.ef_1 > q_4.qw_1 + 0.22)
+        q_4.hv_1 = At_GONE_getInstance();
+      var near = q_4.iw_1 - this.ef_1 < 0.06;
+      var live = (pull || near) && !q_4.hv_1.equals(At_GONE_getInstance()) && !q_4.hv_1.equals(At_LANE_getInstance());
+      if (live) {
+        foot(this, near || !pull ? q_4.hw_1 : q_4.ew_1[(q_4.fw_1 - 1 | 0) & 15], q_4);
+        var tmp_10;
+        if (q_4.mw_1) {
+          // Inline function 'kotlin.math.exp' call
+          var x_4 = -dt * 50;
+          tmp_10 = 1 - Math.exp(x_4);
+        } else {
+          tmp_10 = 1.0;
+        }
+        var e_1 = tmp_10;
+        q_4.bw_1 = mixed(q_4.bw_1, this.kj_1[0], e_1);
+        q_4.cw_1 = mixed(q_4.cw_1, this.kj_1[1], e_1);
+      }
+      q_4.mw_1 = live;
     }
   };
-  protoOf(Loom).cm = function (x, y) {
-    var m = this.yi_1 * 0.56;
-    if (this.gf_1) {
+  protoOf(Loom).km = function (x, y) {
+    var m = this.aj_1 * 0.56;
+    if (this.if_1) {
       var inductionVariable = 0;
-      var last = this.ai_1.cb_1.length - 1 | 0;
+      var last = this.ci_1.cb_1.length - 1 | 0;
       if (inductionVariable <= last)
         do {
           var l = inductionVariable;
           inductionVariable = inductionVariable + 1 | 0;
-          var inductionVariable_0 = this.ai_1.bb_1[l];
-          var last_0 = this.ai_1.cb_1[l].length;
+          var inductionVariable_0 = this.ci_1.bb_1[l];
+          var last_0 = this.ci_1.cb_1[l].length;
           if (inductionVariable_0 < last_0)
             do {
               var k = inductionVariable_0;
               inductionVariable_0 = inductionVariable_0 + 1 | 0;
-              var q = getValue(this.fi_1, this.ai_1.cb_1[l][k]);
+              var q = getValue(this.hi_1, this.ci_1.cb_1[l][k]);
               var tmp;
               var tmp_0;
-              if ((k - this.ai_1.bb_1[l] | 0) < this.aj_1) {
+              if ((k - this.ci_1.bb_1[l] | 0) < this.cj_1) {
                 // Inline function 'kotlin.math.abs' call
-                var x_0 = x - q.yu_1;
-                tmp_0 = Math.abs(x_0) < this.vi_1 / 2;
+                var x_0 = x - q.iv_1;
+                tmp_0 = Math.abs(x_0) < this.xi_1 / 2;
               } else {
                 tmp_0 = false;
               }
               if (tmp_0) {
                 // Inline function 'kotlin.math.abs' call
-                var x_1 = y - q.zu_1;
-                tmp = Math.abs(x_1) < this.zi_1 / 2;
+                var x_1 = y - q.jv_1;
+                tmp = Math.abs(x_1) < this.bj_1 / 2;
               } else {
                 tmp = false;
               }
               if (tmp)
-                return q.vu_1;
+                return q.fv_1;
             }
              while (inductionVariable_0 < last_0);
         }
@@ -13076,62 +13510,62 @@ if (typeof Math.hypot === 'undefined') {
     }
     var tmp_1;
     var tmp_2;
-    if (!this.ai_1.gb_1) {
+    if (!this.ci_1.gb_1) {
       // Inline function 'kotlin.math.abs' call
-      var x_2 = x - sx(this, this.ai_1.fb_1);
-      tmp_2 = Math.abs(x_2) < this.si_1 / 2;
+      var x_2 = x - sx(this, this.ci_1.fb_1);
+      tmp_2 = Math.abs(x_2) < this.ui_1 / 2;
     } else {
       tmp_2 = false;
     }
     if (tmp_2) {
       // Inline function 'kotlin.math.abs' call
-      var x_3 = y - this.ui_1;
-      tmp_1 = Math.abs(x_3) < this.si_1 * 0.55;
+      var x_3 = y - this.wi_1;
+      tmp_1 = Math.abs(x_3) < this.ui_1 * 0.55;
     } else {
       tmp_1 = false;
     }
     if (tmp_1)
       return -2;
-    if (!(this.ci_1 == null)) {
+    if (!(this.ei_1 == null)) {
       var inductionVariable_1 = 0;
-      var last_1 = this.ai_1.fb_1;
+      var last_1 = this.ci_1.fb_1;
       if (inductionVariable_1 < last_1)
         do {
           var i = inductionVariable_1;
           inductionVariable_1 = inductionVariable_1 + 1 | 0;
           var tmp_3;
           var tmp_4;
-          if (this.ai_1.hb_1[i] >= 0 && getValue(this.fi_1, this.ai_1.hb_1[i]).xu_1.equals(At_SLOT_getInstance())) {
+          if (this.ci_1.hb_1[i] >= 0 && getValue(this.hi_1, this.ci_1.hb_1[i]).hv_1.equals(At_SLOT_getInstance())) {
             // Inline function 'kotlin.math.abs' call
             var x_4 = x - sx(this, i);
-            tmp_4 = Math.abs(x_4) < this.si_1 / 2;
+            tmp_4 = Math.abs(x_4) < this.ui_1 / 2;
           } else {
             tmp_4 = false;
           }
           if (tmp_4) {
             // Inline function 'kotlin.math.abs' call
-            var x_5 = y - this.ui_1;
-            tmp_3 = Math.abs(x_5) < this.si_1 * 0.55;
+            var x_5 = y - this.wi_1;
+            tmp_3 = Math.abs(x_5) < this.ui_1 * 0.55;
           } else {
             tmp_3 = false;
           }
           if (tmp_3)
-            return this.ai_1.bb_1.length + i | 0;
+            return this.ci_1.bb_1.length + i | 0;
         }
          while (inductionVariable_1 < last_1);
     }
-    if (y > this.xi_1 - m * 0.3 && y < this.ej_1) {
+    if (y > this.zi_1 - m * 0.3 && y < this.gj_1) {
       var inductionVariable_2 = 0;
-      var last_2 = this.ai_1.bb_1.length - 1 | 0;
+      var last_2 = this.ci_1.bb_1.length - 1 | 0;
       if (inductionVariable_2 <= last_2)
         do {
           var l_0 = inductionVariable_2;
           inductionVariable_2 = inductionVariable_2 + 1 | 0;
           var tmp_5;
-          if (this.ai_1.nc(l_0) >= 0) {
+          if (this.ci_1.nc(l_0) >= 0) {
             // Inline function 'kotlin.math.abs' call
             var x_6 = x - lx(this, l_0);
-            tmp_5 = Math.abs(x_6) < this.vi_1 / 2;
+            tmp_5 = Math.abs(x_6) < this.xi_1 / 2;
           } else {
             tmp_5 = false;
           }
@@ -13142,194 +13576,280 @@ if (typeof Math.hypot === 'undefined') {
     }
     return -1;
   };
-  protoOf(Loom).mh = function (piece) {
-    this.mi_1 = this.cf_1;
-    this.ni_1 = piece;
-    if (this.gf_1)
+  protoOf(Loom).oh = function (piece) {
+    this.oi_1 = this.ef_1;
+    this.pi_1 = piece;
+    if (this.if_1)
       return Note_FULL_getInstance();
-    if (piece >= this.ai_1.bb_1.length)
+    if (piece >= this.ci_1.bb_1.length)
       return Note_WAIT_getInstance();
-    var id = this.ai_1.nc(piece);
-    return id < 0 ? Note_NONE_getInstance() : this.ai_1.dd(id) > 0 ? Note_FROZEN_getInstance() : !this.ai_1.kc(piece) ? Note_TIED_getInstance() : Note_FULL_getInstance();
+    var id = this.ci_1.nc(piece);
+    return id < 0 ? Note_NONE_getInstance() : this.ci_1.dd(id) > 0 ? Note_FROZEN_getInstance() : !this.ci_1.kc(piece) ? Note_TIED_getInstance() : Note_FULL_getInstance();
   };
   protoOf(Loom).dd = function (lane) {
     // Inline function 'kotlin.let' call
-    var it = this.ai_1.nc(lane);
-    return it < 0 ? 0 : this.ai_1.dd(it);
+    var it = this.ci_1.nc(lane);
+    return it < 0 ? 0 : this.ci_1.dd(it);
   };
-  protoOf(Loom).su = function (move, out) {
-    if (move >= this.ai_1.bb_1.length) {
-      out[0] = sx(this, move - this.ai_1.bb_1.length | 0);
-      out[1] = this.ui_1;
+  protoOf(Loom).cv = function (move, out) {
+    if (move >= this.ci_1.bb_1.length) {
+      out[0] = sx(this, move - this.ci_1.bb_1.length | 0);
+      out[1] = this.wi_1;
     } else {
       out[0] = lx(this, move);
       out[1] = ly(this, 0.0);
     }
-    out[2] = this.yi_1;
+    out[2] = this.aj_1;
   };
-  protoOf(Loom).ru = function (p) {
-    var cw = this.di_1 * this.pi_1 / 2;
-    var ch = this.ei_1 * this.pi_1 / 2;
-    var mx = this.qi_1 + cw;
-    var my = this.ri_1 - ch;
-    if (!(this.ci_1 == null)) {
-      var o = this.bj_1 + this.cj_1 * 0.5;
-      p.ct(mx, my + this.pi_1 * 0.5, cw + o, ch + o, o, this.pi_1 * 1.2, 0.35);
-      p.bt(mx, my, cw + o, ch + o, o, 5915008, 1.0, this.pi_1 * 0.16, 15325439, 0.08);
+  protoOf(Loom).bv = function (p) {
+    var cw = this.fi_1 * this.ri_1 / 2;
+    var ch = this.gi_1 * this.ri_1 / 2;
+    var mx = this.si_1 + cw;
+    var my = this.ti_1 - ch;
+    shift(this);
+    if (!(this.ei_1 == null)) {
+      var o = this.dj_1 + this.ej_1 * 0.5;
+      p.mt(mx, my + this.ri_1 * 0.5, cw + o, ch + o, o, this.ri_1 * 1.2, 0.35);
+      p.lt(mx, my, cw + o, ch + o, o, 5915008, 1.0, this.ri_1 * 0.16, 15325439, 0.08);
       var n = numberToInt(_get_round__bsfapp(this) / 3.2);
       var inductionVariable = 0;
       if (inductionVariable < n)
         do {
           var i = inductionVariable;
           inductionVariable = inductionVariable + 1 | 0;
-          ride_0(this, (i + this.cf_1 * 1.4 % 1.0) * _get_round__bsfapp(this) / n);
-          p.bt(this.gj_1[0], this.gj_1[1], this.cj_1 * 0.07, this.cj_1 * 0.07, this.cj_1 * 0.07, 13217518, 0.55);
+          ride_0(this, (i + this.ef_1 * 1.4 % 1.0) * _get_round__bsfapp(this) / n);
+          p.lt(this.nj_1[0], this.nj_1[1], this.ej_1 * 0.07, this.ej_1 * 0.07, this.ej_1 * 0.07, 13217518, 0.55);
         }
          while (inductionVariable < n);
-      var tmp = cw + this.pi_1 * 0.3;
-      var tmp_0 = ch + this.pi_1 * 0.3;
-      var tmp_1 = this.pi_1 * 0.6;
+      var tmp = cw + this.ri_1 * 0.3;
+      var tmp_0 = ch + this.ri_1 * 0.3;
+      var tmp_1 = this.ri_1 * 0.6;
       // Inline function 'kotlin.math.max' call
-      var b = this.pi_1 * 0.8;
+      var b = this.ri_1 * 0.8;
       var tmp$ret$0 = Math.max(5.0, b);
-      p.qt(mx, my, tmp, tmp_0, tmp_1, tmp$ret$0, 16774886);
+      p.au(mx, my, tmp, tmp_0, tmp_1, tmp$ret$0, 16774886);
     } else {
-      p.ct(mx, my + this.pi_1 * 0.4, cw + this.pi_1 * 0.7, ch + this.pi_1 * 0.6, this.pi_1, this.pi_1, 0.3);
-      var tmp_2 = cw + this.pi_1 * 0.7;
-      var tmp_3 = ch + this.pi_1 * 0.7;
-      var tmp_4 = this.pi_1 * 0.8;
+      p.mt(mx, my + this.ri_1 * 0.4, cw + this.ri_1 * 0.7, ch + this.ri_1 * 0.6, this.ri_1, this.ri_1, 0.3);
+      var tmp_2 = cw + this.ri_1 * 0.7;
+      var tmp_3 = ch + this.ri_1 * 0.7;
+      var tmp_4 = this.ri_1 * 0.8;
       // Inline function 'kotlin.math.max' call
-      var b_0 = this.pi_1 * 0.8;
+      var b_0 = this.ri_1 * 0.8;
       var tmp$ret$1 = Math.max(5.0, b_0);
-      p.qt(mx, my, tmp_2, tmp_3, tmp_4, tmp$ret$1, 16774886);
-    }
-    var inductionVariable_0 = 0;
-    var last = this.gi_1.length - 1 | 0;
-    if (inductionVariable_0 <= last)
-      $l$loop_0: do {
-        var i_0 = inductionVariable_0;
-        inductionVariable_0 = inductionVariable_0 + 1 | 0;
-        if (this.bi_1.yb_1[i_0] < 0)
-          continue $l$loop_0;
-        var gone = this.cf_1 - this.gi_1[i_0];
-        if (gone > 0.14)
-          continue $l$loop_0;
-        var x = cx(this, i_0);
-        var y = cy(this, i_0);
-        var k = this.bi_1.yb_1[i_0];
-        if (gone < 0) {
-          p.et(x, y, this.pi_1 / 2 + 0.25, this.pi_1 / 2 + 0.25, get_PALETTE()[k]);
-          if (this.ef_1) {
-            p.tt(15 + k | 0, x, y, this.pi_1 * 0.46, 16777215, 0.9, 0.7);
+      p.au(mx, my, tmp_2, tmp_3, tmp_4, tmp$ret$1, 16774886);
+      var c = 0;
+      while (c < this.fi_1) {
+        var tmp0 = until(0, this.gi_1);
+        var tmp$ret$2;
+        $l$block: {
+          // Inline function 'kotlin.collections.firstOrNull' call
+          var inductionVariable_0 = tmp0.v_1;
+          var last = tmp0.w_1;
+          if (inductionVariable_0 <= last)
+            do {
+              var element = inductionVariable_0;
+              inductionVariable_0 = inductionVariable_0 + 1 | 0;
+              var it = element;
+              if (hung(this, imul(it, this.fi_1) + c | 0)) {
+                tmp$ret$2 = element;
+                break $l$block;
+              }
+            }
+             while (!(element === last));
+          tmp$ret$2 = null;
+        }
+        var tmp0_elvis_lhs = tmp$ret$2;
+        var low = tmp0_elvis_lhs == null ? this.gi_1 : tmp0_elvis_lhs;
+        var from = c;
+        $l$loop: while (true) {
+          var tmp_5;
+          if (c < this.fi_1) {
+            var tmp0_0 = until(0, this.gi_1);
+            var tmp$ret$4;
+            $l$block_0: {
+              // Inline function 'kotlin.collections.firstOrNull' call
+              var inductionVariable_1 = tmp0_0.v_1;
+              var last_0 = tmp0_0.w_1;
+              if (inductionVariable_1 <= last_0)
+                do {
+                  var element_0 = inductionVariable_1;
+                  inductionVariable_1 = inductionVariable_1 + 1 | 0;
+                  var it_0 = element_0;
+                  if (hung(this, imul(it_0, this.fi_1) + c | 0)) {
+                    tmp$ret$4 = element_0;
+                    break $l$block_0;
+                  }
+                }
+                 while (!(element_0 === last_0));
+              tmp$ret$4 = null;
+            }
+            var tmp1_elvis_lhs = tmp$ret$4;
+            tmp_5 = (tmp1_elvis_lhs == null ? this.gi_1 : tmp1_elvis_lhs) === low;
+          } else {
+            tmp_5 = false;
           }
-        } else {
-          var e = 1 - gone / 0.14;
-          p.et(x, y, this.pi_1 / 2 * e, this.pi_1 / 2 * (0.6 + 0.4 * e), get_PALETTE()[k], 1.25, e);
+          if (!tmp_5) {
+            break $l$loop;
+          }
+          c = c + 1 | 0;
+        }
+        if (low < this.gi_1) {
+          var y1 = this.ti_1 - low * this.ri_1;
+          var y0 = this.ti_1 - this.gi_1 * this.ri_1 - this.ri_1 * 0.3;
+          p.mt(this.si_1 + (from + c | 0) * this.ri_1 / 2, (y0 + y1) / 2 + this.ri_1 * 0.2, (c - from | 0) * this.ri_1 / 2, (y1 - y0) / 2, this.ri_1 * 0.3, this.ri_1 * 0.4, 0.26);
         }
       }
-       while (inductionVariable_0 <= last);
-    if (this.ci_1 == null) {
-      var ry = this.ri_1 - this.ei_1 * this.pi_1 - this.pi_1 * 0.32;
-      p.ct(mx, ry + this.pi_1 * 0.3, cw + this.pi_1 * 1.1, this.pi_1 * 0.2, this.pi_1 * 0.2, this.pi_1 * 0.3, 0.3);
-      p.kt(mx, ry, cw + this.pi_1 * 1.2, this.pi_1 * 0.3, this.pi_1 * 0.3, 14723176);
+    }
+    var _iterator__ex2g4s = listOf_0([true, false]).g();
+    while (_iterator__ex2g4s.h()) {
+      var back = _iterator__ex2g4s.i();
+      var inductionVariable_2 = 0;
+      var last_1 = this.ii_1.length - 1 | 0;
+      if (inductionVariable_2 <= last_1)
+        do {
+          var i_0 = inductionVariable_2;
+          inductionVariable_2 = inductionVariable_2 + 1 | 0;
+          if (this.di_1.yb_1[i_0] >= 0 && hung(this, i_0)) {
+            var tmp_6 = cx(this, i_0) + this.lj_1[i_0];
+            var tmp_7 = cy(this, i_0) + this.mj_1[i_0];
+            var tmp_8 = this.ri_1 / 2;
+            var tmp_9 = this.ri_1 / 2;
+            var tmp_10 = get_PALETTE()[this.di_1.yb_1[i_0]];
+            // Inline function 'kotlin.math.sin' call
+            var x = (i_0 % this.fi_1 | 0) * 0.8 + this.ef_1 * 0.5;
+            var tmp$ret$6 = Math.sin(x);
+            p.nt(tmp_6, tmp_7, tmp_8, tmp_9, tmp_10, 1 + 0.05 * tmp$ret$6, 1.0, back, imul(i_0, 7) + imul(i_0 / this.fi_1 | 0, 3) | 0);
+          }
+        }
+         while (inductionVariable_2 <= last_1);
+    }
+    if (this.gf_1) {
+      var inductionVariable_3 = 0;
+      var last_2 = this.ii_1.length - 1 | 0;
+      if (inductionVariable_3 <= last_2)
+        do {
+          var i_1 = inductionVariable_3;
+          inductionVariable_3 = inductionVariable_3 + 1 | 0;
+          if (this.di_1.yb_1[i_1] >= 0 && hung(this, i_1)) {
+            p.du(15 + this.di_1.yb_1[i_1] | 0, cx(this, i_1) + this.lj_1[i_1], cy(this, i_1) + this.mj_1[i_1], this.ri_1 * 0.46, 16777215, 0.9, 0.7);
+          }
+        }
+         while (inductionVariable_3 <= last_2);
+    }
+    if (this.ei_1 == null) {
+      var ry = this.ti_1 - this.gi_1 * this.ri_1 - this.ri_1 * 0.32;
+      p.mt(mx, ry + this.ri_1 * 0.3, cw + this.ri_1 * 1.1, this.ri_1 * 0.2, this.ri_1 * 0.2, this.ri_1 * 0.3, 0.3);
+      p.ut(mx, ry, cw + this.ri_1 * 1.2, this.ri_1 * 0.3, this.ri_1 * 0.3, 14723176);
       // Inline function 'kotlin.intArrayOf' call
       var indexedObject = new Int32Array([-1, 1]);
-      var inductionVariable_1 = 0;
-      var last_0 = indexedObject.length;
-      while (inductionVariable_1 < last_0) {
-        var d = indexedObject[inductionVariable_1];
-        inductionVariable_1 = inductionVariable_1 + 1 | 0;
-        this.tw(p, mx + d * (cw + this.pi_1 * 1.25), ry, this.pi_1 * 0.52, d < 0 ? 0 : 4);
+      var inductionVariable_4 = 0;
+      var last_3 = indexedObject.length;
+      while (inductionVariable_4 < last_3) {
+        var d = indexedObject[inductionVariable_4];
+        inductionVariable_4 = inductionVariable_4 + 1 | 0;
+        this.qx(p, mx + d * (cw + this.ri_1 * 1.25), ry, this.ri_1 * 0.52, d < 0 ? 0 : 4);
       }
+      var inductionVariable_5 = 0;
+      var last_4 = this.fi_1;
+      if (inductionVariable_5 < last_4)
+        do {
+          var c_0 = inductionVariable_5;
+          inductionVariable_5 = inductionVariable_5 + 1 | 0;
+          var i_2 = imul(this.gi_1 - 1 | 0, this.fi_1) + c_0 | 0;
+          if (this.di_1.yb_1[i_2] >= 0 && hung(this, i_2)) {
+            p.st(cx(this, i_2) + this.ri_1 * 0.12, ry - this.ri_1 * 0.2, cx(this, i_2) - this.ri_1 * 0.12, ry + this.ri_1 * 0.3, this.ri_1 * 0.2, 0.0, get_PALETTE()[this.di_1.yb_1[i_2]]);
+          }
+        }
+         while (inductionVariable_5 < last_4);
     }
-    var x0 = sx(this, 0) - this.si_1 * 0.52;
-    var x1 = sx(this, _get_cells__j1rckg(this) - 1 | 0) + this.si_1 * 0.52;
-    p.ct((x0 + x1) / 2, this.ui_1 + this.si_1 * 0.1, (x1 - x0) / 2, this.si_1 * 0.6, this.si_1 * 0.2, this.si_1 * 0.14, 0.28);
-    p.kt((x0 + x1) / 2, this.ui_1 + this.si_1 * 0.06, (x1 - x0) / 2, this.si_1 * 0.68, this.si_1 * 0.2, 14129762);
-    var inductionVariable_2 = 0;
-    var last_1 = _get_cells__j1rckg(this);
-    if (inductionVariable_2 < last_1)
+    var x0 = sx(this, 0) - this.ui_1 * 0.52;
+    var x1 = sx(this, _get_cells__j1rckg(this) - 1 | 0) + this.ui_1 * 0.52;
+    p.mt((x0 + x1) / 2, this.wi_1 + this.ui_1 * 0.1, (x1 - x0) / 2, this.ui_1 * 0.6, this.ui_1 * 0.2, this.ui_1 * 0.14, 0.28);
+    p.ut((x0 + x1) / 2, this.wi_1 + this.ui_1 * 0.06, (x1 - x0) / 2, this.ui_1 * 0.68, this.ui_1 * 0.2, 14129762);
+    var inductionVariable_6 = 0;
+    var last_5 = _get_cells__j1rckg(this);
+    if (inductionVariable_6 < last_5)
       do {
-        var i_1 = inductionVariable_2;
-        inductionVariable_2 = inductionVariable_2 + 1 | 0;
-        if (i_1 < this.ai_1.fb_1) {
-          p.bt(sx(this, i_1), this.ui_1 - this.si_1 * 0.02, this.si_1 * 0.45, this.si_1 * 0.46, this.si_1 * 0.15, 9329466, 0.75, this.si_1 * 0.03, 7226153, -0.12);
+        var i_3 = inductionVariable_6;
+        inductionVariable_6 = inductionVariable_6 + 1 | 0;
+        if (i_3 < this.ci_1.fb_1) {
+          p.lt(sx(this, i_3), this.wi_1 - this.ui_1 * 0.02, this.ui_1 * 0.45, this.ui_1 * 0.46, this.ui_1 * 0.15, 9329466, 0.75, this.ui_1 * 0.03, 7226153, -0.12);
         } else {
-          this.uw(p, sx(this, i_1), this.ui_1 - this.si_1 * 0.02, this.si_1 * 0.98);
+          this.rx(p, sx(this, i_3), this.wi_1 - this.ui_1 * 0.02, this.ui_1 * 0.98);
         }
       }
-       while (inductionVariable_2 < last_1);
-    this.vw(p, x0 + this.si_1 * 0.1, x1 - this.si_1 * 0.1, this.dj_1, this.si_1 * 0.15);
-    var inductionVariable_3 = 0;
-    var last_2 = this.ai_1.bb_1.length - 1 | 0;
-    if (inductionVariable_3 <= last_2)
+       while (inductionVariable_6 < last_5);
+    this.sx(p, x0 + this.ui_1 * 0.1, x1 - this.ui_1 * 0.1, this.fj_1, this.ui_1 * 0.15);
+    var inductionVariable_7 = 0;
+    var last_6 = this.ci_1.bb_1.length - 1 | 0;
+    if (inductionVariable_7 <= last_6)
       do {
-        var l = inductionVariable_3;
-        inductionVariable_3 = inductionVariable_3 + 1 | 0;
-        var tmp0 = this.ej_1;
+        var l = inductionVariable_7;
+        inductionVariable_7 = inductionVariable_7 + 1 | 0;
+        var tmp0_1 = this.gj_1;
         // Inline function 'kotlin.math.min' call
-        var b_1 = ly(this, this.aj_1 - 0.4);
-        var hh = (Math.min(tmp0, b_1) - this.xi_1) / 2 + this.yi_1 * 0.04;
-        p.pt(lx(this, l), this.xi_1 + hh, this.vi_1 * 0.46, hh, this.vi_1 * 0.16, this.vi_1 * 0.1, 10256326, 0.5);
+        var b_1 = ly(this, this.cj_1 - 0.4);
+        var hh = (Math.min(tmp0_1, b_1) - this.zi_1) / 2 + this.aj_1 * 0.04;
+        p.zt(lx(this, l), this.zi_1 + hh, this.xi_1 * 0.46, hh, this.xi_1 * 0.16, this.xi_1 * 0.1, 10256326, 0.5);
       }
-       while (inductionVariable_3 <= last_2);
+       while (inductionVariable_7 <= last_6);
     var ties = HashMap_init_$Create$();
-    var inductionVariable_4 = 0;
-    var last_3 = this.ai_1.cb_1.length - 1 | 0;
-    if (inductionVariable_4 <= last_3)
+    var inductionVariable_8 = 0;
+    var last_7 = this.ci_1.cb_1.length - 1 | 0;
+    if (inductionVariable_8 <= last_7)
       do {
-        var l_0 = inductionVariable_4;
-        inductionVariable_4 = inductionVariable_4 + 1 | 0;
-        var tmp0_0 = this.ai_1.cb_1[l_0].length - 1 | 0;
+        var l_0 = inductionVariable_8;
+        inductionVariable_8 = inductionVariable_8 + 1 | 0;
+        var tmp0_2 = this.ci_1.cb_1[l_0].length - 1 | 0;
         // Inline function 'kotlin.math.min' call
-        var b_2 = this.ai_1.bb_1[l_0] + this.aj_1 | 0;
-        var inductionVariable_5 = Math.min(tmp0_0, b_2);
-        var last_4 = this.ai_1.bb_1[l_0];
-        if (last_4 <= inductionVariable_5)
-          $l$loop_2: do {
-            var k_0 = inductionVariable_5;
-            inductionVariable_5 = inductionVariable_5 + -1 | 0;
-            var id = this.ai_1.cb_1[l_0][k_0];
-            var q = getValue(this.fi_1, id);
-            if (!q.xu_1.equals(At_LANE_getInstance()))
-              continue $l$loop_2;
-            var deep = k_0 - this.ai_1.bb_1[l_0] | 0;
-            var fade = coerceIn_0(this.aj_1 + 0.0 - (q.zu_1 - ly(this, 0.0)) / this.zi_1, 0.0, 1.0);
+        var b_2 = this.ci_1.bb_1[l_0] + this.cj_1 | 0;
+        var inductionVariable_9 = Math.min(tmp0_2, b_2);
+        var last_8 = this.ci_1.bb_1[l_0];
+        if (last_8 <= inductionVariable_9)
+          $l$loop_1: do {
+            var k = inductionVariable_9;
+            inductionVariable_9 = inductionVariable_9 + -1 | 0;
+            var id = this.ci_1.cb_1[l_0][k];
+            var q = getValue(this.hi_1, id);
+            if (!q.hv_1.equals(At_LANE_getInstance()))
+              continue $l$loop_1;
+            var deep = k - this.ci_1.bb_1[l_0] | 0;
+            var fade = coerceIn_0(this.cj_1 + 0.0 - (q.jv_1 - ly(this, 0.0)) / this.bj_1, 0.0, 1.0);
             if (fade <= 0.0)
-              continue $l$loop_2;
-            var tmp_5;
-            if (this.ni_1 === (this.gf_1 ? id : l_0) && (this.gf_1 || deep === 0)) {
+              continue $l$loop_1;
+            var tmp_11;
+            if (this.pi_1 === (this.if_1 ? id : l_0) && (this.if_1 || deep === 0)) {
               // Inline function 'kotlin.math.max' call
-              var b_3 = 0.35 - this.cf_1 + this.mi_1;
-              var tmp_6 = Math.max(0.0, b_3);
+              var b_3 = 0.35 - this.ef_1 + this.oi_1;
+              var tmp_12 = Math.max(0.0, b_3);
               // Inline function 'kotlin.math.sin' call
-              var x_0 = this.cf_1 * 60;
-              tmp_5 = tmp_6 * Math.sin(x_0) * this.yi_1 * 0.22;
+              var x_0 = this.ef_1 * 60;
+              tmp_11 = tmp_12 * Math.sin(x_0) * this.aj_1 * 0.22;
             } else {
-              tmp_5 = 0.0;
+              tmp_11 = 0.0;
             }
-            var shake = tmp_5;
-            reel(this, p, q, q.yu_1 + shake, q.zu_1, this.yi_1 * (deep === 0 ? 1.0 : 0.92) * (1 + 0.12 * q.mv_1), this.gf_1 ? 1.0 : deep === 0 ? 1.0 : 0.8, fade, this.ai_1.dd(id));
-            var tmp_7;
-            if (this.gf_1) {
-              var tmp0_safe_receiver = this.hf_1;
-              tmp_7 = !((tmp0_safe_receiver == null ? null : tmp0_safe_receiver.l1(id)) === false);
+            var shake = tmp_11;
+            reel(this, p, q, q.iv_1 + shake, q.jv_1, this.aj_1 * (deep === 0 ? 1.0 : 0.92) * (1 + 0.12 * q.wv_1), this.if_1 ? 1.0 : deep === 0 ? 1.0 : 0.8, fade, this.ci_1.dd(id));
+            var tmp_13;
+            if (this.if_1) {
+              var tmp2_safe_receiver = this.jf_1;
+              tmp_13 = !((tmp2_safe_receiver == null ? null : tmp2_safe_receiver.l1(id)) === false);
             } else {
-              tmp_7 = false;
+              tmp_13 = false;
             }
-            if (tmp_7) {
-              var tmp_8 = q.yu_1;
-              var tmp_9 = q.zu_1;
-              var tmp_10 = this.yi_1 * 0.42;
-              var tmp_11 = this.yi_1 * 0.42;
-              var tmp_12 = this.yi_1 * 0.2;
-              var tmp_13 = this.yi_1 * 0.06;
+            if (tmp_13) {
+              var tmp_14 = q.iv_1;
+              var tmp_15 = q.jv_1;
+              var tmp_16 = this.aj_1 * 0.42;
+              var tmp_17 = this.aj_1 * 0.42;
+              var tmp_18 = this.aj_1 * 0.2;
+              var tmp_19 = this.aj_1 * 0.06;
               // Inline function 'kotlin.math.sin' call
-              var x_1 = this.cf_1 * 5 + deep;
-              var tmp$ret$7 = Math.sin(x_1);
-              p.mt(tmp_8, tmp_9, tmp_10, tmp_11, tmp_12, tmp_13, 16774056, 0.4 + 0.3 * tmp$ret$7);
+              var x_1 = this.ef_1 * 5 + deep;
+              var tmp$ret$12 = Math.sin(x_1);
+              p.wt(tmp_14, tmp_15, tmp_16, tmp_17, tmp_18, tmp_19, 16774056, 0.4 + 0.3 * tmp$ret$12);
             }
-            var t = this.ai_1.ed(id);
+            var t = this.ci_1.ed(id);
             if (t > 0) {
               var o_0 = ties.r1(t);
               if (o_0 == null) {
@@ -13340,97 +13860,103 @@ if (typeof Math.hypot === 'undefined') {
               }
             }
           }
-           while (!(k_0 === last_4));
+           while (!(k === last_8));
       }
-       while (inductionVariable_4 <= last_3);
-    var tmp0_1 = this.ai_1.cb_1;
-    var tmp$ret$9;
-    $l$block: {
+       while (inductionVariable_8 <= last_7);
+    var tmp0_3 = this.ci_1.cb_1;
+    var tmp$ret$14;
+    $l$block_1: {
       // Inline function 'kotlin.collections.any' call
-      var inductionVariable_6 = 0;
-      var last_5 = tmp0_1.length;
-      while (inductionVariable_6 < last_5) {
-        var element = tmp0_1[inductionVariable_6];
-        inductionVariable_6 = inductionVariable_6 + 1 | 0;
-        if ((element.length - this.ai_1.bb_1[indexOf(this.ai_1.cb_1, element)] | 0) > this.aj_1) {
-          tmp$ret$9 = true;
-          break $l$block;
+      var inductionVariable_10 = 0;
+      var last_9 = tmp0_3.length;
+      while (inductionVariable_10 < last_9) {
+        var element_1 = tmp0_3[inductionVariable_10];
+        inductionVariable_10 = inductionVariable_10 + 1 | 0;
+        if ((element_1.length - this.ci_1.bb_1[indexOf(this.ci_1.cb_1, element_1)] | 0) > this.cj_1) {
+          tmp$ret$14 = true;
+          break $l$block_1;
         }
       }
-      tmp$ret$9 = false;
+      tmp$ret$14 = false;
     }
-    if (tmp$ret$9) {
-      var inductionVariable_7 = 0;
-      var last_6 = this.ai_1.cb_1.length - 1 | 0;
-      if (inductionVariable_7 <= last_6)
+    if (tmp$ret$14) {
+      var inductionVariable_11 = 0;
+      var last_10 = this.ci_1.cb_1.length - 1 | 0;
+      if (inductionVariable_11 <= last_10)
         do {
-          var l_1 = inductionVariable_7;
-          inductionVariable_7 = inductionVariable_7 + 1 | 0;
-          var more = (this.ai_1.cb_1[l_1].length - this.ai_1.bb_1[l_1] | 0) - this.aj_1 | 0;
+          var l_1 = inductionVariable_11;
+          inductionVariable_11 = inductionVariable_11 + 1 | 0;
+          var more = (this.ci_1.cb_1[l_1].length - this.ci_1.bb_1[l_1] | 0) - this.cj_1 | 0;
           if (more > 0) {
-            p.xt('+' + more, lx(this, l_1), this.ej_1 - this.yi_1 * 0.16, this.yi_1 * 0.2, 16777215, 0.9);
+            var tmp_20 = '+' + more;
+            var tmp_21 = lx(this, l_1);
+            var tmp0_4 = this.gj_1 - this.aj_1 * 0.16;
+            // Inline function 'kotlin.math.min' call
+            var b_4 = ly(this, this.cj_1 - 0.4) + this.aj_1 * 0.26;
+            var tmp$ret$16 = Math.min(tmp0_4, b_4);
+            p.hu(tmp_20, tmp_21, tmp$ret$16, this.aj_1 * 0.2, 16777215, 0.9);
           }
         }
-         while (inductionVariable_7 <= last_6);
+         while (inductionVariable_11 <= last_10);
     }
-    var _iterator__ex2g4s = this.fi_1.s1().g();
-    while (_iterator__ex2g4s.h()) {
-      var q_0 = _iterator__ex2g4s.i();
-      if (this.cf_1 < q_0.tv_1 && !q_0.xu_1.equals(At_GONE_getInstance())) {
+    var _iterator__ex2g4s_0 = this.hi_1.s1().g();
+    while (_iterator__ex2g4s_0.h()) {
+      var q_0 = _iterator__ex2g4s_0.i();
+      if (q_0.mw_1) {
         thread(this, p, q_0);
       }
     }
-    var _iterator__ex2g4s_0 = this.fi_1.s1().g();
-    while (_iterator__ex2g4s_0.h()) {
-      var q_1 = _iterator__ex2g4s_0.i();
-      if (q_1.xu_1.equals(At_SLOT_getInstance()) || q_1.xu_1.equals(At_FLY_getInstance()) || q_1.xu_1.equals(At_RIDE_getInstance())) {
-        var out = q_1.xv_1 >= 0 ? 1 - coerceIn_0((this.cf_1 - q_1.xv_1) / 0.22, 0.0, 1.0) : 1.0;
-        var tmp_14;
-        if (q_1.xu_1.equals(At_RIDE_getInstance()) || (q_1.xu_1.equals(At_FLY_getInstance()) && q_1.kv_1 < 0 && q_1.yv_1 == null)) {
-          var tmp_15 = this.yi_1;
-          var tmp_16 = this.cj_1;
-          var tmp_17;
-          if (q_1.xu_1.equals(At_RIDE_getInstance())) {
-            tmp_17 = 1.0;
+    var _iterator__ex2g4s_1 = this.hi_1.s1().g();
+    while (_iterator__ex2g4s_1.h()) {
+      var q_1 = _iterator__ex2g4s_1.i();
+      if (q_1.hv_1.equals(At_SLOT_getInstance()) || q_1.hv_1.equals(At_FLY_getInstance()) || q_1.hv_1.equals(At_RIDE_getInstance())) {
+        var out = q_1.qw_1 >= 0 ? 1 - coerceIn_0((this.ef_1 - q_1.qw_1) / 0.22, 0.0, 1.0) : 1.0;
+        var tmp_22;
+        if (q_1.hv_1.equals(At_RIDE_getInstance()) || (q_1.hv_1.equals(At_FLY_getInstance()) && q_1.uv_1 < 0 && q_1.rw_1 == null)) {
+          var tmp_23 = this.aj_1;
+          var tmp_24 = this.ej_1;
+          var tmp_25;
+          if (q_1.hv_1.equals(At_RIDE_getInstance())) {
+            tmp_25 = 1.0;
           } else {
-            var tmp_18 = this.cf_1 - q_1.iv_1;
+            var tmp_26 = this.ef_1 - q_1.sv_1;
             // Inline function 'kotlin.math.max' call
-            var b_4 = q_1.jv_1 - q_1.iv_1;
-            var tmp$ret$11 = Math.max(0.01, b_4);
-            tmp_17 = coerceIn_0(tmp_18 / tmp$ret$11, 0.0, 1.0);
+            var b_5 = q_1.tv_1 - q_1.sv_1;
+            var tmp$ret$17 = Math.max(0.01, b_5);
+            tmp_25 = coerceIn_0(tmp_26 / tmp$ret$17, 0.0, 1.0);
           }
-          tmp_14 = mixed(tmp_15, tmp_16, tmp_17);
-        } else if (q_1.xu_1.equals(At_FLY_getInstance()) && !(this.ci_1 == null) && q_1.yv_1 == null) {
-          var tmp_19 = this.cj_1;
-          var tmp0_2 = this.yi_1;
+          tmp_22 = mixed(tmp_23, tmp_24, tmp_25);
+        } else if (q_1.hv_1.equals(At_FLY_getInstance()) && !(this.ei_1 == null) && q_1.rw_1 == null) {
+          var tmp_27 = this.ej_1;
+          var tmp0_5 = this.aj_1;
           // Inline function 'kotlin.math.min' call
-          var b_5 = this.si_1 * 0.94;
-          var tmp_20 = Math.min(tmp0_2, b_5);
-          var tmp_21 = this.cf_1 - q_1.iv_1;
+          var b_6 = this.ui_1 * 0.94;
+          var tmp_28 = Math.min(tmp0_5, b_6);
+          var tmp_29 = this.ef_1 - q_1.sv_1;
           // Inline function 'kotlin.math.max' call
-          var b_6 = q_1.jv_1 - q_1.iv_1;
-          var tmp$ret$13 = Math.max(0.01, b_6);
-          tmp_14 = mixed(tmp_19, tmp_20, coerceIn_0(tmp_21 / tmp$ret$13, 0.0, 1.0));
+          var b_7 = q_1.tv_1 - q_1.sv_1;
+          var tmp$ret$19 = Math.max(0.01, b_7);
+          tmp_22 = mixed(tmp_27, tmp_28, coerceIn_0(tmp_29 / tmp$ret$19, 0.0, 1.0));
         } else {
-          var tmp0_3 = this.yi_1;
+          var tmp0_6 = this.aj_1;
           // Inline function 'kotlin.math.min' call
-          var b_7 = this.si_1 * 0.94;
-          tmp_14 = Math.min(tmp0_3, b_7);
+          var b_8 = this.ui_1 * 0.94;
+          tmp_22 = Math.min(tmp0_6, b_8);
         }
-        var z = tmp_14;
-        if (!(this.ci_1 == null) && !this.gf_1 && q_1.xu_1.equals(At_SLOT_getInstance()) && q_1.xv_1 < 0 && this.ci_1.fc(q_1.bv_1)) {
-          var tmp_22 = q_1.yu_1;
-          var tmp_23 = q_1.zu_1;
-          var tmp_24 = this.si_1 * 0.43;
-          var tmp_25 = this.si_1 * 0.43;
-          var tmp_26 = this.si_1 * 0.16;
-          var tmp_27 = this.si_1 * 0.09;
+        var z = tmp_22;
+        if (!(this.ei_1 == null) && !this.if_1 && q_1.hv_1.equals(At_SLOT_getInstance()) && q_1.qw_1 < 0 && this.ei_1.fc(q_1.lv_1)) {
+          var tmp_30 = q_1.iv_1;
+          var tmp_31 = q_1.jv_1;
+          var tmp_32 = this.ui_1 * 0.43;
+          var tmp_33 = this.ui_1 * 0.43;
+          var tmp_34 = this.ui_1 * 0.16;
+          var tmp_35 = this.ui_1 * 0.09;
           // Inline function 'kotlin.math.sin' call
-          var x_2 = this.cf_1 * 3.4;
-          var tmp$ret$15 = Math.sin(x_2);
-          p.mt(tmp_22, tmp_23, tmp_24, tmp_25, tmp_26, tmp_27, 16774056, 0.6 + 0.3 * tmp$ret$15);
+          var x_2 = this.ef_1 * 3.4;
+          var tmp$ret$21 = Math.sin(x_2);
+          p.wt(tmp_30, tmp_31, tmp_32, tmp_33, tmp_34, tmp_35, 16774056, 0.6 + 0.3 * tmp$ret$21);
         }
-        reel(this, p, q_1, q_1.yu_1, q_1.zu_1, z * (1 + 0.16 * q_1.mv_1) * (0.5 + 0.5 * out), 1.0, out, 0);
+        reel(this, p, q_1, q_1.iv_1, q_1.jv_1, z * (1 + 0.16 * q_1.wv_1) * (0.5 + 0.5 * out), 1.0, out, 0);
       }
     }
   };
@@ -13452,62 +13978,62 @@ if (typeof Math.hypot === 'undefined') {
     Enum.call(this, name, ordinal);
   }
   function Yarn() {
-    this.xw_1 = At_TABLE_getInstance();
-    this.yw_1 = 0.0;
-    this.zw_1 = 0.0;
-    this.ax_1 = -1;
-    this.bx_1 = -1;
-    this.cx_1 = 0.0;
-    this.dx_1 = 0.0;
-    this.ex_1 = false;
-    this.fx_1 = true;
-    this.gx_1 = 0.0;
-    this.hx_1 = 0;
+    this.ux_1 = At_TABLE_getInstance();
+    this.vx_1 = 0.0;
+    this.wx_1 = 0.0;
+    this.xx_1 = -1;
+    this.yx_1 = -1;
+    this.zx_1 = 0.0;
+    this.ay_1 = 0.0;
+    this.by_1 = false;
+    this.cy_1 = true;
+    this.dy_1 = 0.0;
+    this.ey_1 = 0;
   }
   function Basket() {
-    this.ix_1 = -1;
-    this.jx_1 = 0;
-    this.kx_1 = 0.0;
-    this.lx_1 = 0.0;
-    this.mx_1 = 0.0;
-    this.nx_1 = -9.0;
+    this.fy_1 = -1;
+    this.gy_1 = 0;
+    this.hy_1 = 0.0;
+    this.iy_1 = 0.0;
+    this.jy_1 = 0.0;
+    this.ky_1 = -9.0;
   }
   function Act_0(at, kind, a, b, c) {
-    this.ox_1 = at;
-    this.px_1 = kind;
-    this.qx_1 = a;
-    this.rx_1 = b;
-    this.sx_1 = c;
+    this.ly_1 = at;
+    this.my_1 = kind;
+    this.ny_1 = a;
+    this.oy_1 = b;
+    this.py_1 = c;
   }
   function px($this, i) {
-    return $this.wy_1 + i * $this.vy_1;
+    return $this.tz_1 + i * $this.sz_1;
   }
   function bxOf($this, o) {
-    return $this.yy_1 + o * $this.az_1 * 1.06;
+    return $this.vz_1 + o * $this.xz_1 * 1.06;
   }
   function plan_0($this, at, kind, a, b, c) {
-    var i = $this.my_1.k();
-    while (i > 0 && $this.my_1.j(i - 1 | 0).ox_1 > at) {
+    var i = $this.jz_1.k();
+    while (i > 0 && $this.jz_1.j(i - 1 | 0).ly_1 > at) {
       i = i - 1 | 0;
     }
-    $this.my_1.b3(i, new Act_0(at, kind, a, b, c));
+    $this.jz_1.b3(i, new Act_0(at, kind, a, b, c));
   }
   function mid($this, i) {
-    var q = $this.hy_1.j(i);
-    $this.dz_1[0] = $this.ty_1 + q[22] * $this.sy_1;
-    $this.dz_1[1] = $this.uy_1 + q[23] * $this.sy_1;
+    var q = $this.ez_1.j(i);
+    $this.a10_1[0] = $this.qz_1 + q[22] * $this.pz_1;
+    $this.a10_1[1] = $this.rz_1 + q[23] * $this.pz_1;
   }
   function fly($this, p, i, tx, ty, s, c) {
-    var q = $this.hy_1.j(i);
-    var tmp0 = $this.ty_1 + q[0] * $this.sy_1 - tx;
+    var q = $this.ez_1.j(i);
+    var tmp0 = $this.qz_1 + q[0] * $this.pz_1 - tx;
     // Inline function 'kotlin.math.hypot' call
-    var y = $this.uy_1 + q[1] * $this.sy_1 - ty;
+    var y = $this.rz_1 + q[1] * $this.pz_1 - ty;
     var tmp = hypot(tmp0, y);
-    var tmp0_0 = $this.ty_1 + q[44] * $this.sy_1 - tx;
+    var tmp0_0 = $this.qz_1 + q[44] * $this.pz_1 - tx;
     // Inline function 'kotlin.math.hypot' call
-    var y_0 = $this.uy_1 + q[45] * $this.sy_1 - ty;
+    var y_0 = $this.rz_1 + q[45] * $this.pz_1 - ty;
     var far = tmp > hypot(tmp0_0, y_0);
-    var R = 2.7 * $this.sy_1;
+    var R = 2.7 * $this.pz_1;
     var lx = 0.0;
     var ly = 0.0;
     var inductionVariable = 0;
@@ -13518,21 +14044,21 @@ if (typeof Math.hypot === 'undefined') {
         var n = far ? 22 - j | 0 : j;
         var e = ease(s * 1.7 - j * 0.7 / 22);
         var a = j * 0.95 + s * 7;
-        var o = $this.vy_1 * (0.3 - 0.22 * j / 22);
-        var tmp_0 = $this.ty_1 + q[imul(2, n)] * $this.sy_1;
+        var o = $this.sz_1 * (0.3 - 0.22 * j / 22);
+        var tmp_0 = $this.qz_1 + q[imul(2, n)] * $this.pz_1;
         // Inline function 'kotlin.math.cos' call
         var tmp$ret$2 = Math.cos(a);
         var x = mixed(tmp_0, tx + tmp$ret$2 * o, e);
-        var tmp_1 = $this.uy_1 + q[imul(2, n) + 1 | 0] * $this.sy_1;
+        var tmp_1 = $this.rz_1 + q[imul(2, n) + 1 | 0] * $this.pz_1;
         // Inline function 'kotlin.math.sin' call
         var tmp$ret$3 = Math.sin(a);
         var tmp_2 = mixed(tmp_1, ty + tmp$ret$3 * o, e);
         // Inline function 'kotlin.math.sin' call
         var x_0 = e * 3.141592653589793;
-        var y_1 = tmp_2 - Math.sin(x_0) * $this.sy_1 * 6;
+        var y_1 = tmp_2 - Math.sin(x_0) * $this.pz_1 * 6;
         if (j > 0) {
-          p.ht(lx, ly, x, y_1, R * 1.12, 0.0, shade(get_PALETTE()[c], 0.5), 1.0, 1.0, true);
-          p.it(lx, ly, x, y_1, R * (1 - 0.2 * e), j * R * 2, get_PALETTE()[c]);
+          p.rt(lx, ly, x, y_1, R * 1.12, 0.0, shade(get_PALETTE()[c], 0.5), 1.0, 1.0, true);
+          p.st(lx, ly, x, y_1, R * (1 - 0.2 * e), j * R * 2, get_PALETTE()[c]);
         }
         lx = x;
         ly = y_1;
@@ -13545,7 +14071,7 @@ if (typeof Math.hypot === 'undefined') {
       do {
         var j = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
-        p.ht(dx + q[imul(2, j)] * $this.sy_1, dy + q[imul(2, j) + 1 | 0] * $this.sy_1 + r * 0.35, dx + q[imul(2, j) + 2 | 0] * $this.sy_1, dy + q[imul(2, j) + 3 | 0] * $this.sy_1 + r * 0.35, r * 1.12, 0.0, 3809608, 1.0, 0.28, true);
+        p.rt(dx + q[imul(2, j)] * $this.pz_1, dy + q[imul(2, j) + 1 | 0] * $this.pz_1 + r * 0.35, dx + q[imul(2, j) + 2 | 0] * $this.pz_1, dy + q[imul(2, j) + 3 | 0] * $this.pz_1 + r * 0.35, r * 1.12, 0.0, 3809608, 1.0, 0.28, true);
       }
        while (inductionVariable < 22);
     var edge = warn ? 16774056 : shade(rgb, 0.5);
@@ -13555,7 +14081,7 @@ if (typeof Math.hypot === 'undefined') {
       do {
         var j_0 = inductionVariable_0;
         inductionVariable_0 = inductionVariable_0 + 1 | 0;
-        p.ht(dx + q[imul(2, j_0)] * $this.sy_1, dy + q[imul(2, j_0) + 1 | 0] * $this.sy_1, dx + q[imul(2, j_0) + 2 | 0] * $this.sy_1, dy + q[imul(2, j_0) + 3 | 0] * $this.sy_1, r * w, 0.0, edge, 1.0, 1.0, true);
+        p.rt(dx + q[imul(2, j_0)] * $this.pz_1, dy + q[imul(2, j_0) + 1 | 0] * $this.pz_1, dx + q[imul(2, j_0) + 2 | 0] * $this.pz_1, dy + q[imul(2, j_0) + 3 | 0] * $this.pz_1, r * w, 0.0, edge, 1.0, 1.0, true);
       }
        while (inductionVariable_0 < 22);
     var a = 0.0;
@@ -13567,43 +14093,43 @@ if (typeof Math.hypot === 'undefined') {
         var x = q[imul(2, j_1) + 2 | 0] - q[imul(2, j_1)];
         var y = q[imul(2, j_1) + 3 | 0] - q[imul(2, j_1) + 1 | 0];
         // Inline function 'kotlin.math.hypot' call
-        var n = hypot(x, y) * $this.sy_1;
-        p.it(dx + q[imul(2, j_1)] * $this.sy_1, dy + q[imul(2, j_1) + 1 | 0] * $this.sy_1, dx + q[imul(2, j_1) + 2 | 0] * $this.sy_1, dy + q[imul(2, j_1) + 3 | 0] * $this.sy_1, r, a + n / 2, rgb, light);
+        var n = hypot(x, y) * $this.pz_1;
+        p.st(dx + q[imul(2, j_1)] * $this.pz_1, dy + q[imul(2, j_1) + 1 | 0] * $this.pz_1, dx + q[imul(2, j_1) + 2 | 0] * $this.pz_1, dy + q[imul(2, j_1) + 3 | 0] * $this.pz_1, r, a + n / 2, rgb, light);
         a = a + n;
       }
        while (inductionVariable_1 < 22);
   }
   function basket($this, p, x, y, s, c, filled, light, alpha) {
     var rgb = get_PALETTE()[c];
-    p.ct(x, y + s * 0.2, s * 0.44, s * 0.3, s * 0.16, s * 0.12, 0.3 * alpha);
-    p.bt(x, y - s * 0.14, s * 0.44, s * 0.16, s * 0.14, shade(rgb, 0.42), alpha);
+    p.mt(x, y + s * 0.2, s * 0.44, s * 0.3, s * 0.16, s * 0.12, 0.3 * alpha);
+    p.lt(x, y - s * 0.14, s * 0.44, s * 0.16, s * 0.14, shade(rgb, 0.42), alpha);
     var inductionVariable = 0;
     if (inductionVariable < filled)
       do {
         var n = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
-        $this.ww(p, x + (n - (filled - 1 | 0) / 2.0) * s * 0.25, y - s * 0.2, s * 0.15, c, n * 0.3, 1.05, alpha);
+        $this.tx(p, x + (n - (filled - 1 | 0) / 2.0) * s * 0.25, y - s * 0.2, s * 0.15, c, n * 0.3, 1.05, alpha);
       }
        while (inductionVariable < filled);
-    p.lt(x, y + s * 0.14, s * 0.42, s * 0.27, s * 0.13, s * 0.085, blend(rgb, 16773336, 0.12), light, alpha);
-    p.it(x - s * 0.41, y - s * 0.1, x + s * 0.41, y - s * 0.1, s * 0.055, 0.0, blend(rgb, 16777215, 0.2), light, alpha);
-    if (s > $this.az_1 * 0.7) {
+    p.vt(x, y + s * 0.14, s * 0.42, s * 0.27, s * 0.13, s * 0.085, blend(rgb, 16773336, 0.12), light, alpha);
+    p.st(x - s * 0.41, y - s * 0.1, x + s * 0.41, y - s * 0.1, s * 0.055, 0.0, blend(rgb, 16777215, 0.2), light, alpha);
+    if (s > $this.xz_1 * 0.7) {
       var inductionVariable_0 = 0;
       if (inductionVariable_0 <= 2)
         do {
           var n_0 = inductionVariable_0;
           inductionVariable_0 = inductionVariable_0 + 1 | 0;
-          p.bt(x + (n_0 - 1 | 0) * s * 0.19, y + s * 0.16, s * 0.065, s * 0.065, s * 0.065, n_0 < filled ? 16777215 : shade(rgb, 0.5), alpha, s * 0.016, 16777215);
+          p.lt(x + (n_0 - 1 | 0) * s * 0.19, y + s * 0.16, s * 0.065, s * 0.065, s * 0.065, n_0 < filled ? 16777215 : shade(rgb, 0.5), alpha, s * 0.016, 16777215);
         }
          while (inductionVariable_0 <= 2);
     }
-    if ($this.ef_1) {
-      p.tt(15 + c | 0, x, y + s * 0.16, s * 0.2, 16777215, alpha);
+    if ($this.gf_1) {
+      p.du(15 + c | 0, x, y + s * 0.16, s * 0.2, 16777215, alpha);
     }
   }
   function Companion_19() {
-    this.ez_1 = 22;
-    this.fz_1 = 100;
+    this.b10_1 = 22;
+    this.c10_1 = 100;
   }
   var Companion_instance_19;
   function Companion_getInstance_19() {
@@ -13627,35 +14153,35 @@ if (typeof Math.hypot === 'undefined') {
   }
   function Mess(k, stripes) {
     Show.call(this, k, stripes);
-    this.fy_1 = k;
-    this.gy_1 = this.fy_1.sn_1;
+    this.cz_1 = k;
+    this.dz_1 = this.cz_1.bo_1;
     var tmp = this;
     // Inline function 'kotlin.collections.map' call
-    var this_0 = this.gy_1.do_1;
+    var this_0 = this.dz_1.mo_1;
     // Inline function 'kotlin.collections.mapTo' call
     var destination = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_0, 10));
     var _iterator__ex2g4s = this_0.g();
     while (_iterator__ex2g4s.h()) {
       var item = _iterator__ex2g4s.i();
-      var tmp$ret$2 = Curve_instance.od(item.io_1, 22);
+      var tmp$ret$2 = Curve_instance.od(item.ro_1, 22);
       destination.f(tmp$ret$2);
     }
-    tmp.hy_1 = destination;
+    tmp.ez_1 = destination;
     var tmp_0 = this;
     // Inline function 'kotlin.collections.map' call
-    var this_1 = this.gy_1.do_1;
+    var this_1 = this.dz_1.mo_1;
     // Inline function 'kotlin.collections.mapTo' call
     var destination_0 = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_1, 10));
     var _iterator__ex2g4s_0 = this_1.g();
     while (_iterator__ex2g4s_0.h()) {
       var item_0 = _iterator__ex2g4s_0.i();
-      var tmp$ret$5 = Curve_instance.pd(item_0.io_1);
+      var tmp$ret$5 = Curve_instance.pd(item_0.ro_1);
       destination_0.f(tmp$ret$5);
     }
-    tmp_0.iy_1 = destination_0;
+    tmp_0.fz_1 = destination_0;
     var tmp_1 = this;
     // Inline function 'kotlin.collections.mapIndexed' call
-    var this_2 = this.gy_1.do_1;
+    var this_2 = this.dz_1.mo_1;
     // Inline function 'kotlin.collections.mapIndexedTo' call
     var destination_1 = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_2, 10));
     var index = 0;
@@ -13667,130 +14193,130 @@ if (typeof Math.hypot === 'undefined') {
       var i = checkIndexOverflow(_unary__edvuaz);
       // Inline function 'kotlin.also' call
       var this_3 = new Yarn();
-      this_3.xw_1 = this.fy_1.no(i) ? At_TABLE_getInstance() : At_GONE_getInstance_0();
-      this_3.fx_1 = !item_1.ko_1 || this.fy_1.oo(i);
+      this_3.ux_1 = this.cz_1.wo(i) ? At_TABLE_getInstance() : At_GONE_getInstance_0();
+      this_3.cy_1 = !item_1.to_1 || this.cz_1.xo(i);
       destination_1.f(this_3);
     }
-    tmp_1.jy_1 = destination_1;
+    tmp_1.gz_1 = destination_1;
     var tmp_2 = this;
     var tmp_3 = 0;
-    var tmp_4 = this.gy_1.fo_1;
+    var tmp_4 = this.dz_1.oo_1;
     // Inline function 'kotlin.arrayOfNulls' call
     var tmp_5 = Array(tmp_4);
     while (tmp_3 < tmp_4) {
       var tmp_6 = tmp_3;
       // Inline function 'kotlin.also' call
       var this_4 = new Basket();
-      this_4.ix_1 = this.fy_1.vn_1[tmp_6];
-      this_4.jx_1 = this.fy_1.wn_1[tmp_6];
+      this_4.fy_1 = this.cz_1.eo_1[tmp_6];
+      this_4.gy_1 = this.cz_1.fo_1[tmp_6];
       tmp_5[tmp_6] = this_4;
       tmp_3 = tmp_3 + 1 | 0;
     }
-    tmp_2.ky_1 = tmp_5;
-    this.ly_1 = this.fy_1.xn_1;
-    this.my_1 = ArrayList_init_$Create$();
-    this.ny_1 = new Float32Array(this.gy_1.fo_1);
-    this.oy_1 = new Float32Array(10);
-    this.py_1 = -9.0;
-    this.qy_1 = -1;
-    this.ry_1 = this.gy_1.eo_1.length;
+    tmp_2.hz_1 = tmp_5;
+    this.iz_1 = this.cz_1.go_1;
+    this.jz_1 = ArrayList_init_$Create$();
+    this.kz_1 = new Float32Array(this.dz_1.oo_1);
+    this.lz_1 = new Float32Array(10);
+    this.mz_1 = -9.0;
+    this.nz_1 = -1;
+    this.oz_1 = this.dz_1.no_1.length;
     var inductionVariable = 0;
-    var last = this.fy_1.yn_1;
+    var last = this.cz_1.ho_1;
     if (inductionVariable < last)
       do {
         var i_0 = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
-        if (this.fy_1.zn_1[i_0] >= 0) {
+        if (this.cz_1.io_1[i_0] >= 0) {
           // Inline function 'kotlin.let' call
-          var it = this.jy_1.j(this.fy_1.zn_1[i_0]);
-          it.xw_1 = At_PEG_getInstance();
-          it.bx_1 = i_0;
-          it.ex_1 = true;
-          it.fx_1 = true;
+          var it = this.gz_1.j(this.cz_1.io_1[i_0]);
+          it.ux_1 = At_PEG_getInstance();
+          it.yx_1 = i_0;
+          it.by_1 = true;
+          it.cy_1 = true;
         }
       }
        while (inductionVariable < last);
-    this.sy_1 = 1.0;
-    this.ty_1 = 0.0;
-    this.uy_1 = 0.0;
-    this.vy_1 = 1.0;
-    this.wy_1 = 0.0;
-    this.xy_1 = 0.0;
-    this.yy_1 = 0.0;
-    this.zy_1 = 0.0;
-    this.az_1 = 1.0;
-    this.bz_1 = 0.0;
-    this.cz_1 = 1.0;
-    this.dz_1 = new Float32Array(2);
+    this.pz_1 = 1.0;
+    this.qz_1 = 0.0;
+    this.rz_1 = 0.0;
+    this.sz_1 = 1.0;
+    this.tz_1 = 0.0;
+    this.uz_1 = 0.0;
+    this.vz_1 = 0.0;
+    this.wz_1 = 0.0;
+    this.xz_1 = 1.0;
+    this.yz_1 = 0.0;
+    this.zz_1 = 1.0;
+    this.a10_1 = new Float32Array(2);
   }
-  protoOf(Mess).nw = function () {
-    return this.ry_1;
+  protoOf(Mess).kx = function () {
+    return this.oz_1;
   };
-  protoOf(Mess).ow = function () {
-    var ww = this.kf_1 - this.if_1;
-    var hh = this.lf_1 - this.jf_1;
-    var spots = this.gy_1.go_1 + 1 | 0;
-    var right = this.qw() ? this.if_1 + ww * this.pw() : this.kf_1;
-    var across = 0.95 / (this.gy_1.fo_1 * 1.06 + 1.77);
+  protoOf(Mess).lx = function () {
+    var ww = this.mf_1 - this.kf_1;
+    var hh = this.nf_1 - this.lf_1;
+    var spots = this.dz_1.po_1 + 1 | 0;
+    var right = this.nx() ? this.kf_1 + ww * this.mx() : this.mf_1;
+    var across = 0.95 / (this.dz_1.oo_1 * 1.06 + 1.77);
     var cx;
     var mid;
-    if (this.qw()) {
-      var rw = this.kf_1 - right;
-      mid = (right + this.kf_1) / 2;
+    if (this.nx()) {
+      var rw = this.mf_1 - right;
+      mid = (right + this.mf_1) / 2;
       var tmp = this;
       var tmp0 = rw * 0.95 / spots;
       // Inline function 'kotlin.math.min' call
       var b = hh * 0.2;
-      tmp.vy_1 = Math.min(tmp0, b);
+      tmp.sz_1 = Math.min(tmp0, b);
       var tmp_0 = this;
       var tmp0_0 = rw * across;
       // Inline function 'kotlin.math.min' call
       var b_0 = hh * 0.34;
-      tmp_0.az_1 = Math.min(tmp0_0, b_0);
+      tmp_0.xz_1 = Math.min(tmp0_0, b_0);
       var tmp_1 = this;
-      var tmp0_1 = (right - this.if_1) * 0.97 / 100.0;
+      var tmp0_1 = (right - this.kf_1) * 0.97 / 100.0;
       // Inline function 'kotlin.math.min' call
       var b_1 = hh * 0.98 / 104.0;
-      tmp_1.sy_1 = Math.min(tmp0_1, b_1);
-      cx = (this.if_1 + right) / 2;
-      this.uy_1 = this.jf_1 + (hh - 104.0 * this.sy_1) / 2;
-      this.zy_1 = this.jf_1 + hh * 0.3;
-      this.xy_1 = this.jf_1 + hh * 0.72;
+      tmp_1.pz_1 = Math.min(tmp0_1, b_1);
+      cx = (this.kf_1 + right) / 2;
+      this.rz_1 = this.lf_1 + (hh - 104.0 * this.pz_1) / 2;
+      this.wz_1 = this.lf_1 + hh * 0.3;
+      this.uz_1 = this.lf_1 + hh * 0.72;
     } else {
-      mid = (this.if_1 + this.kf_1) / 2;
+      mid = (this.kf_1 + this.mf_1) / 2;
       cx = mid;
       var tmp_2 = this;
       var tmp0_2 = ww * 0.97 / spots;
       // Inline function 'kotlin.math.min' call
       var b_2 = hh * 0.105;
-      tmp_2.vy_1 = Math.min(tmp0_2, b_2);
+      tmp_2.sz_1 = Math.min(tmp0_2, b_2);
       var tmp_3 = this;
       var tmp0_3 = ww * across;
       // Inline function 'kotlin.math.min' call
       var b_3 = hh * 0.135;
-      tmp_3.az_1 = Math.min(tmp0_3, b_3);
-      var room = hh - this.vy_1 * 1.5 - this.az_1 * 1.22;
+      tmp_3.xz_1 = Math.min(tmp0_3, b_3);
+      var room = hh - this.sz_1 * 1.5 - this.xz_1 * 1.22;
       var tmp_4 = this;
       var tmp0_4 = ww * 0.985 / 100.0;
       // Inline function 'kotlin.math.min' call
       var b_4 = room * 0.97 / 104.0;
-      tmp_4.sy_1 = Math.min(tmp0_4, b_4);
-      var slack = (room - this.sy_1 * 104.0) / 2;
-      this.zy_1 = this.jf_1 + this.az_1 * 0.62 + slack * 0.5;
-      this.uy_1 = this.jf_1 + this.az_1 * 1.22 + slack;
-      this.xy_1 = this.lf_1 - this.vy_1 * 0.72 - slack * 0.5;
+      tmp_4.pz_1 = Math.min(tmp0_4, b_4);
+      var slack = (room - this.pz_1 * 104.0) / 2;
+      this.wz_1 = this.lf_1 + this.xz_1 * 0.62 + slack * 0.5;
+      this.rz_1 = this.lf_1 + this.xz_1 * 1.22 + slack;
+      this.uz_1 = this.nf_1 - this.sz_1 * 0.72 - slack * 0.5;
     }
-    this.ty_1 = cx - 100.0 * this.sy_1 / 2;
-    this.wy_1 = mid - (spots - 1 | 0) * this.vy_1 / 2;
-    this.cz_1 = this.az_1 * 0.52;
-    var whole = this.gy_1.fo_1 * this.az_1 * 1.06 + 3.4 * this.cz_1;
-    this.yy_1 = mid - whole / 2 + this.az_1 * 0.53;
-    this.bz_1 = this.yy_1 + this.gy_1.fo_1 * this.az_1 * 1.06 - this.az_1 * 0.53 + this.cz_1 * 0.62;
+    this.qz_1 = cx - 100.0 * this.pz_1 / 2;
+    this.tz_1 = mid - (spots - 1 | 0) * this.sz_1 / 2;
+    this.zz_1 = this.xz_1 * 0.52;
+    var whole = this.dz_1.oo_1 * this.xz_1 * 1.06 + 3.4 * this.zz_1;
+    this.vz_1 = mid - whole / 2 + this.xz_1 * 0.53;
+    this.yz_1 = this.vz_1 + this.dz_1.oo_1 * this.xz_1 * 1.06 - this.xz_1 * 0.53 + this.zz_1 * 0.62;
   };
-  protoOf(Mess).zk = function () {
+  protoOf(Mess).gl = function () {
     var tmp;
-    if (this.my_1.q()) {
-      var tmp0 = this.jy_1;
+    if (this.jz_1.q()) {
+      var tmp0 = this.gz_1;
       var tmp$ret$0;
       $l$block_0: {
         // Inline function 'kotlin.collections.none' call
@@ -13807,7 +14333,7 @@ if (typeof Math.hypot === 'undefined') {
         var _iterator__ex2g4s = tmp0.g();
         while (_iterator__ex2g4s.h()) {
           var element = _iterator__ex2g4s.i();
-          if (element.xw_1.equals(At_FLY_getInstance_0())) {
+          if (element.ux_1.equals(At_FLY_getInstance_0())) {
             tmp$ret$0 = false;
             break $l$block_0;
           }
@@ -13820,8 +14346,8 @@ if (typeof Math.hypot === 'undefined') {
     }
     return tmp;
   };
-  protoOf(Mess).ij = function (tape) {
-    var last = this.cf_1;
+  protoOf(Mess).pj = function (tape) {
+    var last = this.ef_1;
     var i = 0;
     while (i < tape.pb_1) {
       var d = tape.ob_1;
@@ -13830,156 +14356,156 @@ if (typeof Math.hypot === 'undefined') {
       var c = d[i + 3 | 0];
       switch (d[i]) {
         case 6:
-          var y = this.jy_1.j(a);
+          var y = this.gz_1.j(a);
           var tmp;
-          if (y.xw_1.equals(At_TABLE_getInstance())) {
-            tmp = this.cf_1;
+          if (y.ux_1.equals(At_TABLE_getInstance())) {
+            tmp = this.ef_1;
           } else {
             var tmp0 = last;
             // Inline function 'kotlin.math.max' call
-            var b_0 = this.ny_1[b];
+            var b_0 = this.kz_1[b];
             var tmp0_0 = Math.max(tmp0, b_0);
             // Inline function 'kotlin.math.max' call
-            var b_1 = y.zw_1 + 0.02;
+            var b_1 = y.wx_1 + 0.02;
             tmp = Math.max(tmp0_0, b_1);
           }
 
           var go = tmp;
-          var tmp0_1 = go + (y.xw_1.equals(At_TABLE_getInstance()) ? 0.52 : 0.3);
+          var tmp0_1 = go + (y.ux_1.equals(At_TABLE_getInstance()) ? 0.52 : 0.3);
           // Inline function 'kotlin.math.max' call
 
-          var b_2 = this.ny_1[b] + 0.06;
+          var b_2 = this.kz_1[b] + 0.06;
           var land = Math.max(tmp0_1, b_2);
           plan_0(this, go, 6, a, b, 0);
-          y.zw_1 = land;
+          y.wx_1 = land;
           plan_0(this, land, 100, a, b, c);
-          last = land - (y.xw_1.equals(At_TABLE_getInstance()) ? 0.0 : 0.16);
-          if (y.bx_1 >= 0) {
-            var tmp_0 = y.bx_1;
-            var tmp0_2 = this.oy_1[y.bx_1];
+          last = land - (y.ux_1.equals(At_TABLE_getInstance()) ? 0.0 : 0.16);
+          if (y.yx_1 >= 0) {
+            var tmp_0 = y.yx_1;
+            var tmp0_2 = this.lz_1[y.yx_1];
             // Inline function 'kotlin.math.max' call
             var b_3 = go + 0.1;
             var tmp$ret$3 = Math.max(tmp0_2, b_3);
-            this.oy_1[tmp_0] = tmp$ret$3;
+            this.lz_1[tmp_0] = tmp$ret$3;
           }
 
           // Inline function 'kotlin.math.max' call
 
-          var a_0 = this.ny_1[b];
+          var a_0 = this.kz_1[b];
           var tmp$ret$4 = Math.max(a_0, land);
-          this.ny_1[b] = tmp$ret$4;
+          this.kz_1[b] = tmp$ret$4;
           break;
         case 5:
-          var y_0 = this.jy_1.j(a);
+          var y_0 = this.gz_1.j(a);
           var tmp_1 = y_0;
-          var tmp0_3 = this.cf_1 + 0.52;
+          var tmp0_3 = this.ef_1 + 0.52;
           // Inline function 'kotlin.math.max' call
 
-          var b_4 = this.oy_1[b];
-          tmp_1.zw_1 = Math.max(tmp0_3, b_4);
-          plan_0(this, this.cf_1, 5, a, b, 0);
+          var b_4 = this.lz_1[b];
+          tmp_1.wx_1 = Math.max(tmp0_3, b_4);
+          plan_0(this, this.ef_1, 5, a, b, 0);
           break;
         case 7:
-          var at = this.ny_1[a] + 0.12;
+          var at = this.kz_1[a] + 0.12;
           plan_0(this, at, 7, a, b, c);
-          this.ny_1[a] = at + 0.34;
-          last = this.ny_1[a];
+          this.kz_1[a] = at + 0.34;
+          last = this.kz_1[a];
           break;
       }
       i = i + 4 | 0;
     }
     var inductionVariable = 0;
-    var last_0 = this.jy_1.k() - 1 | 0;
+    var last_0 = this.gz_1.k() - 1 | 0;
     if (inductionVariable <= last_0)
       do {
         var j = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
-        if (!this.jy_1.j(j).fx_1 && this.fy_1.oo(j)) {
-          this.jy_1.j(j).fx_1 = true;
-          this.jy_1.j(j).gx_1 = 1.0;
+        if (!this.gz_1.j(j).cy_1 && this.cz_1.xo(j)) {
+          this.gz_1.j(j).cy_1 = true;
+          this.gz_1.j(j).dy_1 = 1.0;
           mid(this, j);
-          this.bf_1.mw(Cue_REVEAL_getInstance(), this.dz_1[0], this.dz_1[1], this.gy_1.do_1.j(j).ho_1);
+          this.df_1.jx(Cue_REVEAL_getInstance(), this.a10_1[0], this.a10_1[1], this.dz_1.mo_1.j(j).qo_1);
         }
       }
        while (inductionVariable <= last_0);
   };
-  protoOf(Mess).rw = function (dt) {
+  protoOf(Mess).ox = function (dt) {
     $l$loop: while (true) {
       var tmp;
       // Inline function 'kotlin.collections.isNotEmpty' call
-      if (!this.my_1.q()) {
-        tmp = this.my_1.j(0).ox_1 <= this.cf_1;
+      if (!this.jz_1.q()) {
+        tmp = this.jz_1.j(0).ly_1 <= this.ef_1;
       } else {
         tmp = false;
       }
       if (!tmp) {
         break $l$loop;
       }
-      var a = this.my_1.o2(0);
-      switch (a.px_1) {
+      var a = this.jz_1.o2(0);
+      switch (a.my_1) {
         case 6:
         case 5:
-          var y = this.jy_1.j(a.qx_1);
-          if (y.xw_1.equals(At_PEG_getInstance())) {
-            y.cx_1 = px(this, y.bx_1);
-            y.dx_1 = this.xy_1;
-            y.ex_1 = true;
+          var y = this.gz_1.j(a.ny_1);
+          if (y.ux_1.equals(At_PEG_getInstance())) {
+            y.zx_1 = px(this, y.yx_1);
+            y.ay_1 = this.uz_1;
+            y.by_1 = true;
           }
 
-          y.xw_1 = At_FLY_getInstance_0();
-          y.yw_1 = this.cf_1;
-          if (a.px_1 === 6) {
-            y.ax_1 = a.rx_1;
-            y.bx_1 = -1;
+          y.ux_1 = At_FLY_getInstance_0();
+          y.vx_1 = this.ef_1;
+          if (a.my_1 === 6) {
+            y.xx_1 = a.oy_1;
+            y.yx_1 = -1;
           } else
-            y.bx_1 = a.rx_1;
-          mid(this, a.qx_1);
-          this.bf_1.mw(Cue_SEND_getInstance(), this.dz_1[0], this.dz_1[1], this.gy_1.do_1.j(a.qx_1).ho_1);
+            y.yx_1 = a.oy_1;
+          mid(this, a.ny_1);
+          this.df_1.jx(Cue_SEND_getInstance(), this.a10_1[0], this.a10_1[1], this.dz_1.mo_1.j(a.ny_1).qo_1);
           break;
         case 100:
-          var o = this.ky_1[a.rx_1];
-          o.jx_1 = a.sx_1;
-          o.mx_1 = 1.0;
-          this.jy_1.j(a.qx_1).xw_1 = At_GONE_getInstance_0();
-          this.bf_1.sw(Cue_DROP_getInstance(), bxOf(this, a.rx_1), this.zy_1, this.gy_1.do_1.j(a.qx_1).ho_1, a.sx_1 / 3.0);
+          var o = this.hz_1[a.oy_1];
+          o.gy_1 = a.py_1;
+          o.jy_1 = 1.0;
+          this.gz_1.j(a.ny_1).ux_1 = At_GONE_getInstance_0();
+          this.df_1.px(Cue_DROP_getInstance(), bxOf(this, a.oy_1), this.wz_1, this.dz_1.mo_1.j(a.ny_1).qo_1, a.py_1 / 3.0);
           break;
         case 7:
-          var o_0 = this.ky_1[a.qx_1];
-          var tmp0 = this.df_1;
+          var o_0 = this.hz_1[a.ny_1];
+          var tmp0 = this.ff_1;
           // Inline function 'kotlin.collections.plusAssign' call
 
-          var element = a.sx_1;
+          var element = a.py_1;
           tmp0.f(element);
-          this.bf_1.mw(Cue_BASKET_getInstance(), bxOf(this, a.qx_1), this.zy_1, a.sx_1);
-          o_0.ix_1 = a.rx_1;
-          o_0.jx_1 = 0;
-          o_0.nx_1 = this.cf_1;
-          if (a.rx_1 >= 0) {
+          this.df_1.jx(Cue_BASKET_getInstance(), bxOf(this, a.ny_1), this.wz_1, a.py_1);
+          o_0.fy_1 = a.oy_1;
+          o_0.gy_1 = 0;
+          o_0.ky_1 = this.ef_1;
+          if (a.oy_1 >= 0) {
             var tmp_0 = this;
-            var tmp0_0 = this.ly_1;
+            var tmp0_0 = this.iz_1;
             // Inline function 'kotlin.math.max' call
-            var b = a.rx_1 + 1 | 0;
-            tmp_0.ly_1 = Math.max(tmp0_0, b);
+            var b = a.oy_1 + 1 | 0;
+            tmp_0.iz_1 = Math.max(tmp0_0, b);
           }
 
           break;
       }
     }
-    var _iterator__ex2g4s = this.jy_1.g();
+    var _iterator__ex2g4s = this.gz_1.g();
     while (_iterator__ex2g4s.h()) {
       var y_0 = _iterator__ex2g4s.i();
       var tmp_1 = y_0;
       // Inline function 'kotlin.math.max' call
-      var b_0 = y_0.gx_1 - dt * 2.5;
-      tmp_1.gx_1 = Math.max(0.0, b_0);
-      if (y_0.xw_1.equals(At_FLY_getInstance_0()) && y_0.ax_1 < 0 && this.cf_1 >= y_0.zw_1) {
-        y_0.xw_1 = At_PEG_getInstance();
-        y_0.ex_1 = true;
-        y_0.gx_1 = 0.6;
-        this.bf_1.mw(Cue_PARK_getInstance(), px(this, y_0.bx_1), this.xy_1);
+      var b_0 = y_0.dy_1 - dt * 2.5;
+      tmp_1.dy_1 = Math.max(0.0, b_0);
+      if (y_0.ux_1.equals(At_FLY_getInstance_0()) && y_0.xx_1 < 0 && this.ef_1 >= y_0.wx_1) {
+        y_0.ux_1 = At_PEG_getInstance();
+        y_0.by_1 = true;
+        y_0.dy_1 = 0.6;
+        this.df_1.jx(Cue_PARK_getInstance(), px(this, y_0.yx_1), this.uz_1);
       }
     }
-    var indexedObject = this.ky_1;
+    var indexedObject = this.hz_1;
     var inductionVariable = 0;
     var last = indexedObject.length;
     while (inductionVariable < last) {
@@ -13987,52 +14513,52 @@ if (typeof Math.hypot === 'undefined') {
       inductionVariable = inductionVariable + 1 | 0;
       var tmp_2 = o_1;
       // Inline function 'kotlin.math.max' call
-      var b_1 = o_1.mx_1 - dt * 3;
-      tmp_2.mx_1 = Math.max(0.0, b_1);
+      var b_1 = o_1.jy_1 - dt * 3;
+      tmp_2.jy_1 = Math.max(0.0, b_1);
     }
   };
-  protoOf(Mess).cm = function (x, y) {
+  protoOf(Mess).km = function (x, y) {
     var tmp;
     var tmp_0;
-    if (!this.gf_1 && this.fy_1.yn_1 === this.gy_1.go_1) {
+    if (!this.if_1 && this.cz_1.ho_1 === this.dz_1.po_1) {
       // Inline function 'kotlin.math.abs' call
-      var x_0 = x - px(this, this.fy_1.yn_1);
-      tmp_0 = Math.abs(x_0) < this.vy_1 / 2;
+      var x_0 = x - px(this, this.cz_1.ho_1);
+      tmp_0 = Math.abs(x_0) < this.sz_1 / 2;
     } else {
       tmp_0 = false;
     }
     if (tmp_0) {
       // Inline function 'kotlin.math.abs' call
-      var x_1 = y - this.xy_1;
-      tmp = Math.abs(x_1) < this.vy_1 * 0.55;
+      var x_1 = y - this.uz_1;
+      tmp = Math.abs(x_1) < this.sz_1 * 0.55;
     } else {
       tmp = false;
     }
     if (tmp)
       return -2;
-    var a = (x - this.ty_1) / this.sy_1;
-    var c = (y - this.uy_1) / this.sy_1;
+    var a = (x - this.qz_1) / this.pz_1;
+    var c = (y - this.rz_1) / this.pz_1;
     if (a < -4 || c < -4 || a > 100.0 + 4 || c > 104.0 + 4)
       return -1;
-    var inductionVariable = this.iy_1.k() - 1 | 0;
+    var inductionVariable = this.fz_1.k() - 1 | 0;
     if (0 <= inductionVariable)
       do {
         var i = inductionVariable;
         inductionVariable = inductionVariable + -1 | 0;
-        if (this.fy_1.no(i) && Curve_instance.qd(a, c, this.iy_1.j(i)) < 2.7 * 1.15)
+        if (this.cz_1.wo(i) && Curve_instance.qd(a, c, this.fz_1.j(i)) < 2.7 * 1.15)
           return i;
       }
        while (0 <= inductionVariable);
     var best = -1;
     var near = 5.5;
     var inductionVariable_0 = 0;
-    var last = this.iy_1.k() - 1 | 0;
+    var last = this.fz_1.k() - 1 | 0;
     if (inductionVariable_0 <= last)
       do {
         var i_0 = inductionVariable_0;
         inductionVariable_0 = inductionVariable_0 + 1 | 0;
-        if (this.fy_1.no(i_0) && (this.gf_1 || this.fy_1.oo(i_0))) {
-          var d = Curve_instance.qd(a, c, this.iy_1.j(i_0));
+        if (this.cz_1.wo(i_0) && (this.if_1 || this.cz_1.xo(i_0))) {
+          var d = Curve_instance.qd(a, c, this.fz_1.j(i_0));
           if (d < near) {
             near = d;
             best = i_0;
@@ -14042,11 +14568,11 @@ if (typeof Math.hypot === 'undefined') {
        while (inductionVariable_0 <= last);
     return best;
   };
-  protoOf(Mess).mh = function (piece) {
-    this.py_1 = this.cf_1;
-    this.qy_1 = piece;
+  protoOf(Mess).oh = function (piece) {
+    this.mz_1 = this.ef_1;
+    this.nz_1 = piece;
     var tmp;
-    if (!this.gf_1 && !this.fy_1.oo(piece)) {
+    if (!this.if_1 && !this.cz_1.xo(piece)) {
       mid(this, piece);
       tmp = Note_COVERED_getInstance();
     } else {
@@ -14054,56 +14580,56 @@ if (typeof Math.hypot === 'undefined') {
     }
     return tmp;
   };
-  protoOf(Mess).su = function (move, out) {
+  protoOf(Mess).cv = function (move, out) {
     mid(this, move);
-    out[0] = this.dz_1[0];
-    out[1] = this.dz_1[1];
-    out[2] = this.sy_1 * 14;
+    out[0] = this.a10_1[0];
+    out[1] = this.a10_1[1];
+    out[2] = this.pz_1 * 14;
   };
-  protoOf(Mess).ru = function (p) {
-    var cx = this.ty_1 + 100.0 * this.sy_1 / 2;
-    var cy = this.uy_1 + 104.0 * this.sy_1 / 2;
-    p.ct(cx, cy + this.sy_1, 100.0 * this.sy_1 / 2, 104.0 * this.sy_1 / 2, this.sy_1 * 7, this.sy_1 * 3, 0.3);
-    p.qt(cx, cy, 100.0 * this.sy_1 / 2, 104.0 * this.sy_1 / 2, this.sy_1 * 7, this.sy_1 * 3.4, 16774370);
-    var R = 2.7 * this.sy_1;
+  protoOf(Mess).bv = function (p) {
+    var cx = this.qz_1 + 100.0 * this.pz_1 / 2;
+    var cy = this.rz_1 + 104.0 * this.pz_1 / 2;
+    p.mt(cx, cy + this.pz_1, 100.0 * this.pz_1 / 2, 104.0 * this.pz_1 / 2, this.pz_1 * 7, this.pz_1 * 3, 0.3);
+    p.au(cx, cy, 100.0 * this.pz_1 / 2, 104.0 * this.pz_1 / 2, this.pz_1 * 7, this.pz_1 * 3.4, 16774370);
+    var R = 2.7 * this.pz_1;
     // Inline function 'kotlin.math.max' call
-    var b = 0.35 - this.cf_1 + this.py_1;
+    var b = 0.35 - this.ef_1 + this.mz_1;
     var shake = Math.max(0.0, b);
-    var held = shake > 0 && this.qy_1 >= 0 ? bitwiseAnd(this.gy_1.do_1.j(this.qy_1).jo_1, this.fy_1.un_1) : new Long(0, 0);
+    var held = shake > 0 && this.nz_1 >= 0 ? bitwiseAnd(this.dz_1.mo_1.j(this.nz_1).so_1, this.cz_1.do_1) : new Long(0, 0);
     var inductionVariable = 0;
-    var last = this.hy_1.k() - 1 | 0;
+    var last = this.ez_1.k() - 1 | 0;
     if (inductionVariable <= last)
       $l$loop: do {
         var i = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
-        var y = this.jy_1.j(i);
-        if (!y.xw_1.equals(At_TABLE_getInstance()))
+        var y = this.gz_1.j(i);
+        if (!y.ux_1.equals(At_TABLE_getInstance()))
           continue $l$loop;
-        var q = this.hy_1.j(i);
-        var loose = this.fy_1.oo(i);
-        var rgb = y.fx_1 ? get_PALETTE()[this.gy_1.do_1.j(i).ho_1] : 10722738;
-        var tmp = this.ty_1;
+        var q = this.ez_1.j(i);
+        var loose = this.cz_1.xo(i);
+        var rgb = y.cy_1 ? get_PALETTE()[this.dz_1.mo_1.j(i).qo_1] : 10722738;
+        var tmp = this.qz_1;
         var tmp_0;
-        if (i === this.qy_1) {
+        if (i === this.nz_1) {
           // Inline function 'kotlin.math.sin' call
-          var x = this.cf_1 * 60;
+          var x = this.ef_1 * 60;
           tmp_0 = shake * Math.sin(x) * R;
         } else {
           tmp_0 = 0.0;
         }
         var dx = tmp + tmp_0;
         var warn = equalsLong(bitwiseAnd(shiftRight(held, i), new Long(1, 0)), new Long(1, 0));
-        var tmp_1 = this.uy_1;
-        var tmp_2 = R * (1 + 0.15 * y.gx_1);
-        var tmp_3 = loose || this.gf_1 ? 1.0 : 0.86;
+        var tmp_1 = this.rz_1;
+        var tmp_2 = R * (1 + 0.15 * y.dy_1);
+        var tmp_3 = loose || this.if_1 ? 1.0 : 0.86;
         var tmp_4;
         if (warn) {
           tmp_4 = true;
         } else {
           var tmp_5;
-          if (this.gf_1) {
+          if (this.if_1) {
             // Inline function 'kotlin.math.sin' call
-            var x_0 = this.cf_1 * 5 + i;
+            var x_0 = this.ef_1 * 5 + i;
             tmp_5 = Math.sin(x_0) > 0.6;
           } else {
             tmp_5 = false;
@@ -14111,85 +14637,85 @@ if (typeof Math.hypot === 'undefined') {
           tmp_4 = tmp_5;
         }
         strand(this, p, q, dx, tmp_1, tmp_2, rgb, tmp_3, tmp_4);
-        if (!y.fx_1) {
-          p.tt(12, dx + q[22] * this.sy_1, this.uy_1 + q[23] * this.sy_1, R * 1.9, 16777215);
-        } else if (this.ef_1) {
-          p.tt(15 + this.gy_1.do_1.j(i).ho_1 | 0, dx + q[8] * this.sy_1, this.uy_1 + q[9] * this.sy_1, R * 1.1, 16777215);
-          p.tt(15 + this.gy_1.do_1.j(i).ho_1 | 0, dx + q[36] * this.sy_1, this.uy_1 + q[37] * this.sy_1, R * 1.1, 16777215);
+        if (!y.cy_1) {
+          p.du(12, dx + q[22] * this.pz_1, this.rz_1 + q[23] * this.pz_1, R * 1.9, 16777215);
+        } else if (this.gf_1) {
+          p.du(15 + this.dz_1.mo_1.j(i).qo_1 | 0, dx + q[8] * this.pz_1, this.rz_1 + q[9] * this.pz_1, R * 1.1, 16777215);
+          p.du(15 + this.dz_1.mo_1.j(i).qo_1 | 0, dx + q[36] * this.pz_1, this.rz_1 + q[37] * this.pz_1, R * 1.1, 16777215);
         }
       }
        while (inductionVariable <= last);
-    var x0 = px(this, 0) - this.vy_1 * 0.52;
-    var x1 = px(this, this.gy_1.go_1) + this.vy_1 * 0.52;
-    p.ct((x0 + x1) / 2, this.xy_1 + this.vy_1 * 0.1, (x1 - x0) / 2, this.vy_1 * 0.56, this.vy_1 * 0.2, this.vy_1 * 0.14, 0.28);
-    p.kt((x0 + x1) / 2, this.xy_1 + this.vy_1 * 0.06, (x1 - x0) / 2, this.vy_1 * 0.64, this.vy_1 * 0.2, 14129762);
+    var x0 = px(this, 0) - this.sz_1 * 0.52;
+    var x1 = px(this, this.dz_1.po_1) + this.sz_1 * 0.52;
+    p.mt((x0 + x1) / 2, this.uz_1 + this.sz_1 * 0.1, (x1 - x0) / 2, this.sz_1 * 0.56, this.sz_1 * 0.2, this.sz_1 * 0.14, 0.28);
+    p.ut((x0 + x1) / 2, this.uz_1 + this.sz_1 * 0.06, (x1 - x0) / 2, this.sz_1 * 0.64, this.sz_1 * 0.2, 14129762);
     var inductionVariable_0 = 0;
-    var last_0 = this.gy_1.go_1;
+    var last_0 = this.dz_1.po_1;
     if (inductionVariable_0 <= last_0)
       do {
         var i_0 = inductionVariable_0;
         inductionVariable_0 = inductionVariable_0 + 1 | 0;
-        if (i_0 < this.fy_1.yn_1) {
-          p.bt(px(this, i_0), this.xy_1 - this.vy_1 * 0.02, this.vy_1 * 0.44, this.vy_1 * 0.44, this.vy_1 * 0.44, 9329466, 0.75, this.vy_1 * 0.03, 7226153, -0.12);
+        if (i_0 < this.cz_1.ho_1) {
+          p.lt(px(this, i_0), this.uz_1 - this.sz_1 * 0.02, this.sz_1 * 0.44, this.sz_1 * 0.44, this.sz_1 * 0.44, 9329466, 0.75, this.sz_1 * 0.03, 7226153, -0.12);
         } else {
-          this.uw(p, px(this, i_0), this.xy_1 - this.vy_1 * 0.02, this.vy_1 * 0.96);
+          this.rx(p, px(this, i_0), this.uz_1 - this.sz_1 * 0.02, this.sz_1 * 0.96);
         }
       }
        while (!(i_0 === last_0));
-    this.vw(p, x0 + this.vy_1 * 0.1, x1 - this.vy_1 * 0.1, this.xy_1 + this.vy_1 * 0.56, this.vy_1 * 0.14);
+    this.sx(p, x0 + this.sz_1 * 0.1, x1 - this.sz_1 * 0.1, this.uz_1 + this.sz_1 * 0.56, this.sz_1 * 0.14);
     var inductionVariable_1 = 0;
     if (inductionVariable_1 <= 2)
       $l$loop_0: do {
         var n = inductionVariable_1;
         inductionVariable_1 = inductionVariable_1 + 1 | 0;
-        var id = this.ly_1 + n | 0;
-        if (id >= this.gy_1.eo_1.length)
+        var id = this.iz_1 + n | 0;
+        if (id >= this.dz_1.no_1.length)
           break $l$loop_0;
-        basket(this, p, this.bz_1 + n * this.cz_1 * 0.92, this.zy_1 + this.az_1 * 0.16, this.cz_1 * 0.86, this.gy_1.eo_1[id], 0, 0.92, 1.0 - n * 0.22);
+        basket(this, p, this.yz_1 + n * this.zz_1 * 0.92, this.wz_1 + this.xz_1 * 0.16, this.zz_1 * 0.86, this.dz_1.no_1[id], 0, 0.92, 1.0 - n * 0.22);
       }
        while (inductionVariable_1 <= 2);
-    var more = (this.gy_1.eo_1.length - this.ly_1 | 0) - 3 | 0;
+    var more = (this.dz_1.no_1.length - this.iz_1 | 0) - 3 | 0;
     if (more > 0) {
-      p.xt('+' + more, this.bz_1 + 2.78 * this.cz_1 * 0.92, this.zy_1 + this.az_1 * 0.2, this.cz_1 * 0.34, 16777215);
+      p.hu('+' + more, this.yz_1 + 2.78 * this.zz_1 * 0.92, this.wz_1 + this.xz_1 * 0.2, this.zz_1 * 0.34, 16777215);
     }
     var inductionVariable_2 = 0;
-    var last_1 = this.ky_1.length - 1 | 0;
+    var last_1 = this.hz_1.length - 1 | 0;
     if (inductionVariable_2 <= last_1)
       $l$loop_1: do {
         var o = inductionVariable_2;
         inductionVariable_2 = inductionVariable_2 + 1 | 0;
-        var q_0 = this.ky_1[o];
-        if (q_0.ix_1 < 0)
+        var q_0 = this.hz_1[o];
+        if (q_0.fy_1 < 0)
           continue $l$loop_1;
-        var s = spring((this.cf_1 - q_0.nx_1) / 0.34);
-        basket(this, p, bxOf(this, o), this.zy_1, this.az_1 * s * (1 + 0.07 * q_0.mx_1), this.gy_1.eo_1[q_0.ix_1], q_0.jx_1, 1.0, 1.0);
+        var s = spring((this.ef_1 - q_0.ky_1) / 0.34);
+        basket(this, p, bxOf(this, o), this.wz_1, this.xz_1 * s * (1 + 0.07 * q_0.jy_1), this.dz_1.no_1[q_0.fy_1], q_0.gy_1, 1.0, 1.0);
       }
        while (inductionVariable_2 <= last_1);
     var inductionVariable_3 = 0;
-    var last_2 = this.jy_1.k() - 1 | 0;
+    var last_2 = this.gz_1.k() - 1 | 0;
     if (inductionVariable_3 <= last_2)
       do {
         var i_1 = inductionVariable_3;
         inductionVariable_3 = inductionVariable_3 + 1 | 0;
-        var y_0 = this.jy_1.j(i_1);
-        var c = this.gy_1.do_1.j(i_1).ho_1;
-        if (y_0.xw_1.equals(At_PEG_getInstance())) {
-          this.tw(p, px(this, y_0.bx_1), this.xy_1 - this.vy_1 * 0.04, this.vy_1 * 0.36 * (1 + 0.15 * y_0.gx_1), c);
-        } else if (y_0.xw_1.equals(At_FLY_getInstance_0())) {
-          var tx = y_0.ax_1 >= 0 ? bxOf(this, y_0.ax_1) : px(this, y_0.bx_1);
-          var ty = y_0.ax_1 >= 0 ? this.zy_1 - this.az_1 * 0.1 : this.xy_1;
-          var tmp_6 = this.cf_1 - y_0.yw_1;
+        var y_0 = this.gz_1.j(i_1);
+        var c = this.dz_1.mo_1.j(i_1).qo_1;
+        if (y_0.ux_1.equals(At_PEG_getInstance())) {
+          this.qx(p, px(this, y_0.yx_1), this.uz_1 - this.sz_1 * 0.04, this.sz_1 * 0.36 * (1 + 0.15 * y_0.dy_1), c);
+        } else if (y_0.ux_1.equals(At_FLY_getInstance_0())) {
+          var tx = y_0.xx_1 >= 0 ? bxOf(this, y_0.xx_1) : px(this, y_0.yx_1);
+          var ty = y_0.xx_1 >= 0 ? this.wz_1 - this.xz_1 * 0.1 : this.uz_1;
+          var tmp_6 = this.ef_1 - y_0.vx_1;
           // Inline function 'kotlin.math.max' call
-          var b_0 = y_0.zw_1 - y_0.yw_1;
+          var b_0 = y_0.wx_1 - y_0.vx_1;
           var tmp$ret$3 = Math.max(0.01, b_0);
           var s_0 = coerceIn_0(tmp_6 / tmp$ret$3, 0.0, 1.0);
-          if (y_0.ex_1) {
-            var tmp_7 = mixed(y_0.cx_1, tx, ease(s_0));
-            var tmp_8 = mixed(y_0.dx_1, ty, ease(s_0));
+          if (y_0.by_1) {
+            var tmp_7 = mixed(y_0.zx_1, tx, ease(s_0));
+            var tmp_8 = mixed(y_0.ay_1, ty, ease(s_0));
             // Inline function 'kotlin.math.sin' call
             var x_1 = s_0 * 3.141592653589793;
             var tmp$ret$4 = Math.sin(x_1);
-            this.tw(p, tmp_7, tmp_8 - tmp$ret$4 * this.vy_1 * 0.6, this.vy_1 * 0.34, c, s_0 * 2);
+            this.qx(p, tmp_7, tmp_8 - tmp$ret$4 * this.sz_1 * 0.6, this.sz_1 * 0.34, c, s_0 * 2);
           } else {
             fly(this, p, i_1, tx, ty, s_0, c);
           }
@@ -14270,66 +14796,66 @@ if (typeof Math.hypot === 'undefined') {
     Enum.call(this, name, ordinal);
   }
   function Companion_20() {
-    this.gz_1 = -1;
-    this.hz_1 = -2;
+    this.d10_1 = -1;
+    this.e10_1 = -2;
   }
   var Companion_instance_20;
   function Companion_getInstance_20() {
     return Companion_instance_20;
   }
   function Show(puzzle, stripes) {
-    this.af_1 = puzzle;
-    this.bf_1 = new Cues();
-    this.cf_1 = 0.0;
-    this.df_1 = ArrayList_init_$Create$_1(stripes);
-    this.ef_1 = false;
-    this.ff_1 = true;
+    this.cf_1 = puzzle;
+    this.df_1 = new Cues();
+    this.ef_1 = 0.0;
+    this.ff_1 = ArrayList_init_$Create$_1(stripes);
     this.gf_1 = false;
-    this.hf_1 = null;
-    this.if_1 = 0.0;
-    this.jf_1 = 0.0;
+    this.hf_1 = true;
+    this.if_1 = false;
+    this.jf_1 = null;
     this.kf_1 = 0.0;
     this.lf_1 = 0.0;
+    this.mf_1 = 0.0;
+    this.nf_1 = 0.0;
   }
-  protoOf(Show).lj = function (id) {
+  protoOf(Show).sj = function (id) {
     return true;
   };
-  protoOf(Show).qw = function () {
-    return this.kf_1 - this.if_1 > (this.lf_1 - this.jf_1) * 1.05;
+  protoOf(Show).nx = function () {
+    return this.mf_1 - this.kf_1 > (this.nf_1 - this.lf_1) * 1.05;
   };
-  protoOf(Show).pw = function () {
-    return 0.5 + 0.07 * coerceIn_0(((this.kf_1 - this.if_1) / (this.lf_1 - this.jf_1) - 1.3) / 0.5, 0.0, 1.0);
+  protoOf(Show).mx = function () {
+    return 0.5 + 0.07 * coerceIn_0(((this.mf_1 - this.kf_1) / (this.nf_1 - this.lf_1) - 1.3) / 0.5, 0.0, 1.0);
   };
-  protoOf(Show).yt = function (l, t, r, b) {
-    this.if_1 = l;
-    this.jf_1 = t;
-    this.kf_1 = r;
-    this.lf_1 = b;
+  protoOf(Show).iu = function (l, t, r, b) {
+    this.kf_1 = l;
+    this.lf_1 = t;
+    this.mf_1 = r;
+    this.nf_1 = b;
     if (r - l > 9 && b - t > 9) {
-      this.ow();
+      this.lx();
     }
   };
-  protoOf(Show).qu = function (dt) {
-    this.cf_1 = this.cf_1 + dt;
-    this.rw(dt);
+  protoOf(Show).av = function (dt) {
+    this.ef_1 = this.ef_1 + dt;
+    this.ox(dt);
   };
-  protoOf(Show).jm = function () {
+  protoOf(Show).rm = function () {
   };
-  protoOf(Show).uw = function (p, x, y, s) {
+  protoOf(Show).rx = function (p, x, y, s) {
     // Inline function 'kotlin.math.sin' call
-    var x_0 = this.cf_1 * 4;
+    var x_0 = this.ef_1 * 4;
     var k = 1 + 0.05 * Math.sin(x_0);
-    p.bt(x, y, s * 0.46, s * 0.46, s * 0.16, 8019102, 0.35, s * 0.035, 16777215);
-    p.tt(10, x, y - (this.ff_1 ? s * 0.13 : 0.0), s * 0.3 * k, 10219660);
-    if (this.ff_1) {
-      p.tt(28, x, y + s * 0.2, s * 0.24, 16777215);
+    p.lt(x, y, s * 0.46, s * 0.46, s * 0.16, 8019102, 0.35, s * 0.035, 16777215);
+    p.du(10, x, y - (this.hf_1 ? s * 0.13 : 0.0), s * 0.3 * k, 10219660);
+    if (this.hf_1) {
+      p.du(28, x, y + s * 0.2, s * 0.24, 16777215);
     }
   };
-  protoOf(Show).vw = function (p, x0, x1, y, h) {
-    p.bt((x0 + x1) / 2, y, (x1 - x0) / 2, h / 2, h * 0.3, 4927339, 0.28);
-    var tmp0 = this.nw();
+  protoOf(Show).sx = function (p, x0, x1, y, h) {
+    p.lt((x0 + x1) / 2, y, (x1 - x0) / 2, h / 2, h * 0.3, 4927339, 0.28);
+    var tmp0 = this.kx();
     // Inline function 'kotlin.math.max' call
-    var b = this.df_1.k();
+    var b = this.ff_1.k();
     var tmp$ret$0 = Math.max(tmp0, b);
     var n = coerceAtLeast(tmp$ret$0, 1);
     var w = (x1 - x0) / n;
@@ -14339,58 +14865,62 @@ if (typeof Math.hypot === 'undefined') {
     var b_0 = roundToInt(this_0);
     var k = Math.max(1, b_0);
     var cw = w / k;
-    var inductionVariable = 0;
-    var last = this.df_1.k() - 1 | 0;
-    if (inductionVariable <= last)
-      do {
-        var i = inductionVariable;
-        inductionVariable = inductionVariable + 1 | 0;
-        var inductionVariable_0 = 0;
-        if (inductionVariable_0 < k)
-          do {
-            var j = inductionVariable_0;
-            inductionVariable_0 = inductionVariable_0 + 1 | 0;
-            var inductionVariable_1 = 0;
-            if (inductionVariable_1 <= 1)
-              do {
-                var q = inductionVariable_1;
-                inductionVariable_1 = inductionVariable_1 + 1 | 0;
-                p.et(x0 + i * w + (j + 0.5) * cw, y + (q - 0.5) * h / 2, cw / 2, h / 4, get_PALETTE()[this.df_1.j(i)]);
-              }
-               while (inductionVariable_1 <= 1);
-          }
-           while (inductionVariable_0 < k);
-      }
-       while (inductionVariable <= last);
-  };
-  protoOf(Show).ww = function (p, x, y, r, color, turn, light, alpha) {
-    p.ct(x, y + r * 0.5, r * 0.8, r * 0.55, r * 0.5, r * 0.5, 0.28 * alpha);
-    p.gt(x, y, r, r, r, r * 0.3, turn, get_PALETTE()[color], light, alpha, VOID, VOID, 0.6);
-    if (this.ef_1) {
-      p.tt(15 + color | 0, x, y, r * 0.8, 16777215, alpha);
+    var _iterator__ex2g4s = listOf_0([true, false]).g();
+    while (_iterator__ex2g4s.h()) {
+      var back = _iterator__ex2g4s.i();
+      var inductionVariable = 1;
+      if (0 <= inductionVariable)
+        do {
+          var q = inductionVariable;
+          inductionVariable = inductionVariable + -1 | 0;
+          var inductionVariable_0 = 0;
+          var last = this.ff_1.k() - 1 | 0;
+          if (inductionVariable_0 <= last)
+            do {
+              var i = inductionVariable_0;
+              inductionVariable_0 = inductionVariable_0 + 1 | 0;
+              var inductionVariable_1 = 0;
+              if (inductionVariable_1 < k)
+                do {
+                  var j = inductionVariable_1;
+                  inductionVariable_1 = inductionVariable_1 + 1 | 0;
+                  p.ot(x0 + i * w + (j + 0.5) * cw, y + (q - 0.5) * h / 2, cw / 2, h / 4, get_PALETTE()[this.ff_1.j(i)], VOID, VOID, back, imul(j, 3) + q | 0);
+                }
+                 while (inductionVariable_1 < k);
+            }
+             while (inductionVariable_0 <= last);
+        }
+         while (0 <= inductionVariable);
     }
   };
-  protoOf(Show).tw = function (p, x, y, r, color, turn, light, alpha, $super) {
+  protoOf(Show).tx = function (p, x, y, r, color, turn, light, alpha) {
+    p.mt(x, y + r * 0.5, r * 0.8, r * 0.55, r * 0.5, r * 0.5, 0.28 * alpha);
+    p.qt(x, y, r, r, r, r * 0.3, turn, get_PALETTE()[color], light, alpha, VOID, VOID, 0.6);
+    if (this.gf_1) {
+      p.du(15 + color | 0, x, y, r * 0.8, 16777215, alpha);
+    }
+  };
+  protoOf(Show).qx = function (p, x, y, r, color, turn, light, alpha, $super) {
     turn = turn === VOID ? 0.0 : turn;
     light = light === VOID ? 1.0 : light;
     alpha = alpha === VOID ? 1.0 : alpha;
     var tmp;
     if ($super === VOID) {
-      this.ww(p, x, y, r, color, turn, light, alpha);
+      this.tx(p, x, y, r, color, turn, light, alpha);
       tmp = Unit_instance;
     } else {
-      tmp = $super.ww.call(this, p, x, y, r, color, turn, light, alpha);
+      tmp = $super.tx.call(this, p, x, y, r, color, turn, light, alpha);
     }
     return tmp;
   };
-  protoOf(Show).tu = function (p, x, y, s) {
+  protoOf(Show).dv = function (p, x, y, s) {
     // Inline function 'kotlin.math.sin' call
-    var x_0 = this.cf_1 * 4.2;
+    var x_0 = this.ef_1 * 4.2;
     // Inline function 'kotlin.math.abs' call
     var x_1 = Math.sin(x_0);
     var k = Math.abs(x_1);
-    p.mt(x, y, s * 0.5, s * 0.5, s * 0.25, s * (0.1 + 0.05 * k), 16774056, 0.85);
-    p.tt(16, x, y - s * (0.82 + 0.14 * k), s * 0.42, 16767291, VOID, VOID, 3.141592653589793);
+    p.wt(x, y, s * 0.5, s * 0.5, s * 0.25, s * (0.1 + 0.05 * k), 16774056, 0.85);
+    p.du(16, x, y - s * (0.82 + 0.14 * k), s * 0.42, 16767291, VOID, VOID, 3.141592653589793);
   };
   function Cues() {
     var tmp = this;
@@ -14401,34 +14931,34 @@ if (typeof Math.hypot === 'undefined') {
       tmp_1[tmp_0] = Cue_TAP_getInstance();
       tmp_0 = tmp_0 + 1 | 0;
     }
-    tmp.tk_1 = tmp_1;
-    this.uk_1 = new Float32Array(96);
-    this.vk_1 = new Float32Array(96);
-    this.wk_1 = new Int32Array(96);
-    this.xk_1 = new Float32Array(96);
-    this.yk_1 = 0;
+    tmp.al_1 = tmp_1;
+    this.bl_1 = new Float32Array(96);
+    this.cl_1 = new Float32Array(96);
+    this.dl_1 = new Int32Array(96);
+    this.el_1 = new Float32Array(96);
+    this.fl_1 = 0;
   }
-  protoOf(Cues).sw = function (k, x, y, color, value) {
-    if (this.yk_1 < 96) {
-      this.tk_1[this.yk_1] = k;
-      this.uk_1[this.yk_1] = x;
-      this.vk_1[this.yk_1] = y;
-      this.wk_1[this.yk_1] = color;
-      this.xk_1[this.yk_1] = value;
-      this.yk_1 = this.yk_1 + 1 | 0;
+  protoOf(Cues).px = function (k, x, y, color, value) {
+    if (this.fl_1 < 96) {
+      this.al_1[this.fl_1] = k;
+      this.bl_1[this.fl_1] = x;
+      this.cl_1[this.fl_1] = y;
+      this.dl_1[this.fl_1] = color;
+      this.el_1[this.fl_1] = value;
+      this.fl_1 = this.fl_1 + 1 | 0;
     }
   };
-  protoOf(Cues).mw = function (k, x, y, color, value, $super) {
+  protoOf(Cues).jx = function (k, x, y, color, value, $super) {
     x = x === VOID ? 0.0 : x;
     y = y === VOID ? 0.0 : y;
     color = color === VOID ? -1 : color;
     value = value === VOID ? 0.0 : value;
     var tmp;
     if ($super === VOID) {
-      this.sw(k, x, y, color, value);
+      this.px(k, x, y, color, value);
       tmp = Unit_instance;
     } else {
-      tmp = $super.sw.call(this, k, x, y, color, value);
+      tmp = $super.px.call(this, k, x, y, color, value);
     }
     return tmp;
   };
@@ -14564,26 +15094,26 @@ if (typeof Math.hypot === 'undefined') {
     return Cue_STUCK_instance;
   }
   function Ring(color) {
-    this.iz_1 = color;
-    this.jz_1 = 0.0;
-    this.kz_1 = 0.0;
-    this.lz_1 = 0.0;
-    this.mz_1 = 0.0;
-    this.nz_1 = 0.0;
-    this.oz_1 = -1.0;
-    this.pz_1 = true;
-    this.qz_1 = 0.0;
-    this.rz_1 = 0;
-    this.sz_1 = 0;
-    this.tz_1 = false;
+    this.f10_1 = color;
+    this.g10_1 = 0.0;
+    this.h10_1 = 0.0;
+    this.i10_1 = 0.0;
+    this.j10_1 = 0.0;
+    this.k10_1 = 0.0;
+    this.l10_1 = -1.0;
+    this.m10_1 = true;
+    this.n10_1 = 0.0;
+    this.o10_1 = 0;
+    this.p10_1 = 0;
+    this.q10_1 = false;
   }
   function reveal($this, tell) {
-    var _iterator__ex2g4s = $this.bk_1.g();
+    var _iterator__ex2g4s = $this.ik_1.g();
     $l$loop: while (_iterator__ex2g4s.h()) {
       var p = _iterator__ex2g4s.i();
       var k = p.k() - 1 | 0;
       var tmp0_safe_receiver = lastOrNull_0(p);
-      var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.iz_1;
+      var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.f10_1;
       var tmp;
       if (tmp1_elvis_lhs == null) {
         continue $l$loop;
@@ -14591,12 +15121,12 @@ if (typeof Math.hypot === 'undefined') {
         tmp = tmp1_elvis_lhs;
       }
       var c = tmp;
-      while (k >= 0 && p.j(k).iz_1 === c) {
-        if (!p.j(k).pz_1) {
-          p.j(k).pz_1 = true;
-          p.j(k).qz_1 = 1.0;
+      while (k >= 0 && p.j(k).f10_1 === c) {
+        if (!p.j(k).m10_1) {
+          p.j(k).m10_1 = true;
+          p.j(k).n10_1 = 1.0;
           if (tell) {
-            $this.bf_1.mw(Cue_REVEAL_getInstance(), p.j(k).jz_1, p.j(k).kz_1, c);
+            $this.df_1.jx(Cue_REVEAL_getInstance(), p.j(k).g10_1, p.j(k).h10_1, c);
           }
         }
         k = k - 1 | 0;
@@ -14604,28 +15134,28 @@ if (typeof Math.hypot === 'undefined') {
     }
   }
   function _get_count__iw3m8u($this) {
-    return $this.bk_1.k() + (_get_extra__ht2slb($this) ? 0 : 1) | 0;
+    return $this.ik_1.k() + (_get_extra__ht2slb($this) ? 0 : 1) | 0;
   }
   function _get_extra__ht2slb($this) {
-    return $this.zj_1.fh_1.k() > $this.zj_1.ch_1.bp_1.k();
+    return $this.gk_1.hh_1.k() > $this.gk_1.eh_1.kp_1.k();
   }
   function xOf($this, p) {
-    var row = p / $this.ik_1 | 0;
-    var n = $this.zj_1.ch_1.bp_1.k() + 1 | 0;
-    var tmp0 = $this.ik_1;
+    var row = p / $this.pk_1 | 0;
+    var n = $this.gk_1.eh_1.kp_1.k() + 1 | 0;
+    var tmp0 = $this.pk_1;
     // Inline function 'kotlin.math.min' call
-    var b = n - imul(row, $this.ik_1) | 0;
+    var b = n - imul(row, $this.pk_1) | 0;
     var inRow = Math.min(tmp0, b);
-    return $this.lk_1 + (p % $this.ik_1 | 0) * $this.jk_1 + ($this.ik_1 - inRow | 0) * $this.jk_1 / 2;
+    return $this.sk_1 + (p % $this.pk_1 | 0) * $this.qk_1 + ($this.pk_1 - inRow | 0) * $this.qk_1 / 2;
   }
-  function foot($this, p) {
-    return $this.mk_1 + ((p / $this.ik_1 | 0) + 1 | 0) * $this.kk_1 - $this.nk_1 * 0.62;
+  function foot_0($this, p) {
+    return $this.tk_1 + ((p / $this.pk_1 | 0) + 1 | 0) * $this.rk_1 - $this.uk_1 * 0.62;
   }
   function yOf($this, p, k) {
-    return foot($this, p) - $this.nk_1 * (k + 0.55);
+    return foot_0($this, p) - $this.uk_1 * (k + 0.55);
   }
   function Companion_21() {
-    this.uz_1 = 0.3;
+    this.r10_1 = 0.3;
   }
   var Companion_instance_21;
   function Companion_getInstance_21() {
@@ -14634,11 +15164,11 @@ if (typeof Math.hypot === 'undefined') {
   function Stand(g, stripes, lowest) {
     lowest = lowest === VOID ? null : lowest;
     Show.call(this, g, stripes);
-    this.zj_1 = g;
-    this.ak_1 = this.zj_1.ch_1.cp_1;
+    this.gk_1 = g;
+    this.hk_1 = this.gk_1.eh_1.lp_1;
     var tmp = this;
     // Inline function 'kotlin.collections.mapIndexed' call
-    var this_0 = this.zj_1.fh_1;
+    var this_0 = this.gk_1.hh_1;
     // Inline function 'kotlin.collections.mapIndexedTo' call
     var destination = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_0, 10));
     var index = 0;
@@ -14661,14 +15191,14 @@ if (typeof Math.hypot === 'undefined') {
         index_0 = _unary__edvuaz_0 + 1 | 0;
         // Inline function 'kotlin.also' call
         var this_1 = new Ring(item_0);
-        this_1.rz_1 = p;
-        this_1.sz_1 = _unary__edvuaz_0;
+        this_1.o10_1 = p;
+        this_1.p10_1 = _unary__edvuaz_0;
         destination_0.f(this_1);
       }
       var tmp$ret$2 = ArrayList_init_$Create$_1(destination_0);
       destination.f(tmp$ret$2);
     }
-    tmp.bk_1 = ArrayList_init_$Create$_1(destination);
+    tmp.ik_1 = ArrayList_init_$Create$_1(destination);
     var tmp_0 = this;
     var tmp_1 = 0;
     var tmp_2 = new Float32Array(32);
@@ -14676,13 +15206,13 @@ if (typeof Math.hypot === 'undefined') {
       tmp_2[tmp_1] = -9.0;
       tmp_1 = tmp_1 + 1 | 0;
     }
-    tmp_0.ck_1 = tmp_2;
-    this.dk_1 = ArrayList_init_$Create$();
-    this.ek_1 = -1;
-    this.fk_1 = -9.0;
-    this.gk_1 = -1;
+    tmp_0.jk_1 = tmp_2;
+    this.kk_1 = ArrayList_init_$Create$();
+    this.lk_1 = -1;
+    this.mk_1 = -9.0;
+    this.nk_1 = -1;
     var tmp_3 = this;
-    var tmp0 = this.zj_1.ch_1.bp_1;
+    var tmp0 = this.gk_1.eh_1.kp_1;
     var tmp$ret$9;
     $l$block: {
       // Inline function 'kotlin.collections.count' call
@@ -14709,9 +15239,9 @@ if (typeof Math.hypot === 'undefined') {
       }
       tmp$ret$9 = count;
     }
-    tmp_3.hk_1 = tmp$ret$9;
-    if (this.ak_1) {
-      var iterator = this.bk_1.g();
+    tmp_3.ok_1 = tmp$ret$9;
+    if (this.hk_1) {
+      var iterator = this.ik_1.g();
       var index_1 = 0;
       while (iterator.h()) {
         var p_0 = index_1;
@@ -14725,43 +15255,43 @@ if (typeof Math.hypot === 'undefined') {
           var i = index_2;
           index_2 = index_2 + 1 | 0;
           var q = iterator_0.i();
-          q.pz_1 = i >= (low - 1 | 0);
+          q.m10_1 = i >= (low - 1 | 0);
         }
       }
     }
     reveal(this, false);
     var inductionVariable_0 = 0;
-    var last_0 = this.bk_1.k() - 1 | 0;
+    var last_0 = this.ik_1.k() - 1 | 0;
     if (inductionVariable_0 <= last_0)
       do {
         var p_1 = inductionVariable_0;
         inductionVariable_0 = inductionVariable_0 + 1 | 0;
-        if (this.zj_1.dm(p_1)) {
-          this.ck_1[p_1] = -5.0;
+        if (this.gk_1.lm(p_1)) {
+          this.jk_1[p_1] = -5.0;
         }
       }
        while (inductionVariable_0 <= last_0);
-    this.ik_1 = 1;
-    this.jk_1 = 1.0;
-    this.kk_1 = 1.0;
-    this.lk_1 = 0.0;
-    this.mk_1 = 0.0;
-    this.nk_1 = 1.0;
-    this.ok_1 = 1.0;
-    this.pk_1 = 0.0;
-    this.qk_1 = 0.0;
+    this.pk_1 = 1;
+    this.qk_1 = 1.0;
+    this.rk_1 = 1.0;
+    this.sk_1 = 0.0;
+    this.tk_1 = 0.0;
+    this.uk_1 = 1.0;
+    this.vk_1 = 1.0;
+    this.wk_1 = 0.0;
+    this.xk_1 = 0.0;
   }
-  protoOf(Stand).nw = function () {
-    return this.hk_1;
+  protoOf(Stand).kx = function () {
+    return this.ok_1;
   };
-  protoOf(Stand).ow = function () {
-    var ww = this.kf_1 - this.if_1;
-    var hh = this.lf_1 - this.jf_1;
-    var n = this.zj_1.ch_1.bp_1.k() + 1 | 0;
+  protoOf(Stand).lx = function () {
+    var ww = this.mf_1 - this.kf_1;
+    var hh = this.nf_1 - this.lf_1;
+    var n = this.gk_1.eh_1.kp_1.k() + 1 | 0;
     var tmp = this;
     // Inline function 'kotlin.math.min' call
-    tmp.qk_1 = Math.min(ww, hh) * 0.03;
-    var free = hh - this.qk_1 * 2.4;
+    tmp.xk_1 = Math.min(ww, hh) * 0.03;
+    var free = hh - this.xk_1 * 2.4;
     var best = 0.0;
     var inductionVariable = 1;
     if (inductionVariable <= n)
@@ -14773,45 +15303,45 @@ if (typeof Math.hypot === 'undefined') {
         var h = free / rows;
         var tmp0 = a * 0.98;
         // Inline function 'kotlin.math.min' call
-        var b = h / ((this.zj_1.dh_1 + 2.1) * 0.3);
+        var b = h / ((this.gk_1.fh_1 + 2.1) * 0.3);
         var k = Math.min(tmp0, b);
         if (k > best) {
           best = k;
-          this.ik_1 = c;
+          this.pk_1 = c;
         }
       }
        while (!(c === n));
-    var rows_0 = ((n + this.ik_1 | 0) - 1 | 0) / this.ik_1 | 0;
+    var rows_0 = ((n + this.pk_1 | 0) - 1 | 0) / this.pk_1 | 0;
     var tmp_0 = this;
-    var tmp0_0 = ww / this.ik_1;
+    var tmp0_0 = ww / this.pk_1;
     // Inline function 'kotlin.math.min' call
     var b_0 = best * 1.16;
-    tmp_0.jk_1 = Math.min(tmp0_0, b_0);
-    this.ok_1 = best * 0.44;
-    this.nk_1 = this.ok_1 * 2 * 0.3 * 0.98;
+    tmp_0.qk_1 = Math.min(tmp0_0, b_0);
+    this.vk_1 = best * 0.44;
+    this.uk_1 = this.vk_1 * 2 * 0.3 * 0.98;
     var tmp_1 = this;
     var tmp0_1 = free / rows_0;
     // Inline function 'kotlin.math.min' call
-    var b_1 = this.nk_1 * (this.zj_1.dh_1 + 2.1) * 1.12;
-    tmp_1.kk_1 = Math.min(tmp0_1, b_1);
-    this.lk_1 = (this.if_1 + this.kf_1) / 2 - (this.ik_1 - 1 | 0) * this.jk_1 / 2;
-    this.mk_1 = this.jf_1 + (free - rows_0 * this.kk_1) / 2;
-    this.pk_1 = this.lf_1 - this.qk_1 * 1.2;
-    var _iterator__ex2g4s = this.bk_1.g();
+    var b_1 = this.uk_1 * (this.gk_1.fh_1 + 2.1) * 1.12;
+    tmp_1.rk_1 = Math.min(tmp0_1, b_1);
+    this.sk_1 = (this.kf_1 + this.mf_1) / 2 - (this.pk_1 - 1 | 0) * this.qk_1 / 2;
+    this.tk_1 = this.lf_1 + (free - rows_0 * this.rk_1) / 2;
+    this.wk_1 = this.nf_1 - this.xk_1 * 1.2;
+    var _iterator__ex2g4s = this.ik_1.g();
     while (_iterator__ex2g4s.h()) {
       var p = _iterator__ex2g4s.i();
       var _iterator__ex2g4s_0 = p.g();
       while (_iterator__ex2g4s_0.h()) {
         var q = _iterator__ex2g4s_0.i();
-        if (q.oz_1 < this.cf_1) {
-          q.jz_1 = xOf(this, q.rz_1);
-          q.kz_1 = yOf(this, q.rz_1, q.sz_1);
+        if (q.l10_1 < this.ef_1) {
+          q.g10_1 = xOf(this, q.o10_1);
+          q.h10_1 = yOf(this, q.o10_1, q.p10_1);
         }
       }
     }
   };
-  protoOf(Stand).zk = function () {
-    var tmp0 = this.bk_1;
+  protoOf(Stand).gl = function () {
+    var tmp0 = this.ik_1;
     var tmp$ret$0;
     $l$block_2: {
       // Inline function 'kotlin.collections.all' call
@@ -14844,7 +15374,7 @@ if (typeof Math.hypot === 'undefined') {
           var _iterator__ex2g4s_0 = element.g();
           while (_iterator__ex2g4s_0.h()) {
             var element_0 = _iterator__ex2g4s_0.i();
-            if (!(element_0.oz_1 < this.cf_1)) {
+            if (!(element_0.l10_1 < this.ef_1)) {
               tmp$ret$2 = false;
               break $l$block_1;
             }
@@ -14860,7 +15390,7 @@ if (typeof Math.hypot === 'undefined') {
     }
     return tmp$ret$0;
   };
-  protoOf(Stand).cm = function (x, y) {
+  protoOf(Stand).km = function (x, y) {
     var inductionVariable = 0;
     var last = _get_count__iw3m8u(this);
     if (inductionVariable < last)
@@ -14871,34 +15401,34 @@ if (typeof Math.hypot === 'undefined') {
         var tmp_0;
         // Inline function 'kotlin.math.abs' call
         var x_0 = x - xOf(this, p);
-        if (Math.abs(x_0) < this.jk_1 / 2) {
-          tmp_0 = y > foot(this, p) - this.kk_1 + this.nk_1 * 0.5;
+        if (Math.abs(x_0) < this.qk_1 / 2) {
+          tmp_0 = y > foot_0(this, p) - this.rk_1 + this.uk_1 * 0.5;
         } else {
           tmp_0 = false;
         }
         if (tmp_0) {
-          tmp = y < foot(this, p) + this.nk_1 * 0.8;
+          tmp = y < foot_0(this, p) + this.uk_1 * 0.8;
         } else {
           tmp = false;
         }
         if (tmp)
-          return p >= this.bk_1.k() ? -2 : p;
+          return p >= this.ik_1.k() ? -2 : p;
       }
        while (inductionVariable < last);
     return -1;
   };
-  protoOf(Stand).mh = function (piece) {
-    this.fk_1 = this.cf_1;
-    this.gk_1 = piece;
+  protoOf(Stand).oh = function (piece) {
+    this.mk_1 = this.ef_1;
+    this.nk_1 = piece;
     return Note_NONE_getInstance();
   };
-  protoOf(Stand).rk = function (p) {
-    this.ek_1 = p;
+  protoOf(Stand).yk = function (p) {
+    this.lk_1 = p;
     if (p >= 0) {
-      this.bf_1.mw(Cue_TAP_getInstance(), xOf(this, p), yOf(this, p, this.bk_1.j(p).k()), this.zj_1.dp(p));
+      this.df_1.jx(Cue_TAP_getInstance(), xOf(this, p), yOf(this, p, this.ik_1.j(p).k()), this.gk_1.mp(p));
     }
   };
-  protoOf(Stand).ij = function (tape) {
+  protoOf(Stand).pj = function (tape) {
     var i = 0;
     while (i < tape.pb_1) {
       var d = tape.ob_1;
@@ -14911,47 +15441,47 @@ if (typeof Math.hypot === 'undefined') {
           do {
             var n = inductionVariable;
             inductionVariable = inductionVariable + 1 | 0;
-            var q = this.bk_1.j(a).o2(this.bk_1.j(a).k() - 1 | 0);
-            q.lz_1 = q.jz_1;
-            q.mz_1 = q.kz_1;
-            q.rz_1 = b;
-            q.sz_1 = this.bk_1.j(b).k();
-            q.nz_1 = this.cf_1 + n * 0.06;
-            q.oz_1 = q.nz_1 + 0.34;
-            q.tz_1 = true;
+            var q = this.ik_1.j(a).o2(this.ik_1.j(a).k() - 1 | 0);
+            q.i10_1 = q.g10_1;
+            q.j10_1 = q.h10_1;
+            q.o10_1 = b;
+            q.p10_1 = this.ik_1.j(b).k();
+            q.k10_1 = this.ef_1 + n * 0.06;
+            q.l10_1 = q.k10_1 + 0.34;
+            q.q10_1 = true;
             // Inline function 'kotlin.collections.plusAssign' call
-            this.bk_1.j(b).f(q);
+            this.ik_1.j(b).f(q);
           }
            while (inductionVariable < k);
       } else if (d[i] === 9) {
-        var tmp0 = this.dk_1;
+        var tmp0 = this.kk_1;
         // Inline function 'kotlin.collections.plusAssign' call
-        var element = to(this.cf_1 + 0.5, a);
+        var element = to(this.ef_1 + 0.5, a);
         tmp0.f(element);
       }
       i = i + 4 | 0;
     }
-    this.ek_1 = -1;
+    this.lk_1 = -1;
     reveal(this, true);
   };
-  protoOf(Stand).jm = function () {
-    while (this.bk_1.k() < this.zj_1.fh_1.k()) {
-      var tmp0 = this.bk_1;
+  protoOf(Stand).rm = function () {
+    while (this.ik_1.k() < this.gk_1.hh_1.k()) {
+      var tmp0 = this.ik_1;
       // Inline function 'kotlin.collections.plusAssign' call
       var element = ArrayList_init_$Create$();
       tmp0.f(element);
     }
-    this.ow();
+    this.lx();
   };
-  protoOf(Stand).rw = function (dt) {
+  protoOf(Stand).ox = function (dt) {
     var inductionVariable = 0;
-    var last = this.bk_1.k() - 1 | 0;
+    var last = this.ik_1.k() - 1 | 0;
     if (inductionVariable <= last)
       do {
         var p = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
-        var top = this.bk_1.j(p).k() - (p === this.ek_1 ? this.zj_1.xo(p) : 0) | 0;
-        var iterator = this.bk_1.j(p).g();
+        var top = this.ik_1.j(p).k() - (p === this.lk_1 ? this.gk_1.gp(p) : 0) | 0;
+        var iterator = this.ik_1.j(p).g();
         var index = 0;
         while (iterator.h()) {
           var i = index;
@@ -14959,29 +15489,29 @@ if (typeof Math.hypot === 'undefined') {
           var q = iterator.i();
           var tmp = q;
           // Inline function 'kotlin.math.max' call
-          var b = q.qz_1 - dt * 3;
-          tmp.qz_1 = Math.max(0.0, b);
-          if (this.cf_1 < q.oz_1) {
-            var s = coerceIn_0((this.cf_1 - q.nz_1) / (q.oz_1 - q.nz_1), 0.0, 1.0);
+          var b = q.n10_1 - dt * 3;
+          tmp.n10_1 = Math.max(0.0, b);
+          if (this.ef_1 < q.l10_1) {
+            var s = coerceIn_0((this.ef_1 - q.k10_1) / (q.l10_1 - q.k10_1), 0.0, 1.0);
             var e = ease(s);
-            var tmp0 = q.mz_1;
+            var tmp0 = q.j10_1;
             // Inline function 'kotlin.math.min' call
-            var b_0 = foot(this, p) - this.nk_1 * (this.zj_1.dh_1 + 1.2);
-            var high = Math.min(tmp0, b_0) - this.nk_1 * 0.5;
-            q.jz_1 = mixed(q.lz_1, xOf(this, p), e);
-            q.kz_1 = s < 0.5 ? mixed(q.mz_1, high, ease(s * 2)) : mixed(high, yOf(this, p, q.sz_1), ease(s * 2 - 1));
+            var b_0 = foot_0(this, p) - this.uk_1 * (this.gk_1.fh_1 + 1.2);
+            var high = Math.min(tmp0, b_0) - this.uk_1 * 0.5;
+            q.g10_1 = mixed(q.i10_1, xOf(this, p), e);
+            q.h10_1 = s < 0.5 ? mixed(q.j10_1, high, ease(s * 2)) : mixed(high, yOf(this, p, q.p10_1), ease(s * 2 - 1));
           } else {
-            if (q.tz_1) {
-              q.tz_1 = false;
-              q.qz_1 = 0.5;
-              this.bf_1.sw(Cue_LAND_getInstance(), q.jz_1, q.kz_1, q.iz_1, i / this.zj_1.dh_1);
+            if (q.q10_1) {
+              q.q10_1 = false;
+              q.n10_1 = 0.5;
+              this.df_1.px(Cue_LAND_getInstance(), q.g10_1, q.h10_1, q.f10_1, i / this.gk_1.fh_1);
             }
             var tmp_0;
             if (i >= top) {
-              var tmp_1 = this.nk_1 * coerceAtLeast_0((this.zj_1.dh_1 - this.bk_1.j(p).k() | 0) + 0.75, 0.75);
+              var tmp_1 = this.uk_1 * coerceAtLeast_0((this.gk_1.fh_1 - this.ik_1.j(p).k() | 0) + 0.75, 0.75);
               // Inline function 'kotlin.math.sin' call
-              var x = this.cf_1 * 5;
-              tmp_0 = tmp_1 + Math.sin(x) * this.nk_1 * 0.06;
+              var x = this.ef_1 * 5;
+              tmp_0 = tmp_1 + Math.sin(x) * this.uk_1 * 0.06;
             } else {
               tmp_0 = 0.0;
             }
@@ -14989,8 +15519,8 @@ if (typeof Math.hypot === 'undefined') {
             // Inline function 'kotlin.math.exp' call
             var x_0 = -dt * 20;
             var e_0 = 1 - Math.exp(x_0);
-            q.jz_1 = mixed(q.jz_1, xOf(this, p), e_0);
-            q.kz_1 = mixed(q.kz_1, yOf(this, p, i) - lift, e_0);
+            q.g10_1 = mixed(q.g10_1, xOf(this, p), e_0);
+            q.h10_1 = mixed(q.h10_1, yOf(this, p, i) - lift, e_0);
           }
         }
       }
@@ -14998,49 +15528,49 @@ if (typeof Math.hypot === 'undefined') {
     $l$loop: while (true) {
       var tmp_2;
       // Inline function 'kotlin.collections.isNotEmpty' call
-      if (!this.dk_1.q()) {
-        tmp_2 = this.dk_1.j(0).r9_1 <= this.cf_1;
+      if (!this.kk_1.q()) {
+        tmp_2 = this.kk_1.j(0).r9_1 <= this.ef_1;
       } else {
         tmp_2 = false;
       }
       if (!tmp_2) {
         break $l$loop;
       }
-      var p_0 = this.dk_1.o2(0).s9_1;
-      this.ck_1[p_0] = this.cf_1;
-      var tmp0_0 = this.df_1;
+      var p_0 = this.kk_1.o2(0).s9_1;
+      this.jk_1[p_0] = this.ef_1;
+      var tmp0_0 = this.ff_1;
       // Inline function 'kotlin.collections.plusAssign' call
-      var element = this.zj_1.dp(p_0);
+      var element = this.gk_1.mp(p_0);
       tmp0_0.f(element);
-      this.bf_1.mw(Cue_PEG_getInstance(), xOf(this, p_0), yOf(this, p_0, 2), this.zj_1.dp(p_0));
+      this.df_1.jx(Cue_PEG_getInstance(), xOf(this, p_0), yOf(this, p_0, 2), this.gk_1.mp(p_0));
     }
   };
-  protoOf(Stand).su = function (move, out) {
-    var p = this.ek_1 === (move / 32 | 0) ? move % 32 | 0 : move / 32 | 0;
+  protoOf(Stand).cv = function (move, out) {
+    var p = this.lk_1 === (move / 32 | 0) ? move % 32 | 0 : move / 32 | 0;
     out[0] = xOf(this, p);
     // Inline function 'kotlin.math.max' call
-    var b = this.zj_1.fh_1.j(p).length - 1 | 0;
+    var b = this.gk_1.hh_1.j(p).length - 1 | 0;
     var tmp$ret$0 = Math.max(0, b);
     out[1] = yOf(this, p, tmp$ret$0);
-    out[2] = this.ok_1 * 1.7;
+    out[2] = this.vk_1 * 1.7;
   };
-  protoOf(Stand).ru = function (p) {
-    var n = this.zj_1.ch_1.bp_1.k() + 1 | 0;
+  protoOf(Stand).bv = function (p) {
+    var n = this.gk_1.eh_1.kp_1.k() + 1 | 0;
     var inductionVariable = 0;
-    var last = (n - 1 | 0) / this.ik_1 | 0;
+    var last = (n - 1 | 0) / this.pk_1 | 0;
     if (inductionVariable <= last)
       do {
         var row = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
-        var tmp0 = this.ik_1;
+        var tmp0 = this.pk_1;
         // Inline function 'kotlin.math.min' call
-        var b = n - imul(row, this.ik_1) | 0;
+        var b = n - imul(row, this.pk_1) | 0;
         var k = Math.min(tmp0, b);
-        var w = k * this.jk_1 / 2;
-        var y = foot(this, imul(row, this.ik_1)) + this.nk_1 * 0.3;
-        var x = xOf(this, imul(row, this.ik_1)) + (k - 1 | 0) * this.jk_1 / 2;
-        p.ct(x, y + this.nk_1 * 0.3, w, this.nk_1 * 0.24, this.nk_1 * 0.2, this.nk_1 * 0.4, 0.35);
-        p.kt(x, y, w, this.nk_1 * 0.3, this.nk_1 * 0.14, 13208405);
+        var w = k * this.qk_1 / 2;
+        var y = foot_0(this, imul(row, this.pk_1)) + this.uk_1 * 0.3;
+        var x = xOf(this, imul(row, this.pk_1)) + (k - 1 | 0) * this.qk_1 / 2;
+        p.mt(x, y + this.uk_1 * 0.3, w, this.uk_1 * 0.24, this.uk_1 * 0.2, this.uk_1 * 0.4, 0.35);
+        p.ut(x, y, w, this.uk_1 * 0.3, this.uk_1 * 0.14, 13208405);
       }
        while (!(row === last));
     var inductionVariable_0 = 0;
@@ -15050,29 +15580,29 @@ if (typeof Math.hypot === 'undefined') {
         var i = inductionVariable_0;
         inductionVariable_0 = inductionVariable_0 + 1 | 0;
         var x_0 = xOf(this, i);
-        var y_0 = foot(this, i);
-        if (i >= this.bk_1.k()) {
-          this.uw(p, x_0, y_0 - this.nk_1 * 2.1, this.ok_1 * 1.5);
+        var y_0 = foot_0(this, i);
+        if (i >= this.ik_1.k()) {
+          this.rx(p, x_0, y_0 - this.uk_1 * 2.1, this.vk_1 * 1.5);
           continue $l$loop;
         }
         var tmp;
-        if (this.gk_1 === i) {
+        if (this.nk_1 === i) {
           // Inline function 'kotlin.math.max' call
-          var b_0 = 0.3 - this.cf_1 + this.fk_1;
+          var b_0 = 0.3 - this.ef_1 + this.mk_1;
           var tmp_0 = Math.max(0.0, b_0);
           // Inline function 'kotlin.math.sin' call
-          var x_1 = this.cf_1 * 60;
-          tmp = tmp_0 * Math.sin(x_1) * this.ok_1 * 0.4;
+          var x_1 = this.ef_1 * 60;
+          tmp = tmp_0 * Math.sin(x_1) * this.vk_1 * 0.4;
         } else {
           tmp = 0.0;
         }
         var shake = tmp;
-        var h = this.nk_1 * (this.zj_1.dh_1 + 0.8) / 2;
-        p.kt(x_0 + shake, y_0 - h, this.ok_1 * 0.13, h, this.ok_1 * 0.13, 14922362);
-        p.kt(x_0, y_0 + this.nk_1 * 0.06, this.ok_1 * 0.92, this.nk_1 * 0.17, this.nk_1 * 0.16, 12089669);
-        var good = this.ck_1[i] > -6.0 && this.zj_1.dm(i);
+        var h = this.uk_1 * (this.gk_1.fh_1 + 0.8) / 2;
+        p.ut(x_0 + shake, y_0 - h, this.vk_1 * 0.13, h, this.vk_1 * 0.13, 14922362);
+        p.ut(x_0, y_0 + this.uk_1 * 0.06, this.vk_1 * 0.92, this.uk_1 * 0.17, this.uk_1 * 0.16, 12089669);
+        var good = this.jk_1[i] > -6.0 && this.gk_1.lm(i);
         if (good) {
-          p.mt(x_0, y_0 - this.nk_1 * this.zj_1.dh_1 / 2.0, this.ok_1 * 1.02, this.nk_1 * (this.zj_1.dh_1 / 2.0 + 0.1), this.nk_1 * 0.5, this.ok_1 * 0.16, 16769658, 0.35);
+          p.wt(x_0, y_0 - this.uk_1 * this.gk_1.fh_1 / 2.0, this.vk_1 * 1.02, this.uk_1 * (this.gk_1.fh_1 / 2.0 + 0.1), this.uk_1 * 0.5, this.vk_1 * 0.16, 16769658, 0.35);
         }
       }
        while (inductionVariable_0 < last_0);
@@ -15082,38 +15612,38 @@ if (typeof Math.hypot === 'undefined') {
         var pass = inductionVariable_1;
         inductionVariable_1 = inductionVariable_1 + 1 | 0;
         var inductionVariable_2 = 0;
-        var last_1 = this.bk_1.k() - 1 | 0;
+        var last_1 = this.ik_1.k() - 1 | 0;
         if (inductionVariable_2 <= last_1)
           do {
             var i_0 = inductionVariable_2;
             inductionVariable_2 = inductionVariable_2 + 1 | 0;
-            var iterator = this.bk_1.j(i_0).g();
+            var iterator = this.ik_1.j(i_0).g();
             var index = 0;
             while (iterator.h()) {
               var j = index;
               index = index + 1 | 0;
               var q = iterator.i();
-              if (this.cf_1 < q.oz_1 === (pass === 1)) {
-                var s = 1 + 0.1 * q.qz_1;
-                var c = q.pz_1 ? get_PALETTE()[q.iz_1] : 10722738;
+              if (this.ef_1 < q.l10_1 === (pass === 1)) {
+                var s = 1 + 0.1 * q.n10_1;
+                var c = q.m10_1 ? get_PALETTE()[q.f10_1] : 10722738;
                 var tmp_1;
-                if (this.gk_1 === i_0 && j >= (this.bk_1.j(i_0).k() - 1 | 0)) {
+                if (this.nk_1 === i_0 && j >= (this.ik_1.j(i_0).k() - 1 | 0)) {
                   // Inline function 'kotlin.math.max' call
-                  var b_1 = 0.3 - this.cf_1 + this.fk_1;
+                  var b_1 = 0.3 - this.ef_1 + this.mk_1;
                   var tmp_2 = Math.max(0.0, b_1);
                   // Inline function 'kotlin.math.sin' call
-                  var x_2 = this.cf_1 * 60;
-                  tmp_1 = tmp_2 * Math.sin(x_2) * this.ok_1 * 0.4;
+                  var x_2 = this.ef_1 * 60;
+                  tmp_1 = tmp_2 * Math.sin(x_2) * this.vk_1 * 0.4;
                 } else {
                   tmp_1 = 0.0;
                 }
                 var dx = tmp_1;
-                p.ct(q.jz_1 + dx, q.kz_1 + this.nk_1 * 0.3, this.ok_1 * 0.8, this.nk_1 * 0.3, this.nk_1 * 0.3, this.nk_1 * 0.25, 0.25);
-                p.gt(q.jz_1 + dx, q.kz_1, this.nk_1 * 0.5 * s, this.ok_1 * s, this.nk_1 * 0.48, this.ok_1 * 0.2, 0.3 + j * 0.37, c, VOID, VOID, VOID, VOID, 3.141592653589793 / 2);
-                if (!q.pz_1) {
-                  p.tt(12, q.jz_1 + dx, q.kz_1, this.nk_1 * 0.56, 16777215);
-                } else if (this.ef_1) {
-                  p.tt(15 + q.iz_1 | 0, q.jz_1 + dx, q.kz_1, this.nk_1 * 0.52, 16777215);
+                p.mt(q.g10_1 + dx, q.h10_1 + this.uk_1 * 0.3, this.vk_1 * 0.8, this.uk_1 * 0.3, this.uk_1 * 0.3, this.uk_1 * 0.25, 0.25);
+                p.qt(q.g10_1 + dx, q.h10_1, this.uk_1 * 0.5 * s, this.vk_1 * s, this.uk_1 * 0.48, this.vk_1 * 0.2, 0.3 + j * 0.37, c, VOID, VOID, VOID, VOID, 3.141592653589793 / 2);
+                if (!q.m10_1) {
+                  p.du(12, q.g10_1 + dx, q.h10_1, this.uk_1 * 0.56, 16777215);
+                } else if (this.gf_1) {
+                  p.du(15 + q.f10_1 | 0, q.g10_1 + dx, q.h10_1, this.uk_1 * 0.52, 16777215);
                 }
               }
             }
@@ -15122,19 +15652,19 @@ if (typeof Math.hypot === 'undefined') {
       }
        while (inductionVariable_1 <= 1);
     var inductionVariable_3 = 0;
-    var last_2 = this.bk_1.k() - 1 | 0;
+    var last_2 = this.ik_1.k() - 1 | 0;
     if (inductionVariable_3 <= last_2)
       do {
         var i_1 = inductionVariable_3;
         inductionVariable_3 = inductionVariable_3 + 1 | 0;
-        if (this.zj_1.dm(i_1) && this.ck_1[i_1] > -6.0) {
-          var s_0 = spring((this.cf_1 - this.ck_1[i_1]) / 0.3);
-          p.bt(xOf(this, i_1), foot(this, i_1) - this.nk_1 * (this.zj_1.dh_1 + 0.55), this.nk_1 * 0.42 * s_0, this.nk_1 * 0.42 * s_0, this.nk_1 * 0.42, 4639831, 1.0, this.nk_1 * 0.06, 16777215);
-          p.tt(30, xOf(this, i_1), foot(this, i_1) - this.nk_1 * (this.zj_1.dh_1 + 0.55), this.nk_1 * 0.5 * s_0, 16777215, 1.0, 0.3);
+        if (this.gk_1.lm(i_1) && this.jk_1[i_1] > -6.0) {
+          var s_0 = spring((this.ef_1 - this.jk_1[i_1]) / 0.3);
+          p.lt(xOf(this, i_1), foot_0(this, i_1) - this.uk_1 * (this.gk_1.fh_1 + 0.55), this.uk_1 * 0.42 * s_0, this.uk_1 * 0.42 * s_0, this.uk_1 * 0.42, 4639831, 1.0, this.uk_1 * 0.06, 16777215);
+          p.du(30, xOf(this, i_1), foot_0(this, i_1) - this.uk_1 * (this.gk_1.fh_1 + 0.55), this.uk_1 * 0.5 * s_0, 16777215, 1.0, 0.3);
         }
       }
        while (inductionVariable_3 <= last_2);
-    this.vw(p, this.if_1 + (this.kf_1 - this.if_1) * 0.04, this.kf_1 - (this.kf_1 - this.if_1) * 0.04, this.pk_1, this.qk_1);
+    this.sx(p, this.kf_1 + (this.mf_1 - this.kf_1) * 0.04, this.mf_1 - (this.mf_1 - this.kf_1) * 0.04, this.wk_1, this.xk_1);
   };
   function get_window() {
     _init_properties_Main_kt__xi25uv();
@@ -15170,23 +15700,23 @@ if (typeof Math.hypot === 'undefined') {
     return Math.min(tmp0, b);
   }
   function Ease() {
-    this.vz_1 = 0;
-    this.wz_1 = 0.0;
+    this.s10_1 = 0;
+    this.t10_1 = 0.0;
   }
-  protoOf(Ease).xz = function (dt) {
+  protoOf(Ease).u10 = function (dt) {
     if (get_document().hidden == true || dt > 3) {
-      this.vz_1 = 0;
-      this.wz_1 = 0.0;
+      this.s10_1 = 0;
+      this.t10_1 = 0.0;
       return Unit_instance;
     }
-    this.vz_1 = this.vz_1 + 1 | 0;
-    this.wz_1 = this.wz_1 + dt;
-    if (this.vz_1 < 90 && this.wz_1 < 3)
+    this.s10_1 = this.s10_1 + 1 | 0;
+    this.t10_1 = this.t10_1 + dt;
+    if (this.s10_1 < 90 && this.t10_1 < 3)
       return Unit_instance;
-    var slow = this.wz_1 / this.vz_1;
+    var slow = this.t10_1 / this.s10_1;
     var d = density();
-    this.vz_1 = 0;
-    this.wz_1 = 0.0;
+    this.s10_1 = 0;
+    this.t10_1 = 0.0;
     var tmp;
     if (d > 1 && slow > 0.021) {
       // Inline function 'kotlin.comparisons.maxOf' call
@@ -15222,33 +15752,34 @@ if (typeof Math.hypot === 'undefined') {
     o.coins = api$lambda_7(g);
     o.give = api$lambda_8(g);
     o.spot = api$lambda_9(g);
-    o.double = api$lambda_10(g);
-    o.videos = api$lambda_11(g);
-    o.mend = api$lambda_12(s, g);
-    o.area = api$lambda_13(g);
-    o.over = api$lambda_14(g);
-    o.near = api$lambda_15(g);
-    o.total = api$lambda_16(g);
-    o.hard = api$lambda_17(g);
-    o.dress = api$lambda_18(s, g);
-    o.flag = api$lambda_19(s);
-    o.setFlag = api$lambda_20(s, g);
-    o.read = api$lambda_21(s, g);
-    o.stars = api$lambda_22(s);
-    o.takeGift = api$lambda_23(s, g);
-    o.played = api$lambda_24(s, g);
-    o.spotAt = api$lambda_25(g);
+    o.rescued = api$lambda_10(g);
+    o.double = api$lambda_11(g);
+    o.videos = api$lambda_12(g);
+    o.mend = api$lambda_13(s, g);
+    o.area = api$lambda_14(g);
+    o.over = api$lambda_15(g);
+    o.near = api$lambda_16(g);
+    o.total = api$lambda_17(g);
+    o.hard = api$lambda_18(g);
+    o.dress = api$lambda_19(s, g);
+    o.flag = api$lambda_20(s);
+    o.setFlag = api$lambda_21(s, g);
+    o.read = api$lambda_22(s, g);
+    o.stars = api$lambda_23(s);
+    o.takeGift = api$lambda_24(s, g);
+    o.played = api$lambda_25(s, g);
+    o.spotAt = api$lambda_26(g);
     return o;
   }
   function Kept(box) {
-    this.yz_1 = box;
+    this.v10_1 = box;
   }
-  protoOf(Kept).yp = function (key) {
+  protoOf(Kept).hq = function (key) {
     // Inline function 'kotlin.js.unsafeCast' call
-    return this.yz_1.get(key);
+    return this.v10_1.get(key);
   };
-  protoOf(Kept).zp = function (key, value) {
-    this.yz_1.set(key, value);
+  protoOf(Kept).iq = function (key, value) {
+    this.v10_1.set(key, value);
   };
   function main() {
     _init_properties_Main_kt__xi25uv();
@@ -15270,26 +15801,27 @@ if (typeof Math.hypot === 'undefined') {
     var _iterator__ex2g4s = this_0.g();
     while (_iterator__ex2g4s.h()) {
       var item = _iterator__ex2g4s.i();
-      var tmp$ret$2 = item.ye_1 + '.bin';
+      var tmp$ret$2 = item.af_1 + '.bin';
       destination.f(tmp$ret$2);
     }
     var names = destination;
-    var waiting = {_v: names.k() + 1 | 0};
+    var waiting = {_v: names.k() + 2 | 0};
     var sheet = new Image();
+    var wool = new Image();
     var all = waiting._v;
-    sheet.onload = load$lambda(waiting, all, canvas, gl, files, sheet);
-    sheet.src = 'glyphs.png';
+    load$picture(waiting, all, canvas, gl, files, sheet, wool, sheet, 'glyphs.png', 5);
+    load$picture(waiting, all, canvas, gl, files, sheet, wool, wool, 'wool.png', 5);
     var _iterator__ex2g4s_0 = names.g();
     while (_iterator__ex2g4s_0.h()) {
       var n = _iterator__ex2g4s_0.i();
-      load$pull(files, waiting, all, canvas, gl, sheet, n, 5);
+      load$pull(files, waiting, all, canvas, gl, sheet, wool, n, 5);
     }
   }
-  function run(canvas, gl, files, sheet) {
+  function run(canvas, gl, files, sheet, wool) {
     _init_properties_Main_kt__xi25uv();
     var game = {_v: null};
     var host = new run$host$1();
-    var gpu = new WebGpu(gl, sheet);
+    var gpu = new WebGpu(gl, sheet, wool);
     var tmp = new Kept(get_window().PORTAL.box);
     game._v = new Game(tmp, run$lambda(files), gpu, host);
     var tmp_0;
@@ -15298,7 +15830,7 @@ if (typeof Math.hypot === 'undefined') {
     } else {
       tmp_0 = game._v;
     }
-    tmp_0.ud_1.mu();
+    tmp_0.ud_1.wu();
     var tmp_1;
     if (game._v == null) {
       throwUninitializedPropertyAccessException('game');
@@ -15306,14 +15838,14 @@ if (typeof Math.hypot === 'undefined') {
       tmp_1 = game._v;
     }
     var tmp_2 = tmp_1.ud_1;
-    tmp_2.ag_1 = run$lambda_0(gpu, game);
+    tmp_2.cg_1 = run$lambda_0(gpu, game);
     var tmp_3;
     if (game._v == null) {
       throwUninitializedPropertyAccessException('game');
     } else {
       tmp_3 = game._v;
     }
-    tmp_3.ud_1.ku(false);
+    tmp_3.ud_1.uu(false);
     if (get_soft())
       get_window().sharp = 0.5;
     var tmp_4;
@@ -15323,7 +15855,7 @@ if (typeof Math.hypot === 'undefined') {
       tmp_4 = game._v;
     }
     var tmp_5 = tmp_4.ud_1;
-    tmp_5.og_1 = run$lambda_1;
+    tmp_5.qg_1 = run$lambda_1;
     var tmp_6;
     if (game._v == null) {
       throwUninitializedPropertyAccessException('game');
@@ -15335,7 +15867,9 @@ if (typeof Math.hypot === 'undefined') {
     get_window().shot = run$lambda_3(game, canvas);
     run$fit(canvas, game);
     get_window().addEventListener('resize', run$lambda_4(canvas, game));
-    canvas.onpointerdown = run$lambda_5(canvas, game);
+    var early = {_v: null};
+    canvas.onpointerdown = run$lambda_5(early, canvas, game);
+    canvas.onclick = run$lambda_6(early, canvas, game);
     var q = new URLSearchParams(location.search);
     // Inline function 'kotlin.js.unsafeCast' call
     var m = q.get('mode');
@@ -15357,7 +15891,7 @@ if (typeof Math.hypot === 'undefined') {
       var tmp_10 = tmp1_elvis_lhs == null ? 1 : tmp1_elvis_lhs;
       // Inline function 'kotlin.js.unsafeCast' call
       var tmp2_elvis_lhs = q.get('acts');
-      tmp_8.xl(tmp_9, tmp_10, tmp2_elvis_lhs == null ? '' : tmp2_elvis_lhs);
+      tmp_8.em(tmp_9, tmp_10, tmp2_elvis_lhs == null ? '' : tmp2_elvis_lhs);
     } else if (get_window().ui != null)
       get_window().ui.start();
     else {
@@ -15367,7 +15901,7 @@ if (typeof Math.hypot === 'undefined') {
       } else {
         tmp_11 = game._v;
       }
-      tmp_11.tl();
+      tmp_11.am();
     }
     var tmp_12;
     if (game._v == null) {
@@ -15377,7 +15911,7 @@ if (typeof Math.hypot === 'undefined') {
     }
     var tmp_13 = tmp_12;
     // Inline function 'kotlin.js.unsafeCast' call
-    tmp_13.pe_1 = !(q.get('auto') == null);
+    tmp_13.re_1 = !(q.get('auto') == null);
     var tmp_14;
     if (game._v == null) {
       throwUninitializedPropertyAccessException('game');
@@ -15385,12 +15919,12 @@ if (typeof Math.hypot === 'undefined') {
       tmp_14 = game._v;
     }
     get_window().game = tmp_14;
-    get_window().step = run$lambda_6(game);
+    get_window().step = run$lambda_7(game);
     var last = {_v: 0.0};
-    get_window().play = run$lambda_7(game);
-    get_window().auto = run$lambda_8(game);
-    get_window().blind = run$lambda_9(game);
-    get_window().brisk = run$lambda_10(game);
+    get_window().play = run$lambda_8(game);
+    get_window().auto = run$lambda_9(game);
+    get_window().blind = run$lambda_10(game);
+    get_window().brisk = run$lambda_11(game);
     get_window().requestAnimationFrame(run$loop$ref(last, game));
   }
   function soft$delegate$lambda() {
@@ -15426,10 +15960,10 @@ if (typeof Math.hypot === 'undefined') {
     } else {
       // Inline function 'kotlin.let' call
       var t = thing();
-      t.coins = x.vp_1;
-      var tmp0_safe_receiver = x.wp_1;
+      t.coins = x.eq_1;
+      var tmp0_safe_receiver = x.fq_1;
       t.tool = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.u1_1;
-      t.count = x.xp_1;
+      t.count = x.gq_1;
       tmp = t;
     }
     return tmp;
@@ -15441,10 +15975,10 @@ if (typeof Math.hypot === 'undefined') {
     } else {
       // Inline function 'kotlin.let' call
       var t = thing();
-      t.days = d.sq_1;
-      t.used = d.tq_1;
-      t.ticket = d.uq_1;
-      t.prize = api$gift(d.vq_1);
+      t.days = d.br_1;
+      t.used = d.cr_1;
+      t.ticket = d.dr_1;
+      t.prize = api$gift(d.er_1);
       tmp = t;
     }
     return tmp;
@@ -15453,10 +15987,10 @@ if (typeof Math.hypot === 'undefined') {
     return function (x) {
       var tmp;
       if (x == null) {
-        $g.tl();
+        $g.am();
         tmp = Unit_instance;
       } else {
-        $g.ol(api$m(x));
+        $g.vl(api$m(x));
         tmp = Unit_instance;
       }
       return Unit_instance;
@@ -15464,7 +15998,7 @@ if (typeof Math.hypot === 'undefined') {
   }
   function api$lambda_0($g) {
     return function (x, n) {
-      var v = $g.yl();
+      var v = $g.fm();
       var tmp;
       var tmp_0;
       if (equals(v == null ? null : v.r9_1, api$m(x))) {
@@ -15473,9 +16007,9 @@ if (typeof Math.hypot === 'undefined') {
         tmp_0 = false;
       }
       if (tmp_0) {
-        tmp = $g.vl();
+        tmp = $g.cm();
       } else {
-        $g.zl(api$m(x), n);
+        $g.gm(api$m(x), n);
         tmp = Unit_instance;
       }
       return tmp;
@@ -15483,137 +16017,143 @@ if (typeof Math.hypot === 'undefined') {
   }
   function api$lambda_1($g) {
     return function () {
-      $g.am();
+      $g.hm();
       return Unit_instance;
     };
   }
   function api$lambda_2($g) {
     return function (t) {
-      $g.hm(valueOf(t));
+      $g.pm(valueOf(t));
       return Unit_instance;
     };
   }
   function api$lambda_3($g) {
     return function () {
-      $g.gm();
+      $g.om();
       return Unit_instance;
     };
   }
   function api$lambda_4($g) {
     return function (t) {
-      return $g.mm(valueOf(t));
+      return $g.um(valueOf(t));
     };
   }
   function api$lambda_5($g) {
     return function () {
-      return $g.lm();
+      return $g.tm();
     };
   }
   function api$lambda_6($g) {
     return function () {
-      $g.jj();
+      $g.qj();
       return Unit_instance;
     };
   }
   function api$lambda_7($g) {
     return function (n) {
-      $g.tm(n);
+      $g.bn(n);
       return Unit_instance;
     };
   }
   function api$lambda_8($g) {
     return function (t) {
-      $g.rm(valueOf(t));
+      $g.zm(valueOf(t));
       return Unit_instance;
     };
   }
   function api$lambda_9($g) {
     return function () {
-      $g.km();
+      $g.sm();
       return Unit_instance;
     };
   }
   function api$lambda_10($g) {
     return function () {
-      $g.sm();
+      $g.im();
       return Unit_instance;
     };
   }
   function api$lambda_11($g) {
-    return function (on) {
-      $g.ud_1.ku(on);
+    return function () {
+      $g.an();
       return Unit_instance;
     };
   }
-  function api$lambda_12($s, $g) {
+  function api$lambda_12($g) {
+    return function (on) {
+      $g.ud_1.uu(on);
+      return Unit_instance;
+    };
+  }
+  function api$lambda_13($s, $g) {
     return function (today) {
-      var r = api$day($s.rq(today));
-      $g.kj();
+      var r = api$day($s.ar(today));
+      $g.rj();
       return r;
     };
   }
-  function api$lambda_13($g) {
+  function api$lambda_14($g) {
     return function (l, t, r, b) {
       var d = density();
-      $g.ud_1.ou(l * d, t * d, r * d, b * d);
+      $g.ud_1.yu(l * d, t * d, r * d, b * d);
       return Unit_instance;
-    };
-  }
-  function api$lambda_14($g) {
-    return function (x, y) {
-      var d = density();
-      return $g.fm(x * d, y * d);
     };
   }
   function api$lambda_15($g) {
-    return function (on) {
-      $g.ud_1.vf_1 = on;
-      return Unit_instance;
+    return function (x, y) {
+      var d = density();
+      return $g.nm(x * d, y * d);
     };
   }
   function api$lambda_16($g) {
-    return function (x) {
-      return $g.ze(api$m(x));
+    return function (on) {
+      $g.ud_1.xf_1 = on;
+      return Unit_instance;
     };
   }
   function api$lambda_17($g) {
     return function (x) {
+      return $g.bf(api$m(x));
+    };
+  }
+  function api$lambda_18($g) {
+    return function (x) {
       var k = api$m(x);
       var tmp = 0;
-      var tmp_0 = $g.ze(k);
+      var tmp_0 = $g.bf(k);
       // Inline function 'kotlin.arrayOfNulls' call
       var tmp_1 = Array(tmp_0);
       while (tmp < tmp_0) {
         var tmp_2 = tmp;
-        tmp_1[tmp_2] = $g.al(k, tmp_2 + 1 | 0);
+        tmp_1[tmp_2] = $g.hl(k, tmp_2 + 1 | 0);
         tmp = tmp + 1 | 0;
       }
       return tmp_1;
     };
   }
-  function api$lambda_18($s, $g) {
+  function api$lambda_19($s, $g) {
     return function (scenery) {
-      $s.ml(scenery);
-      $g.jl();
+      $s.tl(scenery);
+      $g.ql();
       return Unit_instance;
     };
   }
-  function api$lambda_19($s) {
+  function api$lambda_20($s) {
     return function (k, d) {
-      return $s.kl(k, d);
-    };
-  }
-  function api$lambda_20($s, $g) {
-    return function (k, x) {
-      $s.gq(k, false, x);
-      $g.jl();
-      return Unit_instance;
+      return $s.rl(k, d);
     };
   }
   function api$lambda_21($s, $g) {
+    return function (k, x) {
+      $s.pq(k, false, x);
+      $g.ql();
+      return Unit_instance;
+    };
+  }
+  function api$lambda_22($s, $g) {
     return function (today) {
       var t = thing();
-      t.coins = $s.bl();
+      t.coins = $s.il();
       // Inline function 'kotlin.collections.map' call
       var this_0 = get_entries();
       // Inline function 'kotlin.collections.mapTo' call
@@ -15621,7 +16161,7 @@ if (typeof Math.hypot === 'undefined') {
       var _iterator__ex2g4s = this_0.g();
       while (_iterator__ex2g4s.h()) {
         var item = _iterator__ex2g4s.i();
-        var tmp$ret$2 = $s.aq(item);
+        var tmp$ret$2 = $s.jq(item);
         destination.f(tmp$ret$2);
       }
       // Inline function 'kotlin.collections.toTypedArray' call
@@ -15633,38 +16173,38 @@ if (typeof Math.hypot === 'undefined') {
       var _iterator__ex2g4s_0 = this_1.g();
       while (_iterator__ex2g4s_0.h()) {
         var item_0 = _iterator__ex2g4s_0.i();
-        var tmp$ret$6 = $s.cq(item_0);
+        var tmp$ret$6 = $s.lq(item_0);
         destination_0.f(tmp$ret$6);
       }
       // Inline function 'kotlin.collections.toTypedArray' call
       t.sums = copyToArray(destination_0);
-      t.last = $s.ul().ye_1;
-      var tmp0_safe_receiver = $g.yl();
+      t.last = $s.bm().af_1;
+      var tmp0_safe_receiver = $g.fm();
       var tmp;
       if (tmp0_safe_receiver == null) {
         tmp = null;
       } else {
         // Inline function 'kotlin.let' call
         var r = thing();
-        r.mode = tmp0_safe_receiver.r9_1.ye_1;
+        r.mode = tmp0_safe_receiver.r9_1.af_1;
         r.number = tmp0_safe_receiver.s9_1;
         tmp = r;
       }
       t.run = tmp;
-      t.wins = $s.dq();
-      t.scenery = $s.fq();
+      t.wins = $s.mq();
+      t.scenery = $s.oq();
       // Inline function 'kotlin.collections.toTypedArray' call
-      var this_2 = $s.ql();
+      var this_2 = $s.xl();
       t.rows = copyToArray(this_2);
-      var n = $s.oq(today);
+      var n = $s.xq(today);
       t.streak = n;
-      t.done = $s.nq(today);
-      t.tickets = $s.lq();
+      t.done = $s.wq(today);
+      t.tickets = $s.uq();
       t.goal = nextMilestone(n);
       t.goalPrize = api$gift(milestone(nextMilestone(n)));
-      t.lost = $s.pq(today);
-      t.giftReady = $s.jq(today);
-      t.giftDay = $s.jq(today) ? $s.hq() : $s.iq();
+      t.lost = $s.yq(today);
+      t.giftReady = $s.sq(today);
+      t.giftDay = $s.sq(today) ? $s.qq() : $s.rq();
       // Inline function 'kotlin.collections.map' call
       var this_3 = get_GIFTS();
       // Inline function 'kotlin.collections.mapTo' call
@@ -15680,32 +16220,32 @@ if (typeof Math.hypot === 'undefined') {
       return t;
     };
   }
-  function api$lambda_22($s) {
+  function api$lambda_23($s) {
     return function (x, n) {
-      return $s.bq(api$m(x), n);
-    };
-  }
-  function api$lambda_23($s, $g) {
-    return function (today, times) {
-      var r = api$gift($s.kq(today, times));
-      $g.kj();
-      return r;
+      return $s.kq(api$m(x), n);
     };
   }
   function api$lambda_24($s, $g) {
+    return function (today, times) {
+      var r = api$gift($s.tq(today, times));
+      $g.rj();
+      return r;
+    };
+  }
+  function api$lambda_25($s, $g) {
     return function (today) {
-      var r = api$day($s.qq(today));
+      var r = api$day($s.zq(today));
       var tmp;
       if (r != null) {
-        $g.kj();
+        $g.rj();
         tmp = Unit_instance;
       }
       return r;
     };
   }
-  function api$lambda_25($g) {
+  function api$lambda_26($g) {
     return function () {
-      var tmp0_safe_receiver = $g.ud_1.uu();
+      var tmp0_safe_receiver = $g.ud_1.ev();
       var tmp;
       if (tmp0_safe_receiver == null) {
         tmp = null;
@@ -15726,6 +16266,28 @@ if (typeof Math.hypot === 'undefined') {
       return Unit_instance;
     };
   }
+  function load$picture$lambda($waiting, $all, $canvas, $gl, $files, $sheet, $wool) {
+    return function () {
+      load$ready($waiting, $all, $canvas, $gl, $files, $sheet, $wool);
+      return Unit_instance;
+    };
+  }
+  function load$picture$lambda$lambda($i, $n, $tries, $waiting, $all, $canvas, $gl, $files, $sheet, $wool) {
+    return function () {
+      load$picture($waiting, $all, $canvas, $gl, $files, $sheet, $wool, $i, $n, $tries - 1 | 0);
+      return Unit_instance;
+    };
+  }
+  function load$picture$lambda_0($tries, $i, $n, $waiting, $all, $canvas, $gl, $files, $sheet, $wool) {
+    return function () {
+      var tmp;
+      if ($tries > 0) {
+        get_window().setTimeout(load$picture$lambda$lambda($i, $n, $tries, $waiting, $all, $canvas, $gl, $files, $sheet, $wool), 1500);
+        tmp = Unit_instance;
+      }
+      return Unit_instance;
+    };
+  }
   function load$pull$lambda($n) {
     return function (r) {
       var tmp;
@@ -15735,7 +16297,7 @@ if (typeof Math.hypot === 'undefined') {
       return r.arrayBuffer();
     };
   }
-  function load$pull$lambda_0($files, $n, $waiting, $all, $canvas, $gl, $sheet) {
+  function load$pull$lambda_0($files, $n, $waiting, $all, $canvas, $gl, $sheet, $wool) {
     return function (b) {
       var tmp0 = $files;
       var tmp2 = $n;
@@ -15743,43 +16305,42 @@ if (typeof Math.hypot === 'undefined') {
       // Inline function 'kotlin.collections.set' call
       var value = new Int8Array(b);
       tmp0.n3(tmp2, value);
-      load$ready($waiting, $all, $canvas, $gl, $files, $sheet);
+      load$ready($waiting, $all, $canvas, $gl, $files, $sheet, $wool);
       return Unit_instance;
     };
   }
-  function load$pull$lambda$lambda($n, $tries, $files, $waiting, $all, $canvas, $gl, $sheet) {
+  function load$pull$lambda$lambda($n, $tries, $files, $waiting, $all, $canvas, $gl, $sheet, $wool) {
     return function () {
-      load$pull($files, $waiting, $all, $canvas, $gl, $sheet, $n, $tries - 1 | 0);
+      load$pull($files, $waiting, $all, $canvas, $gl, $sheet, $wool, $n, $tries - 1 | 0);
       return Unit_instance;
     };
   }
-  function load$pull$lambda_1($tries, $n, $files, $waiting, $all, $canvas, $gl, $sheet) {
+  function load$pull$lambda_1($tries, $n, $files, $waiting, $all, $canvas, $gl, $sheet, $wool) {
     return function (_unused_var__etf5q3) {
       var tmp;
       if ($tries > 0) {
-        get_window().setTimeout(load$pull$lambda$lambda($n, $tries, $files, $waiting, $all, $canvas, $gl, $sheet), 1500);
+        get_window().setTimeout(load$pull$lambda$lambda($n, $tries, $files, $waiting, $all, $canvas, $gl, $sheet, $wool), 1500);
         tmp = Unit_instance;
       }
       return Unit_instance;
     };
   }
-  function load$ready(waiting, all, $canvas, $gl, files, sheet) {
+  function load$ready(waiting, all, $canvas, $gl, files, sheet, wool) {
     waiting._v = waiting._v - 1 | 0;
     if (get_window().ui != null) {
       get_window().ui.progress((all - waiting._v | 0) / all);
     }
     if (waiting._v === 0) {
-      run($canvas, $gl, files, sheet);
+      run($canvas, $gl, files, sheet, wool);
     }
   }
-  function load$lambda($waiting, $all, $canvas, $gl, $files, $sheet) {
-    return function () {
-      load$ready($waiting, $all, $canvas, $gl, $files, $sheet);
-      return Unit_instance;
-    };
+  function load$picture(waiting, all, $canvas, $gl, files, sheet, wool, i, n, tries) {
+    i.onload = load$picture$lambda(waiting, all, $canvas, $gl, files, sheet, wool);
+    i.onerror = load$picture$lambda_0(tries, i, n, waiting, all, $canvas, $gl, files, sheet, wool);
+    i.src = n;
   }
-  function load$pull(files, waiting, all, $canvas, $gl, sheet, n, tries) {
-    get_window().fetch(n).then(load$pull$lambda(n)).then(load$pull$lambda_0(files, n, waiting, all, $canvas, $gl, sheet)).catch(load$pull$lambda_1(tries, n, files, waiting, all, $canvas, $gl, sheet));
+  function load$pull(files, waiting, all, $canvas, $gl, sheet, wool, n, tries) {
+    get_window().fetch(n).then(load$pull$lambda(n)).then(load$pull$lambda_0(files, n, waiting, all, $canvas, $gl, sheet, wool)).catch(load$pull$lambda_1(tries, n, files, waiting, all, $canvas, $gl, sheet, wool));
   }
   function run$loop$ref($last, $game) {
     return constructCallableReference(function (p0) {
@@ -15795,16 +16356,16 @@ if (typeof Math.hypot === 'undefined') {
   }
   function run$host$1() {
   }
-  protoOf(run$host$1).um = function (h) {
+  protoOf(run$host$1).cn = function (h) {
     get_window().hud = h.toString();
     var o = thing();
-    o.phase = h.vm_1.u1_1;
-    o.mode = h.wm_1.ye_1;
-    o.number = h.xm_1;
-    o.hard = h.ym_1;
-    o.coins = h.zm_1;
+    o.phase = h.dn_1.u1_1;
+    o.mode = h.en_1.af_1;
+    o.number = h.fn_1;
+    o.hard = h.gn_1;
+    o.coins = h.hn_1;
     // Inline function 'kotlin.collections.map' call
-    var this_0 = h.an_1;
+    var this_0 = h.in_1;
     // Inline function 'kotlin.collections.mapTo' call
     var destination = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_0, 10));
     var _iterator__ex2g4s = this_0.g();
@@ -15813,42 +16374,43 @@ if (typeof Math.hypot === 'undefined') {
       var t = thing();
       t.id = item.r9_1.u1_1;
       t.n = item.s9_1;
-      t.price = item.r9_1.pm_1;
+      t.price = item.r9_1.xm_1;
       destination.f(t);
     }
     // Inline function 'kotlin.collections.toTypedArray' call
     o.tools = copyToArray(destination);
-    o.done = h.bn_1;
-    o.total = h.cn_1;
-    o.choosing = h.dn_1;
-    var tmp0_safe_receiver = h.rn_1;
+    o.done = h.jn_1;
+    o.total = h.kn_1;
+    o.choosing = h.ln_1;
+    var tmp0_safe_receiver = h.zn_1;
     o.rescue = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.u1_1;
-    o.thinking = h.en_1;
-    var tmp1_safe_receiver = h.fn_1;
+    o.rescued = h.ao_1;
+    o.thinking = h.mn_1;
+    var tmp1_safe_receiver = h.nn_1;
     o.offer = tmp1_safe_receiver == null ? null : tmp1_safe_receiver.u1_1;
-    var tmp2_safe_receiver = h.fn_1;
-    o.offerPrice = tmp2_safe_receiver == null ? null : tmp2_safe_receiver.pm_1;
-    o.offerSpot = h.gn_1;
-    o.spotPrice = h.hn_1;
-    o.canSpot = h.in_1;
-    o.canUndo = h.jn_1;
-    o.stars = h.kn_1;
-    o.reward = h.ln_1;
-    o.doubled = h.mn_1;
-    o.note = h.nn_1.u1_1;
-    o.noteValue = h.on_1;
-    o.noteId = h.pn_1;
-    o.coach = h.qn_1;
+    var tmp2_safe_receiver = h.nn_1;
+    o.offerPrice = tmp2_safe_receiver == null ? null : tmp2_safe_receiver.xm_1;
+    o.offerSpot = h.on_1;
+    o.spotPrice = h.pn_1;
+    o.canSpot = h.qn_1;
+    o.canUndo = h.rn_1;
+    o.stars = h.sn_1;
+    o.reward = h.tn_1;
+    o.doubled = h.un_1;
+    o.note = h.vn_1.u1_1;
+    o.noteValue = h.wn_1;
+    o.noteId = h.xn_1;
+    o.coach = h.yn_1;
     if (get_window().ui != null) {
       get_window().ui.hud(o);
     }
   };
-  protoOf(run$host$1).nh = function (kind, color, value) {
+  protoOf(run$host$1).ph = function (kind, color, value) {
     if (get_window().ui != null) {
       get_window().ui.cue(kind.u1_1, value);
     }
   };
-  protoOf(run$host$1).sk = function (job, done) {
+  protoOf(run$host$1).zk = function (job, done) {
     get_window().setTimeout(run$o$work$lambda(done, job), 0);
   };
   function run$lambda($files) {
@@ -15858,7 +16420,7 @@ if (typeof Math.hypot === 'undefined') {
   }
   function run$lambda$lambda($gpu, $image, $game) {
     return function () {
-      $gpu.h10($image);
+      $gpu.f11($image);
       var tmp;
       if ($game._v == null) {
         throwUninitializedPropertyAccessException('game');
@@ -15869,7 +16431,7 @@ if (typeof Math.hypot === 'undefined') {
       var tmp_1 = $image.naturalWidth;
       var tmp_2 = (!(tmp_1 == null) ? typeof tmp_1 === 'number' : false) ? tmp_1 : THROW_CCE();
       var tmp_3 = $image.naturalHeight;
-      tmp_0.lu(tmp_2, (!(tmp_3 == null) ? typeof tmp_3 === 'number' : false) ? tmp_3 : THROW_CCE());
+      tmp_0.vu(tmp_2, (!(tmp_3 == null) ? typeof tmp_3 === 'number' : false) ? tmp_3 : THROW_CCE());
       return Unit_instance;
     };
   }
@@ -15907,14 +16469,14 @@ if (typeof Math.hypot === 'undefined') {
       } else {
         tmp_0 = $game._v;
       }
-      tmp_0.ud_1.nu(w, h);
+      tmp_0.ud_1.xu(w, h);
       var tmp_1;
       if ($game._v == null) {
         throwUninitializedPropertyAccessException('game');
       } else {
         tmp_1 = $game._v;
       }
-      tmp_1.ud_1.ou(a[0] * w, a[1] * h, a[2] * w, a[3] * h);
+      tmp_1.ud_1.yu(a[0] * w, a[1] * h, a[2] * w, a[3] * h);
       return Unit_instance;
     };
   }
@@ -15926,7 +16488,7 @@ if (typeof Math.hypot === 'undefined') {
       } else {
         tmp = $game._v;
       }
-      tmp.ud_1.pu(0.0);
+      tmp.ud_1.zu(0.0);
       return new Promise(function (d) {
         $canvas.toBlob(function (b) {
           fetch('/shot/' + name, {method: 'POST', body: b}).then(function () {
@@ -15951,7 +16513,7 @@ if (typeof Math.hypot === 'undefined') {
       } else {
         tmp_1 = game._v;
       }
-      tmp_1.ud_1.ou(w * 0.02, h * 0.09, w * 0.98, h * 0.86);
+      tmp_1.ud_1.yu(w * 0.02, h * 0.09, w * 0.98, h * 0.86);
     }
     var tmp_2;
     if (game._v == null) {
@@ -15959,7 +16521,7 @@ if (typeof Math.hypot === 'undefined') {
     } else {
       tmp_2 = game._v;
     }
-    tmp_2.ud_1.nu(w, h);
+    tmp_2.ud_1.xu(w, h);
     if (get_window().ui != null) {
       get_window().ui.place();
     }
@@ -15970,34 +16532,63 @@ if (typeof Math.hypot === 'undefined') {
       return Unit_instance;
     };
   }
-  function run$lambda_5($canvas, $game) {
+  function run$tap($canvas, game, x, y) {
+    if (get_window().ui != null) {
+      get_window().ui.wake();
+    }
+    var tmp = $canvas.width;
+    var tmp_0 = numberToDouble(isNumber(tmp) ? tmp : THROW_CCE());
+    var tmp_1 = get_window().innerWidth;
+    var d = tmp_0 / numberToDouble(isNumber(tmp_1) ? tmp_1 : THROW_CCE());
+    var tmp_2;
+    if (game._v == null) {
+      throwUninitializedPropertyAccessException('game');
+    } else {
+      tmp_2 = game._v;
+    }
+    tmp_2.jm(x * d, y * d);
+  }
+  function run$lambda_5($early, $canvas, $game) {
     return function (e) {
+      var tmp = e.clientX;
+      var tmp_0 = numberToDouble(isNumber(tmp) ? tmp : THROW_CCE());
+      var tmp_1 = e.clientY;
+      var at = to(tmp_0, numberToDouble(isNumber(tmp_1) ? tmp_1 : THROW_CCE()));
+      var tmp_2;
+      if (get_window().PORTAL.held != true) {
+        $early._v = null;
+        run$tap($canvas, $game, at.r9_1, at.s9_1);
+        tmp_2 = Unit_instance;
+      } else {
+        $early._v = at;
+        tmp_2 = Unit_instance;
+      }
+      return Unit_instance;
+    };
+  }
+  function run$lambda$lambda_0($at, $canvas, $game) {
+    return function () {
       var tmp;
       if (get_window().PORTAL.held != true) {
-        if (get_window().ui != null) {
-          get_window().ui.wake();
-        }
-        var tmp_0 = $canvas.width;
-        var tmp_1 = numberToDouble(isNumber(tmp_0) ? tmp_0 : THROW_CCE());
-        var tmp_2 = get_window().innerWidth;
-        var d = tmp_1 / numberToDouble(isNumber(tmp_2) ? tmp_2 : THROW_CCE());
-        var tmp_3;
-        if ($game._v == null) {
-          throwUninitializedPropertyAccessException('game');
-        } else {
-          tmp_3 = $game._v;
-        }
-        var tmp_4 = tmp_3;
-        var tmp_5 = e.clientX;
-        var tmp_6 = numberToDouble(isNumber(tmp_5) ? tmp_5 : THROW_CCE()) * d;
-        var tmp_7 = e.clientY;
-        tmp_4.bm(tmp_6, numberToDouble(isNumber(tmp_7) ? tmp_7 : THROW_CCE()) * d);
+        run$tap($canvas, $game, $at.r9_1, $at.s9_1);
         tmp = Unit_instance;
       }
       return Unit_instance;
     };
   }
-  function run$lambda_6($game) {
+  function run$lambda_6($early, $canvas, $game) {
+    return function (_unused_var__etf5q3) {
+      var at = $early._v;
+      $early._v = null;
+      var tmp;
+      if (!(at == null)) {
+        get_window().setTimeout(run$lambda$lambda_0(at, $canvas, $game), 30);
+        tmp = Unit_instance;
+      }
+      return Unit_instance;
+    };
+  }
+  function run$lambda_7($game) {
     return function (n, dt) {
       // Inline function 'kotlin.repeat' call
       var inductionVariable = 0;
@@ -16011,7 +16602,7 @@ if (typeof Math.hypot === 'undefined') {
           } else {
             tmp = $game._v;
           }
-          tmp.ud_1.pu(dt);
+          tmp.ud_1.zu(dt);
         }
          while (inductionVariable < n);
       return Unit_instance;
@@ -16028,7 +16619,7 @@ if (typeof Math.hypot === 'undefined') {
     var dt = last._v === 0.0 ? 1 / 60.0 : (t - last._v) / 1000;
     last._v = t;
     if (!get_soft()) {
-      Ease_instance.xz(dt);
+      Ease_instance.u10(dt);
     }
     var tmp;
     if (game._v == null) {
@@ -16036,9 +16627,9 @@ if (typeof Math.hypot === 'undefined') {
     } else {
       tmp = game._v;
     }
-    tmp.ud_1.pu(dt);
+    tmp.ud_1.zu(dt);
   }
-  function run$lambda_7($game) {
+  function run$lambda_8($game) {
     return function (m, n) {
       var tmp;
       if ($game._v == null) {
@@ -16050,19 +16641,7 @@ if (typeof Math.hypot === 'undefined') {
       // Inline function 'kotlin.text.uppercase' call
       // Inline function 'kotlin.js.asDynamic' call
       var tmp$ret$0 = m.toUpperCase();
-      tmp_0.zl(valueOf_0(tmp$ret$0), n);
-      return Unit_instance;
-    };
-  }
-  function run$lambda_8($game) {
-    return function (on) {
-      var tmp;
-      if ($game._v == null) {
-        throwUninitializedPropertyAccessException('game');
-      } else {
-        tmp = $game._v;
-      }
-      tmp.pe_1 = on;
+      tmp_0.gm(valueOf_0(tmp$ret$0), n);
       return Unit_instance;
     };
   }
@@ -16074,11 +16653,23 @@ if (typeof Math.hypot === 'undefined') {
       } else {
         tmp = $game._v;
       }
-      tmp.te_1 = on;
+      tmp.re_1 = on;
       return Unit_instance;
     };
   }
   function run$lambda_10($game) {
+    return function (on) {
+      var tmp;
+      if ($game._v == null) {
+        throwUninitializedPropertyAccessException('game');
+      } else {
+        tmp = $game._v;
+      }
+      tmp.ve_1 = on;
+      return Unit_instance;
+    };
+  }
+  function run$lambda_11($game) {
     return function (t) {
       var tmp;
       if ($game._v == null) {
@@ -16086,7 +16677,7 @@ if (typeof Math.hypot === 'undefined') {
       } else {
         tmp = $game._v;
       }
-      tmp.se_1 = t;
+      tmp.ue_1 = t;
       return Unit_instance;
     };
   }
@@ -16103,64 +16694,65 @@ if (typeof Math.hypot === 'undefined') {
     main();
   }
   function texture($this, image, small) {
-    var t = $this.zz_1.createTexture();
-    $this.zz_1.activeTexture($this.zz_1.TEXTURE0);
-    $this.zz_1.bindTexture($this.zz_1.TEXTURE_2D, t);
-    $this.zz_1.texImage2D($this.zz_1.TEXTURE_2D, 0, $this.zz_1.RGBA, $this.zz_1.RGBA, $this.zz_1.UNSIGNED_BYTE, image);
+    var t = $this.w10_1.createTexture();
+    $this.w10_1.activeTexture($this.w10_1.TEXTURE0);
+    $this.w10_1.bindTexture($this.w10_1.TEXTURE_2D, t);
+    $this.w10_1.texImage2D($this.w10_1.TEXTURE_2D, 0, $this.w10_1.RGBA, $this.w10_1.RGBA, $this.w10_1.UNSIGNED_BYTE, image);
     if (small) {
-      $this.zz_1.generateMipmap($this.zz_1.TEXTURE_2D);
+      $this.w10_1.generateMipmap($this.w10_1.TEXTURE_2D);
     }
-    $this.zz_1.texParameteri($this.zz_1.TEXTURE_2D, $this.zz_1.TEXTURE_MIN_FILTER, small ? $this.zz_1.LINEAR_MIPMAP_LINEAR : $this.zz_1.LINEAR);
-    $this.zz_1.texParameteri($this.zz_1.TEXTURE_2D, $this.zz_1.TEXTURE_MAG_FILTER, $this.zz_1.LINEAR);
-    $this.zz_1.texParameteri($this.zz_1.TEXTURE_2D, $this.zz_1.TEXTURE_WRAP_S, $this.zz_1.CLAMP_TO_EDGE);
-    $this.zz_1.texParameteri($this.zz_1.TEXTURE_2D, $this.zz_1.TEXTURE_WRAP_T, $this.zz_1.CLAMP_TO_EDGE);
+    $this.w10_1.texParameteri($this.w10_1.TEXTURE_2D, $this.w10_1.TEXTURE_MIN_FILTER, small ? $this.w10_1.LINEAR_MIPMAP_LINEAR : $this.w10_1.LINEAR);
+    $this.w10_1.texParameteri($this.w10_1.TEXTURE_2D, $this.w10_1.TEXTURE_MAG_FILTER, $this.w10_1.LINEAR);
+    $this.w10_1.texParameteri($this.w10_1.TEXTURE_2D, $this.w10_1.TEXTURE_WRAP_S, $this.w10_1.CLAMP_TO_EDGE);
+    $this.w10_1.texParameteri($this.w10_1.TEXTURE_2D, $this.w10_1.TEXTURE_WRAP_T, $this.w10_1.CLAMP_TO_EDGE);
     return t;
   }
   function compile($this, type, src) {
-    var s = $this.zz_1.createShader(type);
-    $this.zz_1.shaderSource(s, src);
-    $this.zz_1.compileShader(s);
-    if (!$this.zz_1.getShaderParameter(s, $this.zz_1.COMPILE_STATUS)) {
+    var s = $this.w10_1.createShader(type);
+    $this.w10_1.shaderSource(s, src);
+    $this.w10_1.compileShader(s);
+    if (!$this.w10_1.getShaderParameter(s, $this.w10_1.COMPILE_STATUS)) {
       // Inline function 'kotlin.error' call
-      var message = 'shader: ' + $this.zz_1.getShaderInfoLog(s);
+      var message = 'shader: ' + $this.w10_1.getShaderInfoLog(s);
       throw IllegalStateException_init_$Create$_0(toString_1(message));
     }
     return s;
   }
-  function WebGpu(gl, glyphs) {
-    this.zz_1 = gl;
-    this.a10_1 = ArrayList_init_$Create$();
-    this.b10_1 = ArrayList_init_$Create$();
-    this.c10_1 = ArrayList_init_$Create$();
-    this.d10_1 = this.zz_1.createBuffer();
-    this.e10_1 = 0;
-    this.f10_1 = texture(this, glyphs, true);
-    this.g10_1 = null;
+  function WebGpu(gl, glyphs, yarn) {
+    this.w10_1 = gl;
+    this.x10_1 = ArrayList_init_$Create$();
+    this.y10_1 = ArrayList_init_$Create$();
+    this.z10_1 = ArrayList_init_$Create$();
+    this.a11_1 = this.w10_1.createBuffer();
+    this.b11_1 = 0;
+    this.c11_1 = texture(this, glyphs, true);
+    this.d11_1 = texture(this, yarn, true);
+    this.e11_1 = null;
   }
-  protoOf(WebGpu).h10 = function (image) {
-    if (this.g10_1 != null) {
-      this.zz_1.deleteTexture(this.g10_1);
+  protoOf(WebGpu).f11 = function (image) {
+    if (this.e11_1 != null) {
+      this.w10_1.deleteTexture(this.e11_1);
     }
-    this.g10_1 = texture(this, image, true);
+    this.e11_1 = texture(this, image, true);
   };
-  protoOf(WebGpu).ns = function (vs, fs) {
-    var p = this.zz_1.createProgram();
-    this.zz_1.attachShader(p, compile(this, this.zz_1.VERTEX_SHADER, vs));
-    this.zz_1.attachShader(p, compile(this, this.zz_1.FRAGMENT_SHADER, fs));
-    this.zz_1.linkProgram(p);
-    if (!this.zz_1.getProgramParameter(p, this.zz_1.LINK_STATUS)) {
+  protoOf(WebGpu).xs = function (vs, fs) {
+    var p = this.w10_1.createProgram();
+    this.w10_1.attachShader(p, compile(this, this.w10_1.VERTEX_SHADER, vs));
+    this.w10_1.attachShader(p, compile(this, this.w10_1.FRAGMENT_SHADER, fs));
+    this.w10_1.linkProgram(p);
+    if (!this.w10_1.getProgramParameter(p, this.w10_1.LINK_STATUS)) {
       // Inline function 'kotlin.error' call
-      var message = 'link: ' + this.zz_1.getProgramInfoLog(p);
+      var message = 'link: ' + this.w10_1.getProgramInfoLog(p);
       throw IllegalStateException_init_$Create$_0(toString_1(message));
     }
-    this.a10_1.f(p);
-    return this.a10_1.k() - 1 | 0;
+    this.x10_1.f(p);
+    return this.x10_1.k() - 1 | 0;
   };
-  protoOf(WebGpu).us = function (program) {
-    this.zz_1.useProgram(this.a10_1.j(program));
+  protoOf(WebGpu).et = function (program) {
+    this.w10_1.useProgram(this.x10_1.j(program));
   };
-  protoOf(WebGpu).os = function (program, name) {
-    var tmp0_elvis_lhs = this.zz_1.getUniformLocation(this.a10_1.j(program), name);
+  protoOf(WebGpu).ys = function (program, name) {
+    var tmp0_elvis_lhs = this.w10_1.getUniformLocation(this.x10_1.j(program), name);
     var tmp;
     if (tmp0_elvis_lhs == null) {
       return -1;
@@ -16168,72 +16760,74 @@ if (typeof Math.hypot === 'undefined') {
       tmp = tmp0_elvis_lhs;
     }
     var u = tmp;
-    this.b10_1.f(u);
-    return this.b10_1.k() - 1 | 0;
+    this.y10_1.f(u);
+    return this.y10_1.k() - 1 | 0;
   };
-  protoOf(WebGpu).vs = function (u, x, y, z, w) {
+  protoOf(WebGpu).ft = function (u, x, y, z, w) {
     if (u >= 0) {
-      this.zz_1.uniform4f(this.b10_1.j(u), x, y, z, w);
+      this.w10_1.uniform4f(this.y10_1.j(u), x, y, z, w);
     }
   };
-  protoOf(WebGpu).ws = function (u, unit) {
+  protoOf(WebGpu).gt = function (u, unit) {
     if (u >= 0) {
-      this.zz_1.uniform1i(this.b10_1.j(u), unit);
+      this.w10_1.uniform1i(this.y10_1.j(u), unit);
     }
   };
-  protoOf(WebGpu).ps = function () {
-    var v = this.zz_1.createVertexArray();
-    this.zz_1.bindVertexArray(v);
-    var a = this.zz_1.createBuffer();
-    this.zz_1.bindBuffer(this.zz_1.ARRAY_BUFFER, a);
-    var tmp = this.zz_1.ARRAY_BUFFER;
+  protoOf(WebGpu).zs = function () {
+    var v = this.w10_1.createVertexArray();
+    this.w10_1.bindVertexArray(v);
+    var a = this.w10_1.createBuffer();
+    this.w10_1.bindBuffer(this.w10_1.ARRAY_BUFFER, a);
+    var tmp = this.w10_1.ARRAY_BUFFER;
     // Inline function 'kotlin.floatArrayOf' call
     var tmp$ret$0 = new Float32Array([-1.0, -1.0, 1.0, -1.0, -1.0, 1.0, 1.0, 1.0]);
-    this.zz_1.bufferData(tmp, tmp$ret$0, this.zz_1.STATIC_DRAW);
-    this.zz_1.enableVertexAttribArray(0);
-    this.zz_1.vertexAttribPointer(0, 2, this.zz_1.FLOAT, false, 0, 0);
-    this.zz_1.bindBuffer(this.zz_1.ARRAY_BUFFER, this.d10_1);
+    this.w10_1.bufferData(tmp, tmp$ret$0, this.w10_1.STATIC_DRAW);
+    this.w10_1.enableVertexAttribArray(0);
+    this.w10_1.vertexAttribPointer(0, 2, this.w10_1.FLOAT, false, 0, 0);
+    this.w10_1.bindBuffer(this.w10_1.ARRAY_BUFFER, this.a11_1);
     var inductionVariable = 0;
     if (inductionVariable <= 3)
       do {
         var i = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
-        this.zz_1.enableVertexAttribArray(4 + i | 0);
-        this.zz_1.vertexAttribPointer(4 + i | 0, 4, this.zz_1.FLOAT, false, 64, imul(16, i));
-        this.zz_1.vertexAttribDivisor(4 + i | 0, 1);
+        this.w10_1.enableVertexAttribArray(4 + i | 0);
+        this.w10_1.vertexAttribPointer(4 + i | 0, 4, this.w10_1.FLOAT, false, 64, imul(16, i));
+        this.w10_1.vertexAttribDivisor(4 + i | 0, 1);
       }
        while (inductionVariable <= 3);
-    this.zz_1.bindVertexArray(null);
-    this.c10_1.f(v);
-    return this.c10_1.k() - 1 | 0;
+    this.w10_1.bindVertexArray(null);
+    this.z10_1.f(v);
+    return this.z10_1.k() - 1 | 0;
   };
-  protoOf(WebGpu).ts = function (data, floats) {
-    this.zz_1.bindBuffer(this.zz_1.ARRAY_BUFFER, this.d10_1);
-    if (imul(floats, 4) > this.e10_1)
-      this.e10_1 = imul(floats, 6);
-    this.zz_1.bufferData(this.zz_1.ARRAY_BUFFER, this.e10_1, this.zz_1.STREAM_DRAW);
+  protoOf(WebGpu).dt = function (data, floats) {
+    this.w10_1.bindBuffer(this.w10_1.ARRAY_BUFFER, this.a11_1);
+    if (imul(floats, 4) > this.b11_1)
+      this.b11_1 = imul(floats, 6);
+    this.w10_1.bufferData(this.w10_1.ARRAY_BUFFER, this.b11_1, this.w10_1.STREAM_DRAW);
     if (floats > 0) {
-      this.zz_1.bufferSubData(this.zz_1.ARRAY_BUFFER, 0, data, 0, floats);
+      this.w10_1.bufferSubData(this.w10_1.ARRAY_BUFFER, 0, data, 0, floats);
     }
   };
-  protoOf(WebGpu).ys = function (mesh, count) {
-    this.zz_1.bindVertexArray(this.c10_1.j(mesh));
-    this.zz_1.drawArraysInstanced(this.zz_1.TRIANGLE_STRIP, 0, 4, count);
+  protoOf(WebGpu).it = function (mesh, count) {
+    this.w10_1.bindVertexArray(this.z10_1.j(mesh));
+    this.w10_1.drawArraysInstanced(this.w10_1.TRIANGLE_STRIP, 0, 4, count);
   };
-  protoOf(WebGpu).ss = function (width, height, r, g, b) {
-    this.zz_1.viewport(0, 0, width, height);
-    this.zz_1.clearColor(r, g, b, 1.0);
-    this.zz_1.clear(this.zz_1.COLOR_BUFFER_BIT);
-    this.zz_1.enable(this.zz_1.BLEND);
-    this.zz_1.blendFunc(this.zz_1.ONE, this.zz_1.ONE_MINUS_SRC_ALPHA);
+  protoOf(WebGpu).ct = function (width, height, r, g, b) {
+    this.w10_1.viewport(0, 0, width, height);
+    this.w10_1.clearColor(r, g, b, 1.0);
+    this.w10_1.clear(this.w10_1.COLOR_BUFFER_BIT);
+    this.w10_1.enable(this.w10_1.BLEND);
+    this.w10_1.blendFunc(this.w10_1.ONE, this.w10_1.ONE_MINUS_SRC_ALPHA);
   };
-  protoOf(WebGpu).xs = function () {
-    this.zz_1.activeTexture(this.zz_1.TEXTURE0);
-    this.zz_1.bindTexture(this.zz_1.TEXTURE_2D, this.f10_1);
-    this.zz_1.activeTexture(this.zz_1.TEXTURE1);
-    var tmp = this.zz_1.TEXTURE_2D;
-    var tmp0_elvis_lhs = this.g10_1;
-    this.zz_1.bindTexture(tmp, tmp0_elvis_lhs == null ? this.f10_1 : tmp0_elvis_lhs);
+  protoOf(WebGpu).ht = function () {
+    this.w10_1.activeTexture(this.w10_1.TEXTURE0);
+    this.w10_1.bindTexture(this.w10_1.TEXTURE_2D, this.c11_1);
+    this.w10_1.activeTexture(this.w10_1.TEXTURE1);
+    var tmp = this.w10_1.TEXTURE_2D;
+    var tmp0_elvis_lhs = this.e11_1;
+    this.w10_1.bindTexture(tmp, tmp0_elvis_lhs == null ? this.c11_1 : tmp0_elvis_lhs);
+    this.w10_1.activeTexture(this.w10_1.TEXTURE2);
+    this.w10_1.bindTexture(this.w10_1.TEXTURE_2D, this.d11_1);
   };
   //region block: post-declaration
   protoOf(InternalHashMap).q4 = containsAllEntries;
