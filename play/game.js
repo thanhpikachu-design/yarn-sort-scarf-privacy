@@ -9642,7 +9642,7 @@ if (typeof Math.hypot === 'undefined') {
       return Unit_instance;
     var tmp = this.nl();
     var tmp_0 = take(colors, 40);
-    this.fh_1.wp('rows', joinToString_0(takeLast(plus(tmp, joinToString_0(tmp_0, '', VOID, VOID, VOID, VOID, Save$knit$lambda)), 60), '.'));
+    this.fh_1.wp('rows', joinToString_0(takeLast(plus(tmp, joinToString_0(tmp_0, '', VOID, VOID, VOID, VOID, Save$knit$lambda)), 1200), '.'));
   };
   protoOf(Save).hl = function (k, d) {
     var tmp0_safe_receiver = this.fh_1.vp('is_' + k);
