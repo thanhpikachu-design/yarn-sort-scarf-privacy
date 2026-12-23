@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yarn Sort Scarf: Knit Puzzle – play online</title>
+<meta name="description" content="Free wool sorting puzzle: unravel knitted pictures, free tangled strands and sort rings of yarn by color. 900 levels in four modes, no download needed.">
+<!--own--><link rel="canonical" href="https://thanhpikachu-design.github.io/yarn-sort-scarf-privacy/play/">
+<meta property="og:type" content="website"><meta property="og:title" content="Yarn Sort Scarf: Knit Puzzle"><meta property="og:description" content="Unravel, untangle and sort the wool. Every level you win knits one more row of your own scarf. Free, right in your browser.">
+<meta property="og:url" content="https://thanhpikachu-design.github.io/yarn-sort-scarf-privacy/play/"><meta property="og:image" content="https://thanhpikachu-design.github.io/yarn-sort-scarf-privacy/assets/og_banner_1200x630.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4b2a3b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Yarn Sort Scarf"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icon/192.png"><link rel="apple-touch-icon" href="icon/180.png"><!--/own-->
+<!--own--><script>if ("standalone" in navigator) document.documentElement.classList.add("ios");</script><!--/own-->
+<link rel="preload" href="font/nunito_950.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<!--own--><div id="edge" aria-hidden="true"></div><!--/own-->
+<canvas id="stage" aria-label="Yarn Sort Scarf"></canvas>
+<div id="ui"></div><div id="veil"></div><canvas id="party" aria-hidden="true"></canvas><div id="toast" role="status"></div><div id="film" role="status" hidden><i></i><p></p></div>
+<div id="load"><img src="icon/192.png" width="132" height="132" alt=""><b>Yarn Sort Scarf</b><div><i></i></div><p></p></div>
+<script>// A script that did not arrive (weak network) would leave the player at the loading bar for ever: load the page again, three times at most.
+addEventListener('error', e => { if (e.target.tagName !== 'SCRIPT' || !e.target.src.startsWith(location.href.split(/[?#]/)[0].replace(/[^/]*$/, ''))) return; try { const n = +(sessionStorage.getItem('again') || 0); if (n < 3) { sessionStorage.setItem('again', n + 1); setTimeout(() => location.reload(), 1200 * (n + 1)); } } catch { /* Not allowed to count: do not try for ever. */ } }, true);</script>
+<script src="data.js"></script><!--own--><script src="them-man-hinh.js"></script><!--/own--><script src="portal.js"></script><script src="ui.js"></script><script src="game.js" async></script>
+</body>
+</html>
