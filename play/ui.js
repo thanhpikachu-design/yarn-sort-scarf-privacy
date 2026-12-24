@@ -38,10 +38,11 @@ const dots = (n, c = '') => { const on = n ? (n - 1) % 7 + 1 : 0; return `<div c
 const card = (head, body, {c = '', close = 'close', k = ''} = {}) => `<section class="card ${k}" role="dialog" aria-modal="true" aria-label="${esc(head)}">${title(head, 'h2', c)}${close ? sign(close, 'CLOSE', T('close'), 'red') : ''}<div>${body}</div></section>`;
 /** One knitted row of the scarf, a stripe for every color in the order in which it was finished. */
 const knit = row => `<div class="knit" aria-hidden="true">${[...row].map(c => `<i style="--c:${WOOL[c.charCodeAt(0) - 97]}"></i>`).join('')}</div>`;
-/** Lettering that is too wide for its place gets smaller. */
-function fit(root) { for (const e of root.querySelectorAll('[data-fit]')) { e.style.fontSize = ''; let s = parseFloat(getComputedStyle(e).fontSize); const least = s * .55; const head = e.tagName === 'H2', p = head ? e : e.parentElement, line = document.createRange(); line.selectNodeContents(e);
+/** Lettering that is too wide for its place gets smaller; the name of a way to play would rather take a second line than become too small to read. */
+function fit(root) { for (const e of root.querySelectorAll('[data-fit]')) { e.style.fontSize = ''; e.classList.remove('rows'); let s = parseFloat(getComputedStyle(e).fontSize); const full = s, least = s * .55, name = e.matches('.menu .mode .t'); const head = e.tagName === 'H2', p = head ? e : e.parentElement, line = document.createRange(); line.selectNodeContents(e);
   const wide = () => line.getBoundingClientRect().width / e.getBoundingClientRect().width * e.offsetWidth > e.clientWidth - 32;   // chữ canh giữa tràn đều hai bên nên scrollWidth không thấy
-  while (s > least && (head && wide() || e.scrollWidth > e.clientWidth + 1 && e.clientWidth || p.scrollWidth > p.clientWidth + 1)) { s -= 1; e.style.fontSize = s + 'px'; } } }
+  const tall = () => name && e.classList.contains('rows') && new Set([...line.getClientRects()].map(r => Math.round(r.top))).size > 2;
+  while (s > least && (head && wide() || tall() || e.scrollWidth > e.clientWidth + 1 && e.clientWidth || p.scrollWidth > p.clientWidth + 1)) { s -= 1; e.style.fontSize = s + 'px'; if (name && s < full * .72 && !e.classList.contains('rows') && /\s/.test(e.textContent)) { e.classList.add('rows'); s = full * .85; e.style.fontSize = s + 'px'; } } } }
 let toastAt = 0; function say(k, v) { const t = el('toast'); t.textContent = T(k, v); t.classList.add('on'); clearTimeout(toastAt); toastAt = setTimeout(() => t.classList.remove('on'), 2300); }
 const flag = (k, d) => bdj.flag(k, d);
 
@@ -100,7 +101,7 @@ function watch(name, prize) {
   let seen = false, late = 0; const me = film = {}, at = last, wait = ms => { clearTimeout(late); if (film === me) late = setTimeout(() => { if (!seen) end(false); }, ms); };
   const pay = () => { watched = name === 'double'; prize(); P.flush(); }, end = won => {
     // Given up on it, and it came after all and was watched to the end: the promise is kept, or paid in coins when its card is gone.
-    if (film !== me) { if (won) { dry = 0; if (last === at) pay(); else { const was = bdj.read(today()).coins; bdj.coins(150); P.flush(); if (!$('.purse.coins', veil) && !$('.purse.coins', ui)) say('free_coins', 150); flow(was); } } return; }
+    if (film !== me) { if (won) { dry = 0; if (last === at) pay(); else { const was = bdj.read(today()).coins; bdj.coins(150); P.flush(); if (!$('.purse.coins', veil) && !$('.purse.coins', ui)) say('free_done', 150); flow(was); } } return; }
     film = null; clearTimeout(late); el('film').hidden = true; hush(); if (won) pay(); else if (!seen) { dry = Date.now() + 60000; say('no_video'); if (screen === 'play' || sheet) cards(true); } };
   $('#film p').textContent = T('loading'); el('film').hidden = false; wait(9000);
   P.video(name, {sound: flag('sound', true), live: () => film === me, wait: () => wait(30000), open: () => { seen = true; clearTimeout(late); }, end}); }
@@ -272,7 +273,7 @@ window.ui = {/** Tests tap at once. */ ready: () => { calm = 0; },
   cue, wake, place,
   progress(k) { $('#load i').style.width = 6 + 94 * k + '%'; P.progress(k); },
   async start() {
-    await speaking; bdj.videos(P.videos); P.warm(flag('sound', true)); S = bdj.read(today()); mode = S.last; const m = query.get('m'), n = parseInt(query.get('l')); if (MODES.includes(m) && n > 0 && n <= bdj.total(m)) { history.replaceState(null, '', location.pathname); start(m, n); } else if (P.straight && !S.wins && S.open.every(n => n === 1)) ACTS.play(); /* Level 1, or the one that was opened with coins or a video and not won yet. */ else home();
+    await speaking; bdj.videos(P.videos); P.warm(flag('sound', true)); S = bdj.read(today()); mode = S.last; const m = query.get('m'), n = parseInt(query.get('l')); if (MODES.includes(m) && n > 0 && n <= bdj.total(m)) { history.replaceState(null, '', location.pathname); start(m, n); } else if (MODES.length < 2 && P.straight && !S.wins && S.open.every(n => n === 1)) ACTS.play(); /* Four ways to play: everybody begins where they can be seen, a tap away from the level. */ else home();
     if (query.get('sheet')) { show(query.get('sheet')); history.replaceState(null, '', location.pathname); } if (query.get('levels')) { ACTS.map(); } if (query.has('again')) history.replaceState(null, '', location.pathname); el('load').classList.add('off'); setTimeout(() => { el('load').hidden = true; P.say('game_ready'); }, own ? 500 : 60);
     if (own && 'serviceWorker' in navigator && (location.protocol === 'https:' || query.has('sw'))) { const sw = navigator.serviceWorker, old = sw.controller;
       // A newer version has arrived: open it at once on the home screen, otherwise the next visit has it. A level is never interrupted.
