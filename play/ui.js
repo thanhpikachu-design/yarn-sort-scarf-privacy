@@ -1,5 +1,5 @@
 // Everything around the scene in the browser: the same screens as the Android app (HomeScreen.kt, PlayScreen.kt, Sheets.kt), built from its pictures, words and signs.
-// data.js (made by tools/build_web.py) brings KEYS, LANGS, ICONS, STORE, ADS and VERSION. The game itself answers through window.bdj (web Main.kt).
+// data.js (made by tools/build_web.py) brings KEYS, LANGS, ICONS, STORE, ADS, VERSION and BUILD. The game itself answers through window.bdj (web Main.kt).
 // Saving, language, sound, videos, sharing: whatever differs between our site and the game portals is asked of window.PORTAL (web/nen_tang), never decided here.
 (() => { 'use strict';
 const $ = (s, r = document) => r.querySelector(s), el = id => document.getElementById(id), ui = el('ui'), veil = el('veil');
@@ -49,16 +49,26 @@ const flag = (k, d) => bdj.flag(k, d);
 const NAMES = 'tap send pull done twist park drop basket land peg refuse covered ice thaw reveal hook shuffle unlock coin star win stuck needles'.split(' '), SCALE = [0, 2, 4, 7, 9, 12], buffers = {};
 /** The finished scarf has the screen for itself before the card comes. */
 const PARTY = 1300;
-let ctx = null, tune = null, wanted = 0, tuned = -1, lost = 0, run = 0, pulled = 0; const heard = {};
+let ctx = null, stale = false, olds = [], tune = null, wanted = 0, tuned = -1, lost = 0, run = 0, pulled = 0; const heard = {};
 /** A file that did not arrive is asked for again after these waits: on a weak network the whole visit would otherwise go without that sound. */
 const LATER = [1000, 4000, 15000];
 const fetched = (n, i = 0) => fetch(`snd/${n}.mp3`).then(r => { if (!r.ok) throw new Error(n); return r.arrayBuffer(); }).then(b => ctx.decodeAudioData(b)).then(b => { buffers[n] = b; }).catch(() => { if (i < LATER.length) setTimeout(fetched, LATER[i], n, i + 1); });
-function wake() {
-  if (!ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return; ctx = new C(); for (const n of NAMES) fetched(n); }
-  if (ctx.state !== 'running' && !still()) ctx.resume(); music(); }
+/** The ways out that are no longer used. Closed only when their last sound is over: the board plays its sound when the finger comes down, and the new way out comes when it is lifted. */
+const drop = () => { for (const c of olds) try { c.close().catch(() => {}); } catch { /* Closed already. */ } olds = []; };
+/** Takes a new way out for the sounds; what has been read stays good for it. */
+function renew() {
+  const C = window.AudioContext || window.webkitAudioContext, old = ctx; if (!C) return; stale = false; ctx = new C(); const me = ctx; me.onstatechange = () => { if (me === ctx && me.state === 'interrupted') stale = true; };
+  if (old) { drop(); olds = [old]; old.onstatechange = null; setTimeout(() => { if (olds[0] === old) drop(); }, 3000); } else for (const n of NAMES) fetched(n); }
+const rouse = () => { try { ctx.resume().catch(() => {}); } catch { /* The next tap tries again. */ } };
+/**
+ * Called on every tap. An iPhone cuts the sounds off when the player goes to another app, takes a call or watches a video, and the old AudioContext may stay silent for good afterwards,
+ * though it says "running" and takes every resume(); the music is an <audio> element and comes back by itself. So after every pause the first finished tap gets a new one: only a finger that is lifted counts as the player's doing.
+ */
+const LIFTED = /^(pointerup|touchend|click|keydown)$/;
+function wake(e) { if (!ctx || stale && !still() && LIFTED.test(e?.type)) renew(); if (!ctx) return; if (ctx.state !== 'running' && !still()) rouse(); music(); }
 /** Every reason to be silent but the player's own switches: page hidden, an ad on the screen, stopped or muted by the portal. */
 const still = () => document.hidden || P.held || !P.sound;
-function hush() { if (still()) ctx?.suspend(); else ctx?.resume(); music(); }
+function hush() { if (ctx) { if (still()) { stale = true; drop(); try { ctx.suspend().catch(() => {}); } catch { /* Closed. */ } } else rouse(); } music(); }
 P.change = () => { hush(); window.bdj?.videos(P.videos); };
 /** The saved game came late: the player goes on in the same place, with everything that was there before. */
 P.restored = () => { if (!window.bdj || !S) return; load(); bdj.dress(S.scenery); bdj.coins(0); hush(); speak(box.get('lang')).then(() => { if (screen === 'home' && !sheet) { mode = S.last; home(); } else paint(); }); };
@@ -164,7 +174,7 @@ const CARDS = {
 };
 const pick = (kind, list, now, w) => `<div class="picks" role="radiogroup">${list.map(([k, a, v]) => `<button class="pk${w ? ' wide' : ''}${v === now ? ' on' : ''}" role="radio" aria-checked="${v === now}" data-a="dress" data-v="${kind}:${v}">${art(a)}<span data-fit>${esc(T(k))}</span></button>`).join('')}</div>`;
 const line = (i, k, on, text) => `<button class="line" role="switch" aria-checked="${on}" data-a="flip" data-v="${k}">${icon(i)}<span>${esc(T(k === 'shake' ? 'vibration' : k))}${text ? `<small>${esc(T(text))}</small>` : ''}</span><i class="tg"></i></button>`, go = (i, k, act, v) => `<button class="line" data-a="${act}"${v ? ` data-v="${v}"` : ''}>${icon(i)}<span>${esc(T(k))}</span></button>`;
-const settings = () => `<main class="set"><div class="stage"></div>${card(T('settings'), `<div class="scroll"><h3>${esc(T('scenery'))}</h3>${pick('scenery', [-1, 0, 1, 2, 3, 4].map(n => ['look_' + (n < 0 ? 'auto' : n), 'look_' + (n < 0 ? 'auto' : n), n]), S.scenery, true)}<h3>${esc(T('play_with'))}</h3>${line('SOUND', 'sound', flag('sound', true))}${line('MUSIC', 'music', flag('music', true))}${touch && navigator.vibrate ? line('SHAKE', 'shake', flag('shake', true)) : ''}${line('SHAPES', 'shapes', flag('shapes', false), 'shapes_text')}<h3>${esc(T('more'))}</h3>${go('GLOBE', 'language', 'sheet', 'language')}${standalone ? '' : go('PLUS', 'web_install', 'sheet', 'install')}${STORE ? go('PLAY', 'web_store', 'open', STORE) : ''}${P.sharing ? go('SHARE', 'invite', 'invite') : ''}${own ? go('SHIELD', 'privacy', 'open', '../privacy/') : ''}${P.consent?.open() ? go('VIDEO', 'ad_choices', 'choices') : ''}${P.mail ? go('MAIL', 'contact', 'open', P.mail) : ''}</div>`)}</main>`;
+const settings = () => `<main class="set"><div class="stage"></div>${card(T('settings'), `<div class="scroll"><h3>${esc(T('scenery'))}</h3>${pick('scenery', [-1, 0, 1, 2, 3, 4].map(n => ['look_' + (n < 0 ? 'auto' : n), 'look_' + (n < 0 ? 'auto' : n), n]), S.scenery, true)}<h3>${esc(T('play_with'))}</h3>${line('SOUND', 'sound', flag('sound', true))}${line('MUSIC', 'music', flag('music', true))}${touch && navigator.vibrate ? line('SHAKE', 'shake', flag('shake', true)) : ''}${line('SHAPES', 'shapes', flag('shapes', false), 'shapes_text')}<h3>${esc(T('more'))}</h3>${go('GLOBE', 'language', 'sheet', 'language')}${standalone ? '' : go('PLUS', 'web_install', 'sheet', 'install')}${STORE ? go('PLAY', 'web_store', 'open', STORE) : ''}${P.sharing ? go('SHARE', 'invite', 'invite') : ''}${own ? go('SHIELD', 'privacy', 'open', '../privacy/') : ''}${P.consent?.open() ? go('VIDEO', 'ad_choices', 'choices') : ''}${P.mail ? go('MAIL', 'contact', 'open', P.mail) : ''}<p class="ver" dir="ltr">Yarn Sort Scarf ${VERSION} · ${BUILD}</p></div>`)}</main>`;
 /** Shows the card that belongs to the state of the game, or none. */
 function cards(fresh) {
   const k = sheet && sheet !== 'settings' ? sheet : screen !== 'play' || !h || sheet ? '' : intro ? 'intro' : h.phase === 'WON' ? (performance.now() < party ? '' : 'win') : h.offer ? 'offer' : h.offerSpot ? 'spot' : h.phase === 'STUCK' ? 'stuck' : ''; P.playing = screen === 'play' && h?.phase === 'PLAY' && !k && !sheet; if (k === last && !fresh) return; const new_ = k !== last; last = k; veil.classList.toggle('on', !!k); veil.classList.toggle('still', !new_); veil.innerHTML = k ? CARDS[k]() : ''; if (!k) return; if (new_) el('toast').classList.remove('on'); fit(veil); if (!new_) veil.firstChild.style.animation = 'none';
@@ -192,7 +202,7 @@ const ACTS = {
   free: b => watch('help', () => b === 'spot' ? bdj.spot() : (bdj.setFlag('seen_' + h.offer, true), bdj.give(h.offer))), freeon: t => watch('go_on', () => { bdj.rescued(); t ? bdj.give(t) : bdj.spot(); }), double: () => watch('double', () => { bdj.double(); cards(true); play('coin', 1, 1.1); fly($('.sum', veil), $('.purse', ui)); }),
   mend: () => watch('streak', () => { bdj.mend(today()); play('unlock'); load(); cards(true); }), agree: () => { P.consent.yes(); const [n, p, s] = wish; wish = null; sheet = s; cards(true); watch(n, p); }, refuse: () => { const s = wish?.[2] || ''; wish = null; show(s); }, choices: () => P.consent.change(),
   take: n => { if (+n === 2) return watch('gift', () => ACTS.took(2)); ACTS.took(1); }, took: n => { load(); if (!S.giftReady) return; bdj.takeGift(today(), n); P.flush(); play('coin'); fly($('.now', veil), $('.purse', ui)); say('gift_done'); load(); const p = $('.purse', ui); if (p) p.lastChild.textContent = S.coins.toLocaleString('en-US'); paint(); cards(true); },
-  flip: k => { const v = !flag(k, k !== 'shapes'); bdj.setFlag(k, v); music(); if (sheet === 'settings') { const e = $(`[data-v=${k}]`, ui); e.setAttribute('aria-checked', v); } else cards(true); },
+  flip: k => { const v = !flag(k, k !== 'shapes'); bdj.setFlag(k, v); if (k === 'sound' && v) renew(); music(); if (sheet === 'settings') { const e = $(`[data-v=${k}]`, ui); e.setAttribute('aria-checked', v); } else cards(true); },
   dress: v => { const [k, n] = v.split(':'); S[k] = +n; bdj.dress(S.scenery); for (const e of ui.querySelectorAll(`[data-v^="${k}:"]`)) { const on = e.dataset.v === v; e.classList.toggle('on', on); e.setAttribute('aria-checked', on); } },
   lang: async t => { box.set('lang', t || null); await speak(t); paint(); cards(true); }, invite: () => P.sharing === 'portal' ? P.share('invite') : send(T('share_game', T('app_name')), new URL('..', location.href.split('?')[0]).href), send: () => send(...challenge()), open: u => window.open(u, /^mailto/.test(u) ? '_self' : '_blank', 'noopener'), install: async () => { if (!install) return; install.prompt(); await install.userChoice; install = null; show(''); },
 };
@@ -202,11 +212,11 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-a]')
 for (const e of ['pointerdown', 'pointerup', 'touchend', 'click']) document.addEventListener(e, wake, {capture: true, passive: true}); el('stage').addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && window.bdj && screen === 'play') e.target.style.cursor = bdj.over(e.clientX, e.clientY) ? 'pointer' : ''; }); document.addEventListener('contextmenu', e => { if (!e.target.closest?.('input')) e.preventDefault(); });
 // Keyboard: Esc back (our site only: the portals leave it to the browser), Enter the main button, 1 to 4 the helpers, H hint, P pause.
 document.addEventListener('keydown', e => {
-  if (e.ctrlKey || e.metaKey || e.altKey || !window.bdj || !screen || busy || film || P.held) return; wake(); const k = e.key;
+  if (e.ctrlKey || e.metaKey || e.altKey || !window.bdj || !screen || busy || film || P.held) return; wake(e); const k = e.key;
   if (k === 'Escape') { if (own) { back(); e.preventDefault(); } } else if ((k === 'Enter' || k === ' ') && !document.activeElement?.closest?.('button,input')) { ($('.main', veil.classList.contains('on') ? veil : ui) || {click() {}}).click(); e.preventDefault(); }
   else if (screen === 'play' && h?.phase === 'PLAY' && !last && !sheet && !e.repeat) { const t = /^[1-4]$/.test(k) ? h.tools[k - 1] : k === 'h' || k === 'H' ? h.tools.find(x => x.id === 'HINT') : null; if (t) ACTS.tool(t.id); else if (k === 'p' || k === 'P') show('pause'); } });
-document.addEventListener('visibilitychange', () => { if (document.hidden) { window.bdj?.store(); P.flush(); } hush(); }); addEventListener('pagehide', () => { window.bdj?.store(); P.flush(); });
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); install = e; }); addEventListener('resize', () => { strip(); fit(ui); fit(veil); });
+/* On the way down (true): before the portal's library, see luu.js. */ addEventListener('visibilitychange', () => { if (document.hidden) { window.bdj?.store(); P.flush(); } hush(); }, true); addEventListener('pagehide', () => { window.bdj?.store(); P.flush(); }, true);
+addEventListener('pageshow', hush); addEventListener('beforeinstallprompt', e => { e.preventDefault(); install = e; }); addEventListener('resize', () => { strip(); fit(ui); fit(veil); });
 /** iOS 26 and 27: a page put on the home screen with a see-through status bar (icons made before 22/12/2026) ends that much above the edge, and nothing can be drawn below. The home indicator lies in that strip, so the buttons may go down to the end of the page. */
 function strip() { page.classList.remove('strip'); page.classList.toggle('strip', apple && standalone && innerHeight > innerWidth && screenHeight() - innerHeight > 30 && parseFloat(getComputedStyle(ui).paddingTop) > 30); }
 const screenHeight = () => window.screen.height; strip();
